@@ -132,7 +132,7 @@ body.remote #mute{display:inline-block}
  <div id="cardwrap"><div id="card"></div></div>
  <div id="sheet"></div>
  <div id="legend">
-  <span style="background:var(--g)">Titel</span><span style="background:var(--p)">Jaartal</span><span style="background:var(--y)">Artiest</span><span style="background:var(--v);color:#fff">Decennium</span><span style="background:var(--b)">± 3 jaar</span>
+  <span style="background:var(--g)">Titel</span><span style="background:var(--p)">± 1 jaar</span><span style="background:var(--y)">Artiest</span><span style="background:var(--v);color:#fff">Decennium</span><span style="background:var(--b)">± 3 jaar</span>
  </div>
 </div>
 <div id="toast"></div>
@@ -141,7 +141,7 @@ body.remote #mute{display:inline-block}
 const $=s=>document.querySelector(s);
 const LS={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CAT={title:{c:'Groen',t:'titel van het liedje',cls:'t-title'},year:{c:'Roze',t:'het exacte jaartal',cls:'t-year'},artist:{c:'Geel',t:'de artiest of groep',cls:'t-artist'},decade:{c:'Paars',t:'het decennium',cls:'t-decade'},near:{c:'Blauw',t:'het jaar (± 3 jaar goed)',cls:'t-near'}};
+const CAT={title:{c:'Groen',t:'titel van het liedje',cls:'t-title'},year:{c:'Roze',t:'het jaartal (± 1 jaar goed)',cls:'t-year'},artist:{c:'Geel',t:'de artiest of groep',cls:'t-artist'},decade:{c:'Paars',t:'het decennium',cls:'t-decade'},near:{c:'Blauw',t:'het jaar (± 3 jaar goed)',cls:'t-near'}};
 const DECS=['50s','60s','70s','80s','90s','00s','10s','20s'];
 const DECL=d=>({'00s':'2000','10s':'2010','20s':'2020'}[d]||('19'+d.slice(0,2)));
 
@@ -308,7 +308,7 @@ $('#card').addEventListener('click',e=>{
 });
 
 /* ---------- rad: swipe om te draaien ---------- */
-const ALLW=[{t:'title',c:'#38d27a',l:'Titel'},{t:'year',c:'#ff7ab8',l:'Jaar'},{t:'artist',c:'#ffd23f',l:'Artiest'},{t:'decade',c:'#9b5de5',l:'Decennium'},{t:'near',c:'#3fa0ff',l:'± 3 jaar'}];
+const ALLW=[{t:'title',c:'#38d27a',l:'Titel'},{t:'year',c:'#ff7ab8',l:'± 1 jaar'},{t:'artist',c:'#ffd23f',l:'Artiest'},{t:'decade',c:'#9b5de5',l:'Decennium'},{t:'near',c:'#3fa0ff',l:'± 3 jaar'}];
 const AW=Object.fromEntries(ALLW.map(x=>[x.t,x]));
 let WS=ALLW.slice(),WI={},WWt=null;
 const SEG=()=>360/WS.length;

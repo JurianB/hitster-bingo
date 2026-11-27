@@ -32,3 +32,6 @@ Elke tv die verbindt krijgt een eigen kamer met eigen roomcode; spelers komen al
 - **Slim rad:** heeft niemand meer een open vakje van een categorie, dan verdwijnt die met een animatie van het rad (ook op de telefoons). Heeft één speler alle vakjes van de getrokken categorie al, dan doet die speler die ronde niet mee en hoeven de anderen niet op hem te wachten.
 - **Countdown:** na afloop van de preview krijgt iedereen 5 seconden, fullscreen met een hartslag-geluid in de maat van de cijfers (op de tv; spelers op afstand horen het ook).
 - **Meerdere bingo's:** elke extra rij geeft een nieuwe fullscreen melding ("voor de tweede keer bingo"). Een volle kaart krijgt een eigen, extra feestelijke melding.
+
+## Prestaties (tv-box)
+De tv-pagina meet de framerate en schakelt bij trage browsers (bv. Formuler) automatisch een lite-modus in (geen blur/glow/gradiënt-animaties, minder confetti). Forceren met `/tv?key=...&lite=1`, uitzetten met `&lite=0` (de keuze wordt onthouden).
