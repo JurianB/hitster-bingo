@@ -788,6 +788,65 @@ html.lite #grace .gr-ring{display:none}
 #cfm .cfm-b div{display:flex;gap:1rem;justify-content:center}
 #cfm button{font-size:min(2.2vw,3.6vh);padding:.7rem 1.6rem}
 #cfm button:focus{outline:.25rem solid #ffd23f;outline-offset:.2rem}
+
+/* ---- update dec 2026 ---- */
+.avi{width:1.35em;height:1.35em;border-radius:50%;object-fit:cover;vertical-align:-.3em;display:inline-block;box-shadow:0 0 0 .1em #ffffff55}
+#rv{background:radial-gradient(circle at 50% 30%,#3a1260,#0d0517 75%)}
+#winner{background:#0a0414f0}
+/* focus-wissel: geen layout-animatie meer (dat haperde op tv-kastjes) */
+#spelen .play{transition:none}
+#spelen .wheelwrap,#spelen .players,#spelen .play>div:nth-child(2){transition:opacity .4s}
+#spelen[data-f=wheel] .wheelwrap,#spelen[data-f=answer] .wheelwrap{filter:none}
+#spelen[data-f=answer] .players{animation:none}
+.stage.cycling{animation-timing-function:steps(1,end)}
+.wheel{will-change:transform}
+/* vorige ronde in het midden tijdens het draaien */
+.prev{width:100%;margin-top:.8rem;text-align:left;font-size:min(1.05rem,2.1vh);min-height:0;display:flex;flex-direction:column;gap:.35rem;overflow:hidden}
+.prev-h{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.8em;color:#ffffffaa;text-align:center}
+.prev-s{text-align:center;line-height:1.2}.prev-s b{display:block;font-size:1.25em}.prev-s span{opacity:.75;font-size:.9em}
+.prev-l{display:grid;grid-template-columns:1fr;gap:.25rem;min-height:0;overflow:hidden}
+.prev.many .prev-l{grid-template-columns:1fr 1fr;font-size:.85em}
+.prev-r{display:flex;align-items:center;gap:.4rem;padding:.2rem .5rem;border-radius:.6rem;background:#ffffff0f;min-width:0;border-left:.25rem solid #ff5a6e}
+.prev-r.ok{border-left-color:#38d27a;background:#38d27a1f}
+.prev-r b{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.prev-r em{flex:1;font-style:normal;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prev-r i{font-style:normal;font-weight:900;color:#ff5a6e}.prev-r.ok i{color:#6df0a2}
+/* kleur compleet: fullscreen */
+#wmsg{position:fixed;inset:0;top:0;z-index:58;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c,#ffd23f) 28%,#0a0414) 0%,#0a0414 70%)}
+#wmsg.on{display:flex;animation:grFade .3s ease-out}
+.wm-box{display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center}
+.wm-k{font-size:min(6vw,9vh);font-weight:900;letter-spacing:.06em;color:var(--c);animation:wmK .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes wmK{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+.wm-w{position:relative;width:min(46vh,38vw);aspect-ratio:1;margin:.5vh 0}
+.wm-cv{width:100%;height:100%;border-radius:50%;display:block}
+.wm-p{position:absolute;left:50%;top:-2.2vh;transform:translateX(-50%);width:0;height:0;border-left:1.8vh solid transparent;border-right:1.8vh solid transparent;border-top:3.4vh solid #fff;z-index:2;filter:none}
+.wm-t{font-size:min(3.6vw,6vh);font-weight:800}.wm-t b{font-weight:900;margin-left:.3em}
+.wm-s{font-size:min(2.2vw,3.6vh);opacity:.85;font-weight:700}
+.wm-n{font-size:min(1.8vw,3vh);font-weight:700;opacity:0;min-height:1.6em;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#wmsg.done .wm-n{opacity:1;transition:opacity .4s}
+#wmsg.done .wm-w{animation:wmPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wmPop{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+/* bingo met kaart */
+.wn-row{position:relative;display:flex;align-items:center;justify-content:center;gap:min(5vw,5rem);width:100%;padding:0 3vw}
+.wn-row .wn h1{font-size:min(10.5vw,19vh)}.wn-row .wn.again h1{font-size:min(8.5vw,15vh)}.wn-row .wn.full h1{font-size:min(8.5vw,16vh)}
+.wn-row .wn .wn-e{font-size:min(10vw,16vh)}.wn-row .wn.full .wn-e{font-size:min(13vw,22vh)}
+.wn-row .wn .wn-n{font-size:min(6vw,10vh)}.wn-row .wn .wn-s{font-size:min(2.8vw,4.6vh)}
+.wn-card{margin:0;flex:none;width:min(34vw,56vh);background:#1c1038;border:.3rem solid #ffd23f;border-radius:1.6rem;padding:1rem;box-shadow:0 1.5rem 4rem #000c;animation:wnCard .9s .25s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 60%}
+.wn-card figcaption{font-size:min(2.4vw,4vh);font-weight:900;margin-bottom:.7rem;display:flex;align-items:center;justify-content:center;gap:.5rem;color:#fff}
+.wn-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:min(.5vw,.5rem)}
+.wn-grid i{aspect-ratio:1;border-radius:.5rem;background:var(--b);opacity:.3;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:min(2.2vw,3.6vh);text-shadow:0 .1rem .3rem #0008}
+.wn-grid i.ok{opacity:.8}
+.wn-grid i.ln{opacity:1;box-shadow:0 0 0 .22rem #fff,0 0 1.4rem #ffd23f;animation:wnLn .7s calc(1s + var(--i)*40ms) cubic-bezier(.2,1.8,.4,1) both;z-index:1}
+.wn-card.full .wn-grid i{opacity:1;animation:wnLn .6s calc(.8s + var(--i)*45ms) cubic-bezier(.2,1.8,.4,1) both}
+@keyframes wnCard{from{transform:translateX(40vw) rotate(14deg);opacity:0}to{transform:rotate(-2deg);opacity:1}}
+@keyframes wnLn{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+/* online/offline meldingen */
+#anstoast .at.off{background:linear-gradient(135deg,#8f1f35,#6b1426);border-color:#ff8fa3;box-shadow:0 .8rem 2.4rem #000a}
+#anstoast .at.back{background:linear-gradient(135deg,#1f5f8f,#14456b);border-color:#8fd0ff;box-shadow:0 .8rem 2.4rem #000a}
+#anstoast .at.off,#anstoast .at.back{animation:atIn .55s cubic-bezier(.2,1.6,.4,1),atOut .4s 2.7s ease-in forwards}
+html.lite #wmsg{background:#0a0414}
+html.lite .wn-grid i.ln{box-shadow:0 0 0 .22rem #fff}
+#spelen[data-f=wheel] .play>div:nth-child(2){opacity:1}
 </style>
 </head>
 <body>
@@ -874,305 +933,463 @@ const $=s=>document.querySelector(s);
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
 
 (function(){const q=new URLSearchParams(location.search);if(q.get('reset')==='1'){['tv_state','tv_live','tv_cards','tv_room'].forEach(k=>localStorage.removeItem(k));q.delete('reset');location.replace(location.pathname+(q.toString()?'?'+q:''));throw new Error('reset')}})();
-const DEFAULT_BASE=`ABBA | Dancing Queen | 1976
-Queen | Bohemian Rhapsody | 1975
-Michael Jackson | Billie Jean | 1982
-Michael Jackson | Thriller | 1982
-Nirvana | Smells Like Teen Spirit | 1991
-Oasis | Wonderwall | 1995
-Daft Punk | Get Lucky | 2013
-Madonna | Like a Virgin | 1984
-Prince | Purple Rain | 1984
-a-ha | Take On Me | 1985
-Whitney Houston | I Wanna Dance with Somebody | 1987
-Guns N' Roses | Sweet Child o' Mine | 1987
-U2 | With or Without You | 1987
-Bon Jovi | Livin' on a Prayer | 1986
-Europe | The Final Countdown | 1986
-Rick Astley | Never Gonna Give You Up | 1987
-Bee Gees | Stayin' Alive | 1977
-Fleetwood Mac | Dreams | 1977
-Eagles | Hotel California | 1976
-Led Zeppelin | Stairway to Heaven | 1971
-The Beatles | Hey Jude | 1968
-The Rolling Stones | Satisfaction | 1965
-David Bowie | Heroes | 1977
-Elton John | Rocket Man | 1972
-Pink Floyd | Another Brick in the Wall | 1979
-Blondie | Heart of Glass | 1979
-Eurythmics | Sweet Dreams | 1983
-Cyndi Lauper | Girls Just Want to Have Fun | 1983
-Tina Turner | The Best | 1989
-Dire Straits | Sultans of Swing | 1978
-Survivor | Eye of the Tiger | 1982
-Toto | Africa | 1982
-The Police | Every Breath You Take | 1983
-Depeche Mode | Enjoy the Silence | 1990
-Snap! | Rhythm Is a Dancer | 1992
-Coolio | Gangsta's Paradise | 1995
-Spice Girls | Wannabe | 1996
-Backstreet Boys | I Want It That Way | 1999
-Britney Spears | Baby One More Time | 1998
-Celine Dion | My Heart Will Go On | 1997
-Radiohead | Creep | 1992
-Red Hot Chili Peppers | Californication | 1999
-Eminem | Lose Yourself | 2002
-Outkast | Hey Ya! | 2003
-Coldplay | Yellow | 2000
-The White Stripes | Seven Nation Army | 2003
-Beyonce | Crazy in Love | 2003
-Rihanna | Umbrella | 2007
-Amy Winehouse | Rehab | 2006
-Mark Ronson | Uptown Funk | 2014
-Pharrell Williams | Happy | 2013
-Adele | Rolling in the Deep | 2010
-Lady Gaga | Poker Face | 2008
-Kings of Leon | Sex on Fire | 2008
-Gotye | Somebody That I Used to Know | 2011
+const DEFAULT=`Suzan & Freek | Als Het Avond Is | 2018
+Suzan & Freek | Blauwe Dag | 2019
+Suzan & Freek | Weg Van Jou | 2020
+Suzan & Freek | Goud | 2021
+Snelle | De Overkant | 2020
+John Legend | All of Me | 2013
+John Legend | Ordinary People | 2004
+John Legend | Green Light | 2008
+John Legend | Love Me Now | 2016
+Meghan Trainor | Like I'm Gonna Lose You | 2015
 Ed Sheeran | Shape of You | 2017
-The Weeknd | Blinding Lights | 2019
-Dua Lipa | Don't Start Now | 2019
-Harry Styles | As It Was | 2022
-Miley Cyrus | Flowers | 2023
-Golden Earring | Radar Love | 1973
-Golden Earring | Twilight Zone | 1982
-Shocking Blue | Venus | 1969
-Anouk | Nobody's Wife | 1997
-Duncan Laurence | Arcade | 2019
-Andre Hazes | Zij Gelooft In Mij | 1982
-Marco Borsato | Dromen Zijn Bedrog | 1994
-Bob Marley | No Woman, No Cry | 1974
-Boney M | Rasputin | 1978
-Donna Summer | I Feel Love | 1977
-Chic | Le Freak | 1978
-Gloria Gaynor | I Will Survive | 1978
-Village People | Y.M.C.A. | 1978
-The Clash | London Calling | 1979
-AC/DC | Back in Black | 1980
-Bruce Springsteen | Born in the U.S.A. | 1984
-Wham! | Last Christmas | 1984
-Duran Duran | Rio | 1982
-The Human League | Don't You Want Me | 1981
-Soft Cell | Tainted Love | 1981
-Kylie Minogue | Can't Get You Out of My Head | 2001
-Shakira | Hips Don't Lie | 2006
-Gnarls Barkley | Crazy | 2006
-Avicii | Wake Me Up | 2013
-Lorde | Royals | 2013
-Stromae | Alors on danse | 2009
-Sia | Chandelier | 2014
-Taylor Swift | Shake It Off | 2014
-Imagine Dragons | Radioactive | 2012`;
-const EXTRA=`Queen | We Will Rock You | 1977
-Queen | Don't Stop Me Now | 1978
-Queen | Another One Bites the Dust | 1980
-ABBA | Waterloo | 1974
-ABBA | Mamma Mia | 1975
-ABBA | Gimme! Gimme! Gimme! | 1979
-ABBA | Super Trouper | 1980
-Bee Gees | Night Fever | 1977
-Fleetwood Mac | Go Your Own Way | 1976
-Eagles | Take It Easy | 1972
-Led Zeppelin | Whole Lotta Love | 1969
-Deep Purple | Smoke on the Water | 1972
-Pink Floyd | Wish You Were Here | 1975
-David Bowie | Space Oddity | 1969
-David Bowie | Let's Dance | 1983
-Elton John | Your Song | 1970
-Elton John | I'm Still Standing | 1983
-Stevie Wonder | Superstition | 1972
-Stevie Wonder | I Just Called to Say I Love You | 1984
-Marvin Gaye | Let's Get It On | 1973
-John Lennon | Imagine | 1971
-The Beatles | Let It Be | 1970
-The Beatles | Yesterday | 1965
-Rod Stewart | Maggie May | 1971
-Creedence Clearwater Revival | Proud Mary | 1969
-Lynyrd Skynyrd | Sweet Home Alabama | 1974
-Boston | More Than a Feeling | 1976
-Kansas | Carry On Wayward Son | 1976
-Thin Lizzy | The Boys Are Back in Town | 1976
-Earth, Wind & Fire | September | 1978
-Kool & The Gang | Celebration | 1980
-Sister Sledge | We Are Family | 1979
-Michael Jackson | Don't Stop 'Til You Get Enough | 1979
-Blondie | Call Me | 1980
-The Cars | Just What I Needed | 1978
-Supertramp | The Logical Song | 1979
-10cc | I'm Not in Love | 1975
-Golden Earring | When the Lady Smiles | 1984
-Focus | Hocus Pocus | 1971
-George Baker Selection | Little Green Bag | 1969
-Teach-In | Ding-a-dong | 1975
-Mouth & MacNeal | How Do You Do | 1972
-Pussycat | Mississippi | 1975
-Michael Jackson | Beat It | 1983
-Michael Jackson | Bad | 1987
-Prince | Kiss | 1986
-Prince | 1999 | 1982
-Madonna | Material Girl | 1984
-Madonna | Like a Prayer | 1989
-Madonna | La Isla Bonita | 1986
-Whitney Houston | How Will I Know | 1985
-Whitney Houston | I Will Always Love You | 1992
-George Michael | Careless Whisper | 1984
-Wham! | Wake Me Up Before You Go-Go | 1984
-Culture Club | Karma Chameleon | 1983
-Duran Duran | Hungry Like the Wolf | 1982
-Spandau Ballet | True | 1983
-Tears for Fears | Everybody Wants to Rule the World | 1985
-Tears for Fears | Shout | 1984
-Simple Minds | Don't You Forget About Me | 1985
-The Cure | Just Like Heaven | 1987
-Depeche Mode | Just Can't Get Enough | 1981
-New Order | Blue Monday | 1983
-a-ha | The Sun Always Shines on TV | 1985
-Eurythmics | Here Comes the Rain Again | 1984
-Bryan Adams | Summer of '69 | 1984
-Bruce Springsteen | Dancing in the Dark | 1984
-Bon Jovi | You Give Love a Bad Name | 1986
-Guns N' Roses | Welcome to the Jungle | 1987
-Def Leppard | Pour Some Sugar on Me | 1987
-Van Halen | Jump | 1984
-Journey | Don't Stop Believin' | 1981
-Foreigner | I Want to Know What Love Is | 1984
-Phil Collins | In the Air Tonight | 1981
-Phil Collins | Another Day in Paradise | 1989
-Genesis | Invisible Touch | 1986
-Dire Straits | Money for Nothing | 1985
-Dire Straits | Walk of Life | 1985
-Billy Idol | White Wedding | 1982
-Billy Joel | We Didn't Start the Fire | 1989
-Lionel Richie | Hello | 1984
-Kenny Loggins | Footloose | 1984
-Irene Cara | Flashdance What a Feeling | 1983
-Bonnie Tyler | Total Eclipse of the Heart | 1983
-Rick Astley | Together Forever | 1988
-Kylie Minogue | I Should Be So Lucky | 1987
-Frankie Goes to Hollywood | Relax | 1983
-Falco | Rock Me Amadeus | 1985
-Nena | 99 Luftballons | 1983
-Modern Talking | You're My Heart, You're My Soul | 1984
-Bananarama | Cruel Summer | 1983
-Nirvana | Come as You Are | 1992
-Green Day | Basket Case | 1994
-Oasis | Don't Look Back in Anger | 1996
-Blur | Song 2 | 1997
-Radiohead | Karma Police | 1997
-The Verve | Bitter Sweet Symphony | 1997
-Pulp | Common People | 1995
-R.E.M. | Losing My Religion | 1991
-U2 | One | 1991
-U2 | Beautiful Day | 2000
-Red Hot Chili Peppers | Under the Bridge | 1992
-Guns N' Roses | November Rain | 1992
-Metallica | Nothing Else Matters | 1992
-Aerosmith | I Don't Want to Miss a Thing | 1998
-Bon Jovi | It's My Life | 2000
-Alanis Morissette | You Oughta Know | 1995
-Sinead O'Connor | Nothing Compares 2 U | 1990
-Mariah Carey | Hero | 1993
-Mariah Carey | All I Want for Christmas Is You | 1994
-Shania Twain | Man! I Feel Like a Woman! | 1999
-Robbie Williams | Angels | 1997
-Take That | Back for Good | 1995
-Backstreet Boys | Everybody | 1997
-NSYNC | Bye Bye Bye | 2000
-Christina Aguilera | Genie in a Bottle | 1999
-Ricky Martin | Livin' la Vida Loca | 1999
-Eiffel 65 | Blue | 1998
-Aqua | Barbie Girl | 1997
-Cher | Believe | 1998
-Fugees | Killing Me Softly | 1996
-Will Smith | Men in Black | 1997
-2Pac | California Love | 1995
-Dr. Dre | Still D.R.E. | 1999
-Eminem | The Real Slim Shady | 2000
-Eminem | Stan | 2000
-Vengaboys | We Like to Party | 1998
-2 Unlimited | No Limit | 1993
-Haddaway | What Is Love | 1993
-Dr. Alban | It's My Life | 1992
-Ace of Base | All That She Wants | 1992
-Culture Beat | Mr. Vain | 1993
-TLC | No Scrubs | 1999
-Destiny's Child | Survivor | 2001
+Ed Sheeran | Perfect | 2017
+Ed Sheeran | Thinking Out Loud | 2014
+Ed Sheeran | Bad Habits | 2021
+Ed Sheeran | Castle on the Hill | 2017
+Ed Sheeran | The A Team | 2011
+Ed Sheeran | Photograph | 2014
+Ed Sheeran | Shivers | 2021
+Ed Sheeran | Galway Girl | 2017
+Coldplay | Yellow | 2000
 Coldplay | Viva la Vida | 2008
 Coldplay | Fix You | 2005
 Coldplay | Clocks | 2002
-Muse | Supermassive Black Hole | 2006
-The Killers | Mr. Brightside | 2003
-Kings of Leon | Use Somebody | 2008
-Arctic Monkeys | I Bet You Look Good on the Dancefloor | 2005
-Franz Ferdinand | Take Me Out | 2004
-Green Day | Boulevard of Broken Dreams | 2004
-Linkin Park | In the End | 2001
-Evanescence | Bring Me to Life | 2003
+Coldplay | The Scientist | 2002
+Coldplay | Paradise | 2011
+Coldplay | A Sky Full of Stars | 2014
+Coldplay | Hymn for the Weekend | 2015
+Coldplay | Adventure of a Lifetime | 2015
+The Chainsmokers | Something Just Like This | 2017
+Guns N' Roses | Sweet Child o' Mine | 1987
+Guns N' Roses | Welcome to the Jungle | 1987
+Guns N' Roses | Paradise City | 1987
+Guns N' Roses | November Rain | 1991
+Guns N' Roses | Knockin' on Heaven's Door | 1991
+Guns N' Roses | Don't Cry | 1991
+Bon Jovi | Livin' on a Prayer | 1986
+Bon Jovi | You Give Love a Bad Name | 1986
+Bon Jovi | It's My Life | 2000
+Bon Jovi | Always | 1994
+Bon Jovi | Wanted Dead or Alive | 1986
+Bon Jovi | Bed of Roses | 1992
 Nickelback | How You Remind Me | 2001
-Avril Lavigne | Complicated | 2002
-Kelly Clarkson | Since U Been Gone | 2004
-Beyonce | Single Ladies | 2008
-Beyonce | Halo | 2009
-Rihanna | Don't Stop the Music | 2007
-Rihanna | We Found Love | 2011
-Black Eyed Peas | I Gotta Feeling | 2009
-Black Eyed Peas | Where Is the Love | 2003
-Justin Timberlake | Cry Me a River | 2002
-Justin Timberlake | SexyBack | 2006
-Usher | Yeah! | 2004
-Kanye West | Gold Digger | 2005
-50 Cent | In da Club | 2003
-Duffy | Mercy | 2008
-Adele | Someone Like You | 2011
-Lady Gaga | Bad Romance | 2009
+Nickelback | Rockstar | 2005
+Nickelback | Photograph | 2005
+Nickelback | Far Away | 2005
+Nickelback | Someday | 2003
+Nickelback | Burn It to the Ground | 2008
 Katy Perry | Firework | 2010
 Katy Perry | Roar | 2013
-Pink | Get the Party Started | 2001
-Pink | So What | 2008
+Katy Perry | I Kissed a Girl | 2008
+Katy Perry | Hot n Cold | 2008
+Katy Perry | California Gurls | 2010
+Katy Perry | Teenage Dream | 2010
+Katy Perry | Last Friday Night (T.G.I.F.) | 2010
+Katy Perry | Dark Horse | 2013
+Demi Lovato | Sorry Not Sorry | 2017
+Demi Lovato | Heart Attack | 2013
+Demi Lovato | Skyscraper | 2011
+Demi Lovato | Cool for the Summer | 2015
+Demi Lovato | Confident | 2015
+Demi Lovato | Give Your Heart a Break | 2011
+Taylor Swift | Shake It Off | 2014
+Taylor Swift | Blank Space | 2014
+Taylor Swift | Love Story | 2008
+Taylor Swift | You Belong with Me | 2008
+Taylor Swift | We Are Never Ever Getting Back Together | 2012
+Taylor Swift | I Knew You Were Trouble | 2012
+Taylor Swift | Bad Blood | 2014
+Taylor Swift | Anti-Hero | 2022
+Taylor Swift | Cruel Summer | 2019
+Taylor Swift | Look What You Made Me Do | 2017
+Bizzey | Traag | 2017
+Bizzey | Ja! | 2018
+Bizzey | Culo | 2018
+Bizzey | Drup | 2019
+Lil Kleine | Drank & Drugs | 2015
+Lil Kleine | Stoff & Schuurpapier | 2015
+Lil Kleine | Krantenwijk | 2017
+Lil Kleine | Alleen | 2017
+Lil Kleine | 1, 2, 3 | 2016
+Lil Kleine | Niet Omdat Het Moet | 2015
+Frenna | Verleden Tijd | 2018
+Ronnie Flex | Energie | 2017
+Ronnie Flex | Come Again | 2017
+Boef | Habiba | 2017
+Broederliefde | Jungle | 2016
+De Jeugd van Tegenwoordig | Watskeburt?! | 2005
+De Jeugd van Tegenwoordig | Sterrenstof | 2010
+The Opposites | Slapeloze Nachten | 2010
+The Opposites | Broodje Bakpao | 2009
+Gers Pardoel | Ik Neem Je Mee | 2011
+Snelle | Smoorverliefd | 2019
+Snelle | Reünie | 2019
+Kris Kross Amsterdam | Hij Is Van Mij | 2018
+Kris Kross Amsterdam | Vluchtstrook | 2022
+Antoon | Hyperventilatie | 2021
+Snollebollekes | Links Rechts | 2015
+Davina Michelle | Duurt Te Lang | 2018
+Marco Borsato | Hoe Het Danst | 2019
+Nielson | Sexy Als Ik Dans | 2014
+Nielson | Beauty & de Brains | 2012
+Flemming | Amsterdam | 2021
+Goldband | Noodgeval | 2021
+Meau | Dat Heb Jij Gedaan | 2021
+Rolf Sanchez | Más Más Más | 2020
+Mart Hoogkamer | Ik Ga Zwemmen | 2021
+Joost | Europapa | 2024
+S10 | De Diepte | 2022
+Duncan Laurence | Arcade | 2019
+Danny Vera | Roller Coaster | 2019
+Andre Hazes Jr. | Leef | 2015
+Guus Meeuwis | Het Is Een Nacht | 1995
+Guus Meeuwis | Brabant | 2002
+Guus Meeuwis | Per Spoor (Kedeng Kedeng) | 1996
+Andre Hazes | Zij Gelooft In Mij | 1981
+Andre Hazes | Bloed, Zweet en Tranen | 2002
+Andre Hazes | De Vlieger | 1977
+Andre Hazes | Een Beetje Verliefd | 1981
+Marco Borsato | Dromen Zijn Bedrog | 1994
+Marco Borsato | Rood | 2006
+Marco Borsato | Binnen | 1999
+Doe Maar | Is Dit Alles | 1982
+Doe Maar | 32 Jaar (Sinds 1 Dag of 2) | 1981
+Frans Bauer | Heb Je Even Voor Mij | 2003
+Jan Smit | Als de Morgen Is Gekomen | 2006
+BLØF | Zoutelande | 2017
+BLØF | Liefs Uit Londen | 1998
+De Dijk | Als Ze Er Niet Is | 1989
+Het Goede Doel | België | 1982
+Klein Orkest | Over de Muur | 1984
+VOF de Kunst | Suzanne | 1983
+Boudewijn de Groot | Avond | 1997
+Ramses Shaffy | Laat Me | 1978
+Wolter Kroes | Viva Hollandia | 2008
+Nick & Simon | Rosanne | 2006
+Volumia! | Afscheid | 1998
+Acda en de Munnik | Het Regent Zonnestralen | 2000
+Abel | Onderweg | 2000
+Golden Earring | Radar Love | 1973
+Shocking Blue | Venus | 1969
+Anouk | Nobody's Wife | 1997
+Krezip | I Would Stay | 2000
+The Common Linnets | Calm After the Storm | 2014
+Racoon | Love You More | 2005
+Mr. Probz | Waves | 2013
+Vengaboys | We Like to Party | 1998
+Vengaboys | Boom, Boom, Boom, Boom!! | 1998
+2 Unlimited | No Limit | 1993
+Martin Garrix | Animals | 2013
+Martin Garrix | Scared to Be Lonely | 2017
+Martin Garrix | In the Name of Love | 2016
+Armin van Buuren | This Is What It Feels Like | 2013
+Tiësto | The Business | 2020
+Lost Frequencies | Are You with Me | 2014
+Avicii | Wake Me Up | 2013
+Avicii | Levels | 2011
+Avicii | Hey Brother | 2013
+Avicii | The Nights | 2014
+Calvin Harris | Summer | 2014
+Calvin Harris | This Is What You Came For | 2016
+Calvin Harris | Feel So Close | 2011
+Calvin Harris | One Kiss | 2018
+David Guetta | Titanium | 2011
+David Guetta | When Love Takes Over | 2009
+Swedish House Mafia | Don't You Worry Child | 2012
+Alan Walker | Faded | 2015
+Major Lazer | Lean On | 2015
+The Chainsmokers | Closer | 2016
+DJ Snake | Let Me Love You | 2016
+Kygo | Firestone | 2014
+Robin Schulz | Sugar | 2015
+Daft Punk | Get Lucky | 2013
+Daft Punk | One More Time | 2000
 Bruno Mars | Just the Way You Are | 2010
 Bruno Mars | Locked Out of Heaven | 2012
+Bruno Mars | Grenade | 2010
+Bruno Mars | 24K Magic | 2016
+Bruno Mars | When I Was Your Man | 2012
+Mark Ronson | Uptown Funk | 2014
 Maroon 5 | Moves Like Jagger | 2011
-Maroon 5 | This Love | 2004
-Train | Hey Soul Sister | 2009
+Maroon 5 | Payphone | 2012
+Maroon 5 | Sugar | 2014
+Rihanna | Umbrella | 2007
+Rihanna | Don't Stop the Music | 2007
+Rihanna | We Found Love | 2011
+Rihanna | Diamonds | 2012
+Rihanna | Only Girl (In the World) | 2010
+Beyonce | Crazy in Love | 2003
+Beyonce | Single Ladies | 2008
+Beyonce | Halo | 2008
+Lady Gaga | Poker Face | 2008
+Lady Gaga | Bad Romance | 2009
+Lady Gaga | Just Dance | 2008
+Lady Gaga | Shallow | 2018
+Adele | Rolling in the Deep | 2010
+Adele | Someone Like You | 2011
+Adele | Hello | 2015
+Adele | Set Fire to the Rain | 2011
+Justin Timberlake | SexyBack | 2006
+Justin Timberlake | Cry Me a River | 2002
+Justin Timberlake | Can't Stop the Feeling! | 2016
+Justin Timberlake | Mirrors | 2013
+Justin Bieber | Baby | 2010
+Justin Bieber | Sorry | 2015
+Justin Bieber | Love Yourself | 2015
+One Direction | What Makes You Beautiful | 2011
+One Direction | Story of My Life | 2013
+Carly Rae Jepsen | Call Me Maybe | 2011
+LMFAO | Party Rock Anthem | 2011
+PSY | Gangnam Style | 2012
+Macklemore & Ryan Lewis | Thrift Shop | 2012
+Macklemore & Ryan Lewis | Can't Hold Us | 2011
+Pitbull | Timber | 2013
+Pitbull | Give Me Everything | 2011
+Flo Rida | Low | 2007
+Sean Paul | Temperature | 2005
+Shakira | Hips Don't Lie | 2006
+Shakira | Waka Waka (This Time for Africa) | 2010
+Shakira | Whenever, Wherever | 2001
+Luis Fonsi | Despacito | 2017
+Enrique Iglesias | Bailando | 2014
+Enrique Iglesias | Hero | 2001
+Jason Derulo | Talk Dirty | 2013
+Black Eyed Peas | I Gotta Feeling | 2009
+Black Eyed Peas | Where Is the Love | 2003
+Black Eyed Peas | Pump It | 2005
+Eminem | Lose Yourself | 2002
+Eminem | The Real Slim Shady | 2000
+Eminem | Without Me | 2002
+Eminem | Love the Way You Lie | 2010
+50 Cent | In da Club | 2003
+50 Cent | Candy Shop | 2005
+Usher | Yeah! | 2004
+Nelly | Dilemma | 2002
+Kanye West | Gold Digger | 2005
+Kanye West | Stronger | 2007
+Jay-Z | Empire State of Mind | 2009
+Outkast | Hey Ya! | 2003
+Outkast | Ms. Jackson | 2000
+Sean Kingston | Beautiful Girls | 2007
+Akon | Smack That | 2006
+Timbaland | Apologize | 2007
+Timbaland | The Way I Are | 2007
+Nelly Furtado | Promiscuous | 2006
+Nelly Furtado | Maneater | 2006
+The Pussycat Dolls | Don't Cha | 2005
+Britney Spears | Baby One More Time | 1998
+Britney Spears | Toxic | 2003
+Britney Spears | Oops!... I Did It Again | 2000
+Christina Aguilera | Genie in a Bottle | 1999
+Destiny's Child | Survivor | 2001
+Destiny's Child | Say My Name | 1999
+Backstreet Boys | I Want It That Way | 1999
+Backstreet Boys | Everybody (Backstreet's Back) | 1997
+NSYNC | Bye Bye Bye | 2000
+Spice Girls | Wannabe | 1996
+Aqua | Barbie Girl | 1997
+Eiffel 65 | Blue (Da Ba Dee) | 1998
+O-Zone | Dragostea Din Tei | 2003
+Las Ketchup | The Ketchup Song (Aserejé) | 2002
+Shaggy | It Wasn't Me | 2000
+Darude | Sandstorm | 1999
+Alice Deejay | Better Off Alone | 1999
+Linkin Park | In the End | 2001
+Linkin Park | Numb | 2003
+Evanescence | Bring Me to Life | 2003
+Green Day | Boulevard of Broken Dreams | 2004
+Green Day | American Idiot | 2004
+Green Day | Basket Case | 1994
+Blink-182 | All the Small Things | 1999
+Avril Lavigne | Complicated | 2002
+Avril Lavigne | Sk8er Boi | 2002
+Avril Lavigne | Girlfriend | 2007
+The Killers | Mr. Brightside | 2003
+The Killers | Human | 2008
+Kings of Leon | Sex on Fire | 2008
+Kings of Leon | Use Somebody | 2008
+Arctic Monkeys | Do I Wanna Know? | 2013
+Franz Ferdinand | Take Me Out | 2004
+The White Stripes | Seven Nation Army | 2003
+Red Hot Chili Peppers | Californication | 1999
+Red Hot Chili Peppers | Can't Stop | 2002
+Red Hot Chili Peppers | Snow (Hey Oh) | 2006
+Foo Fighters | The Pretender | 2007
+Snow Patrol | Chasing Cars | 2006
+The Fray | How to Save a Life | 2005
+James Blunt | You're Beautiful | 2005
+Keane | Somewhere Only We Know | 2004
 OneRepublic | Counting Stars | 2013
+Imagine Dragons | Radioactive | 2012
+Imagine Dragons | Believer | 2017
+Imagine Dragons | Demons | 2013
+Imagine Dragons | Thunder | 2017
+Twenty One Pilots | Stressed Out | 2015
+Panic! at the Disco | High Hopes | 2018
+Fall Out Boy | Sugar, We're Goin Down | 2005
+Paramore | Misery Business | 2007
+My Chemical Romance | Welcome to the Black Parade | 2006
+Fun. | We Are Young | 2011
+Gotye | Somebody That I Used to Know | 2011
+Foster the People | Pumped Up Kicks | 2010
 Mumford & Sons | I Will Wait | 2012
 Of Monsters and Men | Little Talks | 2011
-Daft Punk | One More Time | 2000
-Daft Punk | Around the World | 1997
-Calvin Harris | Summer | 2014
-David Guetta | Titanium | 2011
-Swedish House Mafia | Don't You Worry Child | 2012
-Avicii | Levels | 2011
-Alan Walker | Faded | 2015
-Ed Sheeran | Thinking Out Loud | 2014
-Ed Sheeran | Perfect | 2017
-Sam Smith | Stay with Me | 2014
+The Lumineers | Ho Hey | 2012
+Vance Joy | Riptide | 2013
+George Ezra | Shotgun | 2018
 Hozier | Take Me to Church | 2013
 Passenger | Let Her Go | 2012
 Lukas Graham | 7 Years | 2015
+Sam Smith | Stay with Me | 2014
+Lewis Capaldi | Someone You Loved | 2018
 Shawn Mendes | Treat You Better | 2016
-Justin Bieber | Sorry | 2015
+Shawn Mendes | Stitches | 2015
+Shawn Mendes | Señorita | 2019
+Charlie Puth | Attention | 2017
 Ariana Grande | Thank U, Next | 2018
+Ariana Grande | 7 Rings | 2019
+Ariana Grande | Problem | 2014
 Billie Eilish | bad guy | 2019
 Post Malone | Circles | 2019
-Lewis Capaldi | Someone You Loved | 2018
-Dua Lipa | New Rules | 2017
+Post Malone | Sunflower | 2018
+The Weeknd | Blinding Lights | 2019
 The Weeknd | Starboy | 2016
+The Weeknd | Can't Feel My Face | 2015
 Drake | Hotline Bling | 2015
+Drake | One Dance | 2016
+Drake | God's Plan | 2018
+Dua Lipa | Don't Start Now | 2019
+Dua Lipa | New Rules | 2017
+Dua Lipa | Levitating | 2020
+Harry Styles | As It Was | 2022
+Harry Styles | Watermelon Sugar | 2019
+Miley Cyrus | Flowers | 2023
+Miley Cyrus | Wrecking Ball | 2013
+Miley Cyrus | Party in the U.S.A. | 2009
+Olivia Rodrigo | drivers license | 2021
+Olivia Rodrigo | good 4 u | 2021
+Lil Nas X | Old Town Road | 2019
+Glass Animals | Heat Waves | 2020
+Tones and I | Dance Monkey | 2019
+Sia | Chandelier | 2014
+Sia | Cheap Thrills | 2016
+Ellie Goulding | Love Me Like You Do | 2015
+Jessie J | Price Tag | 2011
+Meghan Trainor | All About That Bass | 2014
+Pharrell Williams | Happy | 2013
+Robin Thicke | Blurred Lines | 2013
+Lorde | Royals | 2013
+Stromae | Alors on danse | 2009
+Stromae | Papaoutai | 2013
 Rag'n'Bone Man | Human | 2016
-Imagine Dragons | Believer | 2017
-Imagine Dragons | Demons | 2013
-Martin Garrix | Animals | 2013
-Martin Garrix | Scared to Be Lonely | 2016`;
-const DEFAULT=DEFAULT_BASE+'\n'+EXTRA;
+Amy Winehouse | Rehab | 2006
+Amy Winehouse | Valerie | 2007
+Duffy | Mercy | 2008
+Gnarls Barkley | Crazy | 2006
+Kylie Minogue | Can't Get You Out of My Head | 2001
+Pink | So What | 2008
+Pink | Get the Party Started | 2001
+Pink | Just Give Me a Reason | 2012
+Kelly Clarkson | Since U Been Gone | 2004
+Kelly Clarkson | Stronger (What Doesn't Kill You) | 2011
+Natasha Bedingfield | Unwritten | 2004
+Train | Hey, Soul Sister | 2009
+Jason Mraz | I'm Yours | 2008
+Owl City | Fireflies | 2009
+Taio Cruz | Dynamite | 2010
+Kesha | TiK ToK | 2009
+Alicia Keys | No One | 2007
+Robbie Williams | Angels | 1997
+Robbie Williams | Rock DJ | 2000
+Queen | Bohemian Rhapsody | 1975
+Queen | We Will Rock You | 1977
+Queen | We Are the Champions | 1977
+Queen | Don't Stop Me Now | 1978
+Queen | Another One Bites the Dust | 1980
+ABBA | Dancing Queen | 1976
+ABBA | Mamma Mia | 1975
+ABBA | Gimme! Gimme! Gimme! | 1979
+ABBA | Waterloo | 1974
+Michael Jackson | Billie Jean | 1982
+Michael Jackson | Thriller | 1982
+Michael Jackson | Beat It | 1982
+Michael Jackson | Smooth Criminal | 1987
+a-ha | Take On Me | 1985
+Toto | Africa | 1982
+Survivor | Eye of the Tiger | 1982
+Europe | The Final Countdown | 1986
+Rick Astley | Never Gonna Give You Up | 1987
+Journey | Don't Stop Believin' | 1981
+Bee Gees | Stayin' Alive | 1977
+Earth, Wind & Fire | September | 1978
+Gloria Gaynor | I Will Survive | 1978
+Village People | Y.M.C.A. | 1978
+Boney M | Rasputin | 1978
+Whitney Houston | I Wanna Dance with Somebody | 1987
+Whitney Houston | I Will Always Love You | 1992
+Cyndi Lauper | Girls Just Want to Have Fun | 1983
+Eurythmics | Sweet Dreams (Are Made of This) | 1983
+Wham! | Last Christmas | 1984
+Wham! | Wake Me Up Before You Go-Go | 1984
+Madonna | Like a Prayer | 1989
+Madonna | Hung Up | 2005
+Prince | Purple Rain | 1984
+Tina Turner | The Best | 1989
+AC/DC | Highway to Hell | 1979
+AC/DC | Thunderstruck | 1990
+Nirvana | Smells Like Teen Spirit | 1991
+Oasis | Wonderwall | 1995
+Oasis | Don't Look Back in Anger | 1996
+Radiohead | Creep | 1992
+R.E.M. | Losing My Religion | 1991
+Metallica | Nothing Else Matters | 1991
+Metallica | Enter Sandman | 1991
+U2 | With or Without You | 1987
+U2 | Beautiful Day | 2000
+Dire Straits | Sultans of Swing | 1978
+Eagles | Hotel California | 1976
+Fleetwood Mac | Dreams | 1977
+The Beatles | Hey Jude | 1968
+The Beatles | Let It Be | 1970
+The Beatles | Here Comes the Sun | 1969
+The Rolling Stones | (I Can't Get No) Satisfaction | 1965
+Elton John | Rocket Man | 1972
+Elton John | I'm Still Standing | 1983
+Elton John | Cold Heart | 2021
+David Bowie | Heroes | 1977
+Pink Floyd | Another Brick in the Wall | 1979
+Lynyrd Skynyrd | Sweet Home Alabama | 1974
+John Denver | Take Me Home, Country Roads | 1971
+Neil Diamond | Sweet Caroline | 1969
+Bob Marley | Three Little Birds | 1977
+Stevie Wonder | Superstition | 1972
+Elvis Presley | Can't Help Falling in Love | 1961
+Bryan Adams | Summer of '69 | 1984
+Phil Collins | In the Air Tonight | 1981
+Bonnie Tyler | Total Eclipse of the Heart | 1983
+Kenny Loggins | Footloose | 1984
+Nena | 99 Luftballons | 1983
+Bruce Springsteen | Dancing in the Dark | 1984
+Van Halen | Jump | 1984
+Tears for Fears | Everybody Wants to Rule the World | 1985
+Aerosmith | I Don't Want to Miss a Thing | 1998
+Celine Dion | My Heart Will Go On | 1997
+Coolio | Gangsta's Paradise | 1995
+Fugees | Killing Me Softly | 1996
+2Pac | California Love | 1995
+Dr. Dre | Still D.R.E. | 1999
+Snap! | Rhythm Is a Dancer | 1992
+Haddaway | What Is Love | 1993
+Mariah Carey | All I Want for Christmas Is You | 1994
+Cher | Believe | 1998
+Ricky Martin | Livin' la Vida Loca | 1999`;
 
 let songsText=LS.get('tv_songs',DEFAULT);
-if(LS.get('tv_ver',1)<2){
- const k=l=>l.split('|').slice(0,2).map(x=>x.trim().toLowerCase()).join('|');
- const have=new Set(songsText.split('\n').map(k));
- const add=EXTRA.split('\n').filter(l=>l.trim()&&!have.has(k(l)));
- if(add.length&&LS.get('tv_songs',null)!==null){songsText=songsText.replace(/\s+$/,'')+'\n'+add.join('\n');LS.set('tv_songs',songsText)}
- LS.set('tv_ver',2);
+if(LS.get('tv_ver',1)<3){   // nieuwe standaardlijst (dec 2026): oude opgeslagen lijst vervangen
+ songsText=DEFAULT;try{localStorage.removeItem('tv_songs')}catch(e){}
+ LS.set('tv_ver',3);
 }
 let songs=[];
 let state=LS.get('tv_state',{drawn:[],cur:null,shown:false});
@@ -1326,11 +1543,16 @@ function landWheel(){
  const h=[...document.querySelectorAll('.hub')].find(e=>e.offsetParent);
  if(h){const r=h.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,45,.8)}
 }
+function prevHtml(){
+ const L=live.last;if(!L||live.phase!=='play'||!L.rows||!L.rows.length)return'';
+ const c=catOf(L.cat),rows=L.rows.slice().sort((a,b)=>b.ok-a.ok),fmt=a=>L.cat==='decade'?"jaren '"+String(a).slice(0,2):a;
+ return `<div class="prev ${rows.length>8?'many':''}"><div class="prev-h">Vorige ronde${c?` · <span style="color:${c.bg}">${c.label}</span>`:''}</div><div class="prev-s"><b>${esc(L.title)}</b><span>${esc(L.artist)} · ${esc(L.year)}</span></div><div class="prev-l">${rows.map(r=>{const p=P(r.id);return `<div class="prev-r ${r.ok?'ok':'no'}"><span class="av">${p?avOf(p):'👤'}</span><b>${esc(r.n)}</b><em>${r.a==null?'geen antwoord':esc(fmt(r.a))}</em><i>${r.ok?'✓':'✗'}</i></div>`}).join('')}</div></div>`;
+}
 function curSong(){return songs.find(s=>key(s)===state.cur)}
 function spotifyEmbed(u){const m=(u||'').match(/spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/track/${m[1]}`:null}
 function render(){
  const s=curSong();
- if(spinning){setStage(`<div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="title">${spinMsg}</div>`);setHub('…')}
+ if(spinning){setStage(`<div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="title">${spinMsg}</div>${prevHtml()}`);setHub('…')}
  else if(!s){setStage('<div class="q">🎵</div><div class="title">Druk op Draai</div><div class="status">Raad artiest, titel en jaar!</div>');setHub('🎵')}
  else{
   const ct=catOf((state.catOf||{})[state.cur]);setHub(ct?ct.label:'🎵');
@@ -1499,6 +1721,8 @@ function replay(){if(audio.src&&curInfo&&curInfo.found){audio.currentTime=0;audi
 $('#spin').onclick=()=>spin();$('#rev').onclick=reveal;$('#pp').onclick=togglePlay;$('#rep').onclick=replay;
 /* ---------- LIVE SPEL: telefoons als spelers (websocket) ---------- */
 const LINES=(()=>{const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(c=>i*5+c),[0,1,2,3,4].map(r=>r*5+i))}L.push([0,6,12,18,24],[4,8,12,16,20]);return L})();
+const avOf=p=>p&&p.av?(p.av.startsWith('data:')?`<img class="avi" src="${p.av}" alt="">`:esc(p.av)):AV[(p?p.idx:0)%25];
+const avTxt=p=>p&&p.av?(p.av.startsWith('data:')?'📸':p.av):AV[(p?p.idx:0)%25];
 const AV=['🦊','🐼','🐸','🦉','🐙','🦄','🐯','🐵','🐧','🦁','🐳','🦋','🐶','🐱','🐰','🐻','🐨','🐷','🐢','🦖','🦈','🦜','🐝','🦔','🐞'];
 const PCOL=Array.from({length:25},(_,i)=>`hsl(${Math.round(i*137.5)%360} 85% 66%)`);
 let live=LS.get('tv_live',null)||{players:{},order:[],phase:'lobby',auto:true,turn:null,spinner:null,won:[],nextIdx:0};
@@ -1542,22 +1766,24 @@ function onServer(m){
  if(m.t==='roster'){
   const on=new Set(m.players.filter(x=>x.connected).map(x=>x.id));
   m.players.forEach(x=>{if(!P(x.id)&&x.connected)ensureP(x.id,x.name);else if(P(x.id)){P(x.id).name=x.name}});
-  m.players.forEach(x=>{if(P(x.id))P(x.id).remote=!!x.remote});
-  live.order.forEach(id=>{const q=P(id),c=on.has(id);if(q.conn&&!c){q.offAt=Date.now();warnOff(q)}q.conn=c});
+  m.players.forEach(x=>{if(P(x.id)){P(x.id).remote=!!x.remote;if(x.av)P(x.id).av=x.av}});
+  live.order.forEach(id=>{const q=P(id),c=on.has(id);if(q.conn&&!c){q.offAt=Date.now();warnOff(q);connFx(q,false)}else if(!q.conn&&c&&q.offAt)connFx(q,true);q.conn=c});
   m.players.forEach(x=>{if(on.has(x.id))sendTo(x.id,stateFor(x.id))});
   fixTurn();saveLive();renderPlayers();renderLobby();return;
  }
  if(m.t==='join'||m.t==='rejoin'){
-  const p=ensureP(m.id,m.name);
+  const was=P(m.id),wasOff=!!(was&&!was.conn);
+  const p=ensureP(m.id,m.name);if(m.av)p.av=m.av;
+  if(wasOff)connFx(p,true);
   {const r=(m.players||[]).find(x=>x.id===m.id);p.remote=!!(r&&r.remote)}
   sendTo(m.id,stateFor(m.id));setTimeout(()=>syncMusicTo(m.id),400);
   if(live.phase==='play'&&!live.turn){live.turn=m.id}
   broadcastTurn();saveLive();renderPlayers();renderLobby();
-  if(m.t==='join')say(`${AV[p.idx%25]} ${p.name} doet mee!`);
+  if(m.t==='join')say(`${avTxt(p)} ${p.name} doet mee!`);
   return;
  }
  if(m.t==='leave'){
-  const p=P(m.id);if(p){if(p.conn){p.offAt=Date.now();warnOff(p)}p.conn=false}
+  const p=P(m.id);if(p){if(p.conn){p.offAt=Date.now();warnOff(p);connFx(p,false)}p.conn=false}
   if(live.turn===m.id){advanceTurn();broadcastTurn()}
   checkAllAnswered();saveLive();renderPlayers();renderLobby();return;
  }
@@ -1600,7 +1826,7 @@ function roundFor(p){
 function turnInfo(){const t=P(live.turn);return{who:live.turn,name:t&&t.name,ready:canSpinNow()}}
 function stateFor(id){
  const p=P(id);
- return{k:'state',name:p.name,av:AV[p.idx%25],col:PCOL[p.idx%25],card:cardOut(p),phase:live.phase,won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,cats:activeCats().map(c=>c.type),wheel:WCATS.map(c=>c.type),round:roundFor(p),turn:turnInfo(),n:state.drawn.length};
+ return{k:'state',name:p.name,av:p.av||AV[p.idx%25],col:PCOL[p.idx%25],card:cardOut(p),phase:live.phase,won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,cats:activeCats().map(c=>c.type),wheel:WCATS.map(c=>c.type),round:roundFor(p),turn:turnInfo(),n:state.drawn.length};
 }
 const broadcastTurn=()=>sendAll({k:'turn',...turnInfo()});
 
@@ -1637,7 +1863,7 @@ function checkAllAnswered(){
  if(!live.auto||!roundOpen())return;
  const act=live.order.map(P).filter(p=>p&&p.inRound&&(p.conn||holdsRound(p)));
  const held=act.filter(p=>!p.conn);if(held.length)autoT=setTimeout(checkAllAnswered,20500-Math.min(...held.map(p=>Date.now()-(p.offAt||0))));
- if(act.length&&act.every(p=>p.sub)){clearTimeout(autoT);say('Alle antwoorden binnen!');showAllIn(act);autoT=setTimeout(()=>{if(roundOpen())reveal(true)},2300)}
+ if(act.length&&act.every(p=>p.sub)){clearTimeout(autoT);cancelGrace();say('Alle antwoorden binnen!');showAllIn(act);autoT=setTimeout(()=>{if(roundOpen())reveal(true)},2300)}
 }
 /* --- beoordelen --- */
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
@@ -1676,9 +1902,11 @@ function judgeAll(){
  live.order.forEach(id=>{
   const p=P(id);if(!p)return;p.fresh=0;
   const nb=LINES.filter(l=>l.every(j=>p.card[j].ok)).length,prev=p.bingos||0,full=p.card.every(c=>c.ok);
-  if(nb>prev){p.bingos=nb;p.fresh=1;if(!live.won.includes(id))live.won.push(id);fresh.push({kind:'bingo',name:p.name,n:nb,prev,gain:nb-prev})}
-  if(full&&!p.full){p.full=true;p.fresh=2;live.fulls=(live.fulls||0)+1;const i=fresh.findIndex(f=>f.name===p.name&&f.kind==='bingo');if(i>=0)fresh.splice(i,1);fresh.push({kind:'full',name:p.name,rank:live.fulls})}
+  const snap=()=>({id,card:p.card.map(c=>({t:c.type,ok:c.ok})),lines:LINES.filter(l=>l.every(j=>p.card[j].ok)&&(p.pick==null||l.includes(p.pick)))});
+  if(nb>prev){p.bingos=nb;p.fresh=1;if(!live.won.includes(id))live.won.push(id);fresh.push({kind:'bingo',name:p.name,n:nb,prev,gain:nb-prev,...snap()})}
+  if(full&&!p.full){p.full=true;p.fresh=2;live.fulls=(live.fulls||0)+1;const i=fresh.findIndex(f=>f.name===p.name&&f.kind==='bingo');if(i>=0)fresh.splice(i,1);fresh.push({kind:'full',name:p.name,rank:live.fulls,...snap(),lines:[]})}
  });
+ live.last={title:s.title,artist:s.artist,year:s.year,cat,rows:live.order.filter(id=>P(id)&&P(id).res).map(id=>{const p=P(id);return{id,n:p.name,a:p.res.none?null:p.res.ans,ok:p.res.ok}})};
  resFn=()=>live.order.forEach(id=>{const p=P(id);if(p&&p.conn&&p.res)sendTo(id,{k:'result',res:p.res,card:cardOut(p),won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,fresh:p.fresh||0,song:p.remote?songInfo():undefined})});
  clearTimeout(resT);resT=setTimeout(flushRes,RV_LAST+400);
  broadcastTurn();saveLive();renderPlayers();
@@ -1716,7 +1944,7 @@ async function newGame(){
  audio.pause();clearTimeout(autoT);
  state={drawn:[],cur:null,shown:false};saveState();
  live.phase='lobby';live.won=[];live.turn=null;live.spinner=null;
- wsSend({t:'reset'});live.players={};live.order=[];live.nextIdx=0;live.fulls=0;WCATS=activeCats();WW=null;joinOpen=true;
+ wsSend({t:'reset'});live.last=null;live.players={};live.order=[];live.nextIdx=0;live.fulls=0;WCATS=activeCats();WW=null;joinOpen=true;
  saveLive();lastH=null;render();renderLobby();renderPlayers();
 }
 $('#reset').onclick=newGame;
@@ -1749,17 +1977,23 @@ function drawPlayers(){
  const box=$('#players'),ids=live.order.filter(id=>P(id)),n=ids.length;
  box.className='players c'+(n<=3?1:n<=8?2:n<=15?3:4);
  updatePills();applyFocus();
- if(!n){box._h='';box.innerHTML='<div class="pl-empty">Nog geen spelers.<br><small>Scan de QR-code — druk op <kbd>J</kbd></small></div>';return}
- const html=rbarHtml()+ids.map(id=>{
+ if(!n){box._h='';box._r=null;box.innerHTML='<div class="pl-empty">Nog geen spelers.<br><small>Scan de QR-code — druk op <kbd>J</kbd></small></div>';return}
+ const rb=rbarHtml(),html=ids.map(id=>{
   const p=P(id),[cls,txt]=statusOf(id,p);
   const mini=p.card.map((c,i)=>`<i class="m ${TYPES_CLS[c.type]} ${c.ok?'ok':''} ${(roundOpen()&&p.pick===i)?'pk':''}"></i>`).join('');
   const jx=p.justAt&&Date.now()-p.justAt<1500?Date.now()-p.justAt:-1;
   return `<div class="pl s-${cls} ${live.turn===id&&live.phase==='play'?'isturn':''} ${jx>=0?'just':''}" style="--pc:${PCOL[p.idx%25]}${jx>=0?`;--jd:-${jx}ms`:''}" data-id="${id}">
-   <div class="pl-t"><span class="av">${AV[p.idx%25]}</span><b>${esc(p.name)}</b>${p.remote?'<span class="rem" title="Speelt op afstand">🌐</span>':''}<button class="kick" title="Verwijderen">✕</button></div>
+   <div class="pl-t"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b>${p.remote?'<span class="rem" title="Speelt op afstand">🌐</span>':''}<button class="kick" title="Verwijderen">✕</button></div>
    <div class="pl-b"><div class="pl-s">${txt}</div><div class="mini">${mini}</div></div>
   </div>`}).join('');
- if(box._h===html)return;
- box._h=html;box.innerHTML=html;fitMini(box);
+ if(box._h===html){
+  if(box._r===rb)return;
+  const old=box.querySelector('.rbar');box._r=rb;
+  if(old&&rb)old.outerHTML=rb;else if(old)old.remove();else if(rb)box.insertAdjacentHTML('afterbegin',rb);
+  if(!old!==!rb)fitMini(box);
+  return;
+ }
+ box._h=html;box._r=rb;box.innerHTML=rb+html;fitMini(box);
 }
 function fitMini(box){
  box.style.setProperty('--mw','12rem');
@@ -1805,7 +2039,7 @@ function renderLobby(){
  if(url&&window.QR){try{QR.draw($('#qr'),qurl,{size:Math.min(innerHeight*.55,520),dark:'#150a28',light:'#ffffff',quiet:2})}catch(e){}}
  $('#lobAlt').innerHTML=lanUrls.length>1?'Werkt het niet? Probeer: '+lanUrls.map((u,i)=>`<button data-i="${i}" class="${i===urlIdx?'on':''}">${esc(u.replace('http://','').replace('/play',''))}</button>`).join(''):'';
  const ids=live.order.filter(id=>P(id));
- $('#lobPl').innerHTML=ids.length?ids.map(id=>{const p=P(id);return `<span class="chip ${p.conn?'':'off'}" style="--pc:${PCOL[p.idx%25]}"><span class="av">${AV[p.idx%25]}</span>${esc(p.name)}</span>`}).join(''):'<span class="mut">Wachten op de eerste speler…</span>';
+ $('#lobPl').innerHTML=ids.length?ids.map(id=>{const p=P(id);return `<span class="chip ${p.conn?'':'off'}" style="--pc:${PCOL[p.idx%25]}"><span class="av">${avOf(p)}</span>${esc(p.name)}</span>`}).join(''):'<span class="mut">Wachten op de eerste speler…</span>';
  drawCatPick();
  const n=ids.filter(id=>P(id).conn).length;
  const b=$('#lobStart');b.disabled=!n&&live.phase==='lobby';
@@ -1826,7 +2060,16 @@ const STEP={
  near:{w:'Jaartal',n:'het jaartal',v:'Vakje gekozen · vult het jaartal in',type:1}};
 function applyFocus(){
  const f=live.phase!=='play'?'idle':spinning?'wheel':roundOpen()?'answer':'idle',s=$('#spelen');
- if(s&&s.dataset.f!==f)s.dataset.f=f;
+ if(!s||s.dataset.f===f)return;
+ const kids=[...s.querySelectorAll('.play>*')],vis=s.classList.contains('on')&&s.offsetParent!==null;
+ const before=vis?kids.map(k=>k.getBoundingClientRect()):[];
+ s.dataset.f=f;
+ if(!vis)return;
+ kids.forEach((k,i)=>{
+  if(!k.animate)return;const a=k.getBoundingClientRect(),b=before[i],dx=b.left-a.left,dy=b.top-a.top;
+  if(Math.abs(dx)+Math.abs(dy)<2)return;
+  k.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:.55},{transform:'translate(0,0)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+ });
 }
 setInterval(applyFocus,250);
 function stepsHtml(p){
@@ -1846,13 +2089,9 @@ let rvT=0;
 function hideRV(){clearTimeout(rvT);clearTimeout(boomT);const r=$('#rv');if(r)r.className=''}
 function showAllIn(act){
  const r=$('#rv');clearTimeout(rvT);r.className='on allin';
- r.innerHTML=`<div class="ai"><div class="ai-ring"></div><div class="ai-t">Iedereen heeft geantwoord!</div><div class="ai-av">${act.map(p=>`<span>${AV[p.idx%25]}</span>`).join('')}</div><div class="ai-s">Het nummer wordt onthuld…</div></div>`;
+ r.innerHTML=`<div class="ai"><div class="ai-ring"></div><div class="ai-t">Iedereen heeft geantwoord!</div><div class="ai-av">${act.map(p=>`<span>${avOf(p)}</span>`).join('')}</div><div class="ai-s">Het nummer wordt onthuld…</div></div>`;
 }
-function boom(){
- try{if(typeof muted!=='undefined'&&muted)return;const A=window.AudioContext||window.webkitAudioContext,ac=new A(),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
-  o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(38,t+.6);g.gain.setValueAtTime(.7*Math.max(.3,typeof vol==='number'?vol:1),t);g.gain.exponentialRampToValueAtTime(.001,t+.7);
-  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.75);setTimeout(()=>ac.close(),1200)}catch(e){}
-}
+function boom(){try{if(!sfxOn())return;bass(ctxHB().currentTime,{f0:60,f1:27,g:1,len:1,punch:.9})}catch(e){}}
 let boomT=0;
 function showRV(){
  const s=curSong(),r=$('#rv');if(!s||!r)return;clearTimeout(graceT);live.graceAt=0;renderGrace();clearTimeout(rvT);clearTimeout(boomT);
@@ -1867,7 +2106,7 @@ function showRV(){
  const pl=live.order.map(P).filter(p=>p&&p.res),byIdx=(x,y)=>x.idx-y.idx;
  const good=pl.filter(p=>p.res.ok).sort(byIdx),bad=pl.filter(p=>!p.res.ok).sort(byIdx);
  const sz=Math.max(good.length,bad.length)<=4?'s1':pl.length<=16?'s2':'s3';
- const mk=(p,i)=>`<div class="rv-p ${p.res.ok?'good':'bad'}" style="--pc:${PCOL[p.idx%25]};--i:${i}"><span class="av">${AV[p.idx%25]}</span><b>${esc(p.name)}</b><em>${p.res.none?'geen antwoord':'“'+esc(p.res.ans)+'”'}</em><i>${p.res.ok?'✓':'✗'}</i></div>`;
+ const mk=(p,i)=>`<div class="rv-p ${p.res.ok?'good':'bad'}" style="--pc:${PCOL[p.idx%25]};--i:${i}"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em>${p.res.none?'geen antwoord':'“'+esc(p.res.ans)+'”'}</em><i>${p.res.ok?'✓':'✗'}</i></div>`;
  const col=(k,list,title,empty)=>`<div class="rv-col ${k} ${sz}"><div class="rv-ch"><span>${title}</span><b>${list.length}</b></div><div class="rv-list">${list.length?list.map(mk).join(''):`<div class="rv-none">${empty}</div>`}</div></div>`;
  const rows=`<div class="rv-cols">${col('good',good,'✓ Goed',pl.length?'Niemand… 😬':'')}${col('bad',bad,'✗ Fout',pl.length?'Iedereen goed! 🎉':'')}</div>`;
  const art=curInfo&&curInfo.art?`<img class="rv-art" src="${esc(curInfo.art)}">`:'<div class="rv-art rv-no">🎵</div>';
@@ -1895,19 +2134,29 @@ function renderGrace(){
   const w=g.querySelector('.gr-w');if(w)w.textContent=wait.length?'Nog bezig: '+wait.map(p=>p.name).join(' · '):'Iedereen heeft geantwoord ✓';
  }else if(g.className){g.className='';grN=-1}
 }
-let hbCtx=null;
+let hbCtx=null,sfxOut=null;
+const sfxOn=()=>!(typeof muted!=='undefined'&&muted);
+const sfxVol=()=>Math.max(.35,typeof vol==='number'?vol:.8);
+/* sub (sinus) + boventoon (driehoek) zodat ook tv-speakers de bas laten horen; alles via één compressor */
+function bass(at,o){
+ const ac=ctxHB(),{f0=60,f1=30,g=1,len=.5,punch=.5}=o||{},v=g*sfxVol();
+ const a=ac.createOscillator(),h=ac.createOscillator(),ga=ac.createGain(),gh=ac.createGain(),lp=ac.createBiquadFilter();
+ a.type='sine';h.type='triangle';lp.type='lowpass';lp.frequency.setValueAtTime(1100,at);lp.frequency.exponentialRampToValueAtTime(150,at+len*.6);
+ a.frequency.setValueAtTime(f0*(1+punch*1.6),at);a.frequency.exponentialRampToValueAtTime(f0,at+.035);a.frequency.exponentialRampToValueAtTime(f1,at+len);
+ h.frequency.setValueAtTime(f0*2*(1+punch),at);h.frequency.exponentialRampToValueAtTime(f0*2,at+.035);h.frequency.exponentialRampToValueAtTime(f1*2,at+len);
+ ga.gain.setValueAtTime(.0001,at);ga.gain.exponentialRampToValueAtTime(v,at+.008);ga.gain.exponentialRampToValueAtTime(.0001,at+len);
+ gh.gain.setValueAtTime(.0001,at);gh.gain.exponentialRampToValueAtTime(v*.4,at+.008);gh.gain.exponentialRampToValueAtTime(.0001,at+len*.7);
+ a.connect(ga);h.connect(lp);lp.connect(gh);ga.connect(sfxOut);gh.connect(sfxOut);
+ a.start(at);h.start(at);a.stop(at+len+.05);h.stop(at+len+.05);
+}
+function ping(at,f,len,g,type){
+ const ac=ctxHB(),o=ac.createOscillator(),gn=ac.createGain();o.type=type||'triangle';o.frequency.value=f;
+ gn.gain.setValueAtTime(.0001,at);gn.gain.exponentialRampToValueAtTime(g*sfxVol(),at+.012);gn.gain.exponentialRampToValueAtTime(.0001,at+len);
+ o.connect(gn);gn.connect(sfxOut);o.start(at);o.stop(at+len+.05);
+}
 function heartbeat(n){
- try{
-  if(typeof muted!=='undefined'&&muted)return;
-  const A=window.AudioContext||window.webkitAudioContext;if(!hbCtx)hbCtx=new A();if(hbCtx.state==='suspended')hbCtx.resume();
-  const ac=hbCtx,t=ac.currentTime,v=Math.max(.35,typeof vol==='number'?vol:.8),s=n<=1?1.25:n<=2?1.1:1;
-  const thump=(at,f0,f1,g,len)=>{
-   const o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter();
-   lp.type='lowpass';lp.frequency.value=260;o.type='sine';o2.type='triangle';
-   o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+len);o2.frequency.setValueAtTime(f0*2,at);o2.frequency.exponentialRampToValueAtTime(f1*2,at+len);
-   gn.gain.setValueAtTime(0.0001,at);gn.gain.exponentialRampToValueAtTime(g*v*s,at+.015);gn.gain.exponentialRampToValueAtTime(.0001,at+len);
-   o.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(ac.destination);o.start(at);o2.start(at);o.stop(at+len+.02);o2.stop(at+len+.02)};
-  thump(t,70,42,.95,.2);thump(t+.19,62,38,.7,.22);
+ try{if(!sfxOn())return;const t=ctxHB().currentTime,k=n<=1?1.15:n<=2?1.05:.95;
+  bass(t,{f0:58,f1:33,g:.95*k,len:.26,punch:.5});bass(t+.19,{f0:52,f1:30,g:.7*k,len:.3,punch:.35});
  }catch(e){}
 }
 setInterval(renderGrace,100);
@@ -1967,26 +2216,34 @@ async function wheelSync(){
  spinning=true;state.cur=null;render();
  const U=CATS.filter(c=>cur.includes(c.type)||wt.includes(c.type));
  WCATS=U;WW={};U.forEach(c=>WW[c.type]=cur.includes(c.type)?1:0);
- const wm=$('#wmsg'),nm=ty=>{const c=catOf(ty);return `<span class="wm-c" style="--c:${c.bg};--f:${c.fg}">${c.label}</span>`};
- const msg=gone.length?(`${gone.map(nm).join(' ')} <b>is klaar!</b><small>Iedereen heeft alle ${gone.map(g=>CLR[g]).join(' en ')} vakjes</small>`):(`${added.map(nm).join(' ')} <b>is terug op het rad</b>`);
- wm.innerHTML=`<div class="wm-in">${msg}</div>`;wm.className='on';
- drawWheel();
+ const ov=$('#wmsg'),nm=ty=>{const c=catOf(ty);return `<span class="wm-c" style="--c:${c.bg};--f:${c.fg}">${c.label}</span>`};
+ const c0=catOf(gone[0]||added[0])||{bg:'#ffd23f'};
+ ov.style.setProperty('--c',c0.bg);
+ ov.innerHTML=`<div class="wm-box"><div class="wm-k">${gone.length?'✔ KLEUR COMPLEET':'↩ TERUG OP HET RAD'}</div>
+  <div class="wm-w"><div class="wm-p"></div><canvas class="wm-cv" width="900" height="900"></canvas></div>
+  <div class="wm-t">${gone.length?gone.map(nm).join(' ')+' <b>gaat van het rad</b>':added.map(nm).join(' ')+' <b>doet weer mee</b>'}</div>
+  <div class="wm-s">${gone.length?`Iedereen heeft alle ${gone.map(g=>CLR[g]).join(' en ')} vakjes af 🎉`:'Er is weer iemand met open vakjes in deze kleur'}</div>
+  <div class="wm-n">${want.length?'Nog op het rad: '+want.map(c=>nm(c.type)).join(' '):''}</div></div>`;
+ ov.className='on';
+ const cv=ov.querySelector('canvas');
+ // het segment bovenaan zetten zodat je ziet welk stuk verdwijnt
+ const gi=U.findIndex(c=>c.type===(gone[0]||added[0]));cv.style.transform=`rotate(${-(gi+.5)*360/U.length}deg)`;
+ drawOne(cv);boom();
  await new Promise(res=>{
-  const t0=performance.now(),FL=700,MV=1400;
+  const t0=performance.now(),FL=1100,MV=1700;let n=0;
   (function f(){
    const el=performance.now()-t0;
-   WF=gone[0]||null;WFa=el<FL?(.55*Math.abs(Math.sin(el/FL*Math.PI*3))):0;
+   WF=gone[0]||added[0]||null;WFa=el<FL?(.6*Math.abs(Math.sin(el/FL*Math.PI*3))):0;
    const k=Math.max(0,Math.min(1,(el-FL)/MV)),e=easeIO(k);
    U.forEach(c=>{if(gone.includes(c.type))WW[c.type]=1-e;else if(added.includes(c.type))WW[c.type]=e});
-   drawWheel();
+   if(n++%2===0||el>=FL+MV)drawOne(cv);
    if(el<FL+MV)requestAnimationFrame(f);else res();
   })();
  });
- WF=null;WCATS=want;WW=null;drawWheel();boom();
- const h=[...document.querySelectorAll('.wheelwrap')].find(e=>e.offsetParent);
- if(h){const r=h.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,gone.length?60:30,.9)}
- await new Promise(r=>setTimeout(r,900));
- wm.className='';spinning=false;
+ WF=null;WCATS=want;WW=null;drawWheel();drawOne(cv);cv.style.transform='';ov.classList.add('done');boom();
+ confetti(innerWidth/2,innerHeight*.45,gone.length?80:40,1.1);
+ await new Promise(r=>setTimeout(r,1500));
+ ov.className='';ov.innerHTML='';spinning=false;
 }
 
 /* --- bingo / volle kaart op de tv (wachtrij) --- */
@@ -1996,33 +2253,33 @@ let winQ=[],winBusy=false,winT=0,fxT=0;
 function queueWin(it){winQ.push(it);if(!winBusy)nextWin()}
 function fanfare(full){
  try{
-  if(typeof muted!=='undefined'&&muted)return;
-  const A=window.AudioContext||window.webkitAudioContext,ac=new A(),t=ac.currentTime,v=Math.max(.3,typeof vol==='number'?vol:.8);
+  if(!sfxOn())return;const t=ctxHB().currentTime;
+  bass(t,{f0:62,f1:28,g:1,len:.9,punch:.9});if(full){bass(t+.55,{f0:62,f1:28,g:.9,len:.5,punch:.7});bass(t+1,{f0:66,f1:25,g:1.15,len:1.4,punch:1})}
   const N=full?[523,659,784,1047,1319,1568,2093,1568,2093]:[523,659,784,1047];
-  N.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=t+i*(full?.11:.12);o.type='triangle';o.frequency.value=f;
-   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.32*v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+(i===N.length-1?(full?1.4:.7):.28));o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+1.5)});
-  setTimeout(()=>ac.close(),2500);
+  N.forEach((f,i)=>ping(t+i*(full?.11:.12),f,i===N.length-1?(full?1.4:.7):.28,.26));
  }catch(e){}
 }
 function nextWin(){
  const it=winQ.shift(),w=$('#winner');
- if(!it){winBusy=false;w.classList.remove('on');w.className='';return}
+ if(!it){winBusy=false;w.className='';return}
  winBusy=true;
- let html,dur;
+ let txt,dur;
+ const pl=P(it.id),hl=new Set((it.lines||[]).flat());
+ const card=it.card?`<figure class="wn-card ${it.kind}"><figcaption><span class="av">${pl?avOf(pl):''}</span>${esc(it.name)}</figcaption><span class="wn-grid">${it.card.map((c,i)=>{const k=catOf(c.t)||{bg:'#888'};return `<i class="${c.ok?'ok':''} ${hl.has(i)?'ln':''}" style="--b:${k.bg};--i:${i}">${c.ok?'✓':''}</i>`}).join('')}</span></figure>`:'';
  if(it.kind==='full'){
-  html=`<section class="wn full"><span class="wn-e">🏆</span><h1>VOLLE KAART!</h1><p class="wn-n">${esc(it.name)}</p><p class="wn-s">${it.rank===1?'👑 Als eerste alle 25 vakjes vol! 👑':'Ook alle 25 vakjes vol! · #'+it.rank}</p></section><span class="fl f1">⭐</span><span class="fl f2">🎊</span><span class="fl f3">🎉</span><span class="fl f4">✨</span><span class="fl f5">🥳</span><span class="fl f6">🏅</span>`;dur=11000;
+  txt=`<section class="wn full"><span class="wn-e">🏆</span><h1>VOLLE KAART!</h1><p class="wn-n">${esc(it.name)}</p><p class="wn-s">${it.rank===1?'👑 Als eerste alle 25 vakjes vol! 👑':'Ook alle 25 vakjes vol! · #'+it.rank}</p></section>`;dur=11000;
  }else{
   const first=it.prev===0;
   const title=it.gain>1?(first?'DUBBELE BINGO!':`${it.gain}× BINGO!`):'BINGO!';
   const sub=first?(it.gain>1?'twee rijen tegelijk!':'heeft een rij vol!'):`voor de ${ORD[it.n]||it.n+'e'} keer bingo!`;
-  html=`<section class="wn bingo ${first?'':'again'}"><span class="wn-e">${first?'🎉':'🔥'}</span><h1>${title}</h1><p class="wn-n">${esc(it.name)}</p><p class="wn-s">${sub}</p></section>`;dur=6500;
+  txt=`<section class="wn bingo ${first?'':'again'}"><span class="wn-e">${first?'🎉':'🔥'}</span><h1>${title}</h1><p class="wn-n">${esc(it.name)}</p><p class="wn-s">${sub}</p></section>`;dur=7500;
  }
- w.className='on '+it.kind;w.innerHTML=html;
+ w.className='on '+it.kind;
+ w.innerHTML=`<article class="wn-row">${txt}${card}</article>`+(it.kind==='full'?'<span class="fl f1">⭐</span><span class="fl f2">🎊</span><span class="fl f3">🎉</span><span class="fl f4">✨</span>':'');
  fanfare(it.kind==='full');
  clearInterval(fxT);let k=0;const burst=()=>{
-  confetti(innerWidth*(.15+Math.random()*.7),innerHeight*(.25+Math.random()*.4),it.kind==='full'?110:70,it.kind==='full'?1.5:1.2);
-  if(it.kind==='full'&&k%3===0)confetti(innerWidth*Math.random(),innerHeight*.15,60,1.8);k++};
- burst();fxT=setInterval(burst,it.kind==='full'?520:800);
+  confetti(innerWidth*(.15+Math.random()*.7),innerHeight*(.25+Math.random()*.4),it.kind==='full'?90:60,it.kind==='full'?1.5:1.2);k++};
+ burst();fxT=setInterval(burst,it.kind==='full'?650:950);
  clearTimeout(winT);winT=setTimeout(()=>{clearInterval(fxT);w.className='';setTimeout(nextWin,350)},dur);
 }
 $('#winner').onclick=()=>{clearTimeout(winT);clearInterval(fxT);$('#winner').className='';setTimeout(nextWin,200)};
@@ -2036,18 +2293,31 @@ function answerFx(p){
   el.innerHTML=`<span class="at-i">✅</span><b>${esc(p.name)}</b> heeft geantwoord<small>${left?`nog ${left} te gaan`:'iedereen is klaar!'}</small>`;
   box.appendChild(el);setTimeout(()=>el.remove(),2600);
   while(box.children.length>3)box.firstChild.remove();
-  if(typeof muted!=='undefined'&&muted)return;
-  const A=window.AudioContext||window.webkitAudioContext;if(!hbCtx)hbCtx=new A();if(hbCtx.state==='suspended')hbCtx.resume();
-  const ac=hbCtx,t=ac.currentTime,v=Math.max(.3,typeof vol==='number'?vol:.8);
-  [[880,0],[1319,.09]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22*v,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.3)});
+  if(!sfxOn())return;const t=ctxHB().currentTime;
+  bass(t,{f0:110,f1:70,g:.5,len:.14,punch:.3});ping(t+.02,880,.2,.1,'sine');ping(t+.1,1319,.25,.1,'sine');
+ }catch(e){}
+}
+function connFx(p,on){
+ try{
+  const box=$('#anstoast');if(!box||live.phase==='lobby')return;
+  const el=document.createElement('div');el.className='at '+(on?'back':'off');
+  el.innerHTML=on?`<span class="at-i">📶</span><b>${esc(p.name)}</b> is weer online`:`<span class="at-i">📴</span><b>${esc(p.name)}</b> is offline`;
+  box.appendChild(el);setTimeout(()=>el.remove(),3200);
+  while(box.children.length>3)box.firstChild.remove();
+  if(!sfxOn())return;const t=ctxHB().currentTime;
+  if(on){ping(t,660,.18,.1,'sine');ping(t+.1,990,.25,.1,'sine')}else{bass(t,{f0:90,f1:50,g:.5,len:.3,punch:.1})}
  }catch(e){}
 }
 
 /* --- geluid bij de onthulling: afhankelijk van de uitslag --- */
-function ctxHB(){const A=window.AudioContext||window.webkitAudioContext;if(!hbCtx)hbCtx=new A();if(hbCtx.state==='suspended')hbCtx.resume();return hbCtx}
+function ctxHB(){
+ const A=window.AudioContext||window.webkitAudioContext;
+ if(!hbCtx){hbCtx=new A();const c=hbCtx.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;c.attack.value=.004;c.release.value=.22;sfxOut=hbCtx.createGain();sfxOut.gain.value=.95;sfxOut.connect(c);c.connect(hbCtx.destination)}
+ if(hbCtx.state==='suspended')hbCtx.resume();return hbCtx;
+}
 function revealSound(){
  try{
-  if(typeof muted!=='undefined'&&muted)return;
+  if(!sfxOn())return;
   const pl=live.order.map(P).filter(p=>p&&p.res),ans=pl.length,good=pl.filter(p=>p.res.ok).length;
   if(!ans){boom();return}
   if(good===0)wrongSound();else if(good===ans)superBeat();else boom();
@@ -2055,33 +2325,23 @@ function revealSound(){
 }
 function wrongSound(){
  try{
-  const ac=ctxHB(),t=ac.currentTime,v=Math.max(.3,typeof vol==='number'?vol:.8);
-  [[392,0,.28],[370,.3,.28],[349,.6,.28],[262,.9,.8]].forEach(([f,d,l],i)=>{
-   const o=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain(),lp=ac.createBiquadFilter();
-   o.type='sawtooth';o.frequency.setValueAtTime(f,t+d);if(i===3)o.frequency.exponentialRampToValueAtTime(f*.82,t+d+l);
-   lfo.frequency.value=i===3?7:0;lg.gain.value=i===3?12:0;lfo.connect(lg);lg.connect(o.frequency);
-   lp.type='lowpass';lp.frequency.value=900;
-   g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.3*v,t+d+.03);g.gain.setValueAtTime(.3*v,t+d+l*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d+l);
-   o.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t+d);lfo.start(t+d);o.stop(t+d+l+.05);lfo.stop(t+d+l+.05)});
-  const n=ac.createOscillator(),ng=ac.createGain();n.type='sine';n.frequency.setValueAtTime(90,t);n.frequency.exponentialRampToValueAtTime(35,t+.5);ng.gain.setValueAtTime(.5*v,t);ng.gain.exponentialRampToValueAtTime(.001,t+.6);n.connect(ng);ng.connect(ac.destination);n.start(t);n.stop(t+.65);
+  if(!sfxOn())return;const t=ctxHB().currentTime;
+  // "womp womp womp wooomp": dalende bas met een zachte trombone-laag erboven
+  [[98,0,.3],[92,.32,.3],[87,.64,.3]].forEach(([f,d,l])=>{bass(t+d,{f0:f,f1:f*.94,g:.8,len:l,punch:.15});ping(t+d,f*2,l*.9,.07,'sawtooth')});
+  bass(t+.98,{f0:78,f1:34,g:1,len:1.1,punch:.1});ping(t+.98,156,.9,.06,'sawtooth');
  }catch(e){}
 }
 function superBeat(){
  try{
-  const ac=ctxHB(),t=ac.currentTime,v=Math.max(.35,typeof vol==='number'?vol:.8);
-  const th=(at,f0,f1,g,len)=>{const o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;o.type='sine';o2.type='triangle';
-   o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+len);o2.frequency.setValueAtTime(f0*2,at);o2.frequency.exponentialRampToValueAtTime(f1*2,at+len);
-   gn.gain.setValueAtTime(.0001,at);gn.gain.exponentialRampToValueAtTime(g*v,at+.012);gn.gain.exponentialRampToValueAtTime(.0001,at+len);
-   o.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(ac.destination);o.start(at);o2.start(at);o.stop(at+len+.02);o2.stop(at+len+.02)};
-  // drie versnellende lub-dubs, de laatste met een diepe slag
-  [[0,.95],[.46,1],[.86,1.05]].forEach(([d,g],i)=>{th(t+d,78,40,g,.22);th(t+d+.17,66,36,g*.72,.24)});
-  th(t+1.2,150,30,1.15,.9);
-  // stijgende zwiep + glinstering
-  const sw=ac.createOscillator(),sg=ac.createGain();sw.type='sawtooth';sw.frequency.setValueAtTime(220,t+.2);sw.frequency.exponentialRampToValueAtTime(1760,t+1.2);
-  sg.gain.setValueAtTime(.0001,t+.2);sg.gain.exponentialRampToValueAtTime(.06*v,t+1.1);sg.gain.exponentialRampToValueAtTime(.0001,t+1.35);
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(400,t+.2);lp.frequency.exponentialRampToValueAtTime(5000,t+1.2);
-  sw.connect(lp);lp.connect(sg);sg.connect(ac.destination);sw.start(t+.2);sw.stop(t+1.4);
-  [1047,1319,1568,2093].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=t+1.2+i*.07;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.2*v,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+.6);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.65)});
+  if(!sfxOn())return;const ac=ctxHB(),t=ac.currentTime,v=sfxVol();
+  // drie versnellende hartslagen en dan een diepe slag met glinstering
+  [[0,.9],[.46,1],[.86,1.08]].forEach(([d,g])=>{bass(t+d,{f0:58,f1:33,g,len:.24,punch:.5});bass(t+d+.17,{f0:52,f1:30,g:g*.72,len:.26,punch:.35})});
+  bass(t+1.22,{f0:64,f1:26,g:1.15,len:1.3,punch:1});
+  const sw=ac.createOscillator(),sg=ac.createGain(),lp=ac.createBiquadFilter();sw.type='sawtooth';sw.frequency.setValueAtTime(110,t+.2);sw.frequency.exponentialRampToValueAtTime(880,t+1.2);
+  lp.type='lowpass';lp.frequency.setValueAtTime(300,t+.2);lp.frequency.exponentialRampToValueAtTime(4000,t+1.2);
+  sg.gain.setValueAtTime(.0001,t+.2);sg.gain.exponentialRampToValueAtTime(.07*v,t+1.12);sg.gain.exponentialRampToValueAtTime(.0001,t+1.32);
+  sw.connect(lp);lp.connect(sg);sg.connect(sfxOut);sw.start(t+.2);sw.stop(t+1.4);
+  [1047,1319,1568,2093].forEach((f,i)=>ping(t+1.22+i*.07,f,.6,.16));
  }catch(e){}
 }
 /* --- automatische lite-modus bij trage browsers (bv. tv-box) --- */

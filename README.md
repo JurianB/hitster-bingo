@@ -38,3 +38,9 @@ De tv-pagina meet de framerate en schakelt bij trage browsers (bv. Formuler) aut
 
 ## Nieuw spel werkt niet / oude stand blijft staan
 Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `TV_KEY`. "Nieuw spel" gebruikt een eigen bevestigingsvenster (werkt met afstandsbediening: pijltjes + OK, Terug = annuleren). Blijft een browser toch een oude stand tonen, open dan één keer `/tv?key=...&reset=1`.
+
+## Update december 2026
+- **Nummerlijst:** nieuwe standaardlijst (452 nummers, vooral 2000–2020, plus bekende klassiekers, Nederlandstalig en "billenmuziek"). Een eerder opgeslagen lijst wordt één keer vervangen; daarna kun je hem weer zelf aanpassen onder *Nummers*.
+- **Avatar/selfie:** spelers kiezen bij het joinen een avatar of maken een selfie (wordt verkleind tot 112 px en alleen naar de tv gestuurd).
+- **Antwoord-popup** op de telefoon, **vorige antwoorden** op de tv tijdens het draaien, **kaart van de winnaar** bij bingo, **online/offline-meldingen**, fullscreen **kleur compleet**.
+- `public/tv.html` en `public/play.html` zijn nu de bron; de map `build/` is vervallen.

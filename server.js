@@ -89,7 +89,8 @@ server.on('upgrade',(req,sock)=>{
 
 /* ---------- kamers: server is alleen post (de tv beslist). Elke tv heeft een eigen kamer + roomcode ---------- */
 const rooms=new Map();             // code -> {code,tv,players:Map(id->{ws,name,connected,remote}),idle}
-const roster=r=>[...r.players].map(([id,p])=>({id,name:p.name,connected:p.connected,remote:!!p.remote}));
+const roster=(r,av)=>[...r.players].map(([id,p])=>({id,name:p.name,connected:p.connected,remote:!!p.remote,...(av&&p.av?{av:p.av}:{})}));
+const cleanAv=v=>typeof v==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v.length<=24000:v.length>0&&v.length<=8&&!/[<>&"']/.test(v))?v:'';
 const toTV=(r,o)=>r.tv&&r.tv.send(o);
 function newCode(){let c;do{c=(!rooms.size&&FIRST.length===4)?FIRST:rnd()}while(rooms.has(c));return c}
 function getRoom(code){
@@ -101,7 +102,7 @@ function attach(ws,role,ip,want){
  if(role==='tv'){
   const r=getRoom(want);
   if(r.tv&&r.tv!==ws){r.tv.send({t:'replaced'});r.tv.close()}
-  r.tv=ws;ws.send({t:'room',code:r.code});ws.send({t:'roster',players:roster(r)});
+  r.tv=ws;ws.send({t:'room',code:r.code});ws.send({t:'roster',players:roster(r,true)});
   for(const p of r.players.values())p.connected&&p.ws.send({t:'tv',on:true});
   ws.onclose=()=>{if(r.tv===ws){r.tv=null;r.idle=Date.now();for(const p of r.players.values())p.connected&&p.ws.send({t:'tv',on:false})}};
   ws.onmessage=m=>{
@@ -128,9 +129,10 @@ function attach(ws,role,ip,want){
    const old=r.players.get(id);
    if(!old&&r.players.size>=MAXP){ws.send({t:'full'});return ws.close()}
    if(old&&old.connected&&old.ws!==ws){old.ws.onclose=null;old.ws.send({t:'kicked',why:'elders'});old.ws.close()}
-   r.players.set(id,{ws,name,connected:true,remote:!!o.remote});
+   const av=cleanAv(o.av)||(old&&old.av)||'';
+   r.players.set(id,{ws,name,connected:true,remote:!!o.remote,av});
    ws.send({t:'welcome',id,tv:!!r.tv});
-   toTV(r,{t:old?'rejoin':'join',id,name,players:roster(r)});
+   toTV(r,{t:old?'rejoin':'join',id,name,av,players:roster(r)});
   }else if(id){
    if(o.t==='ping'){ws.send({t:'pong',c:o.c});return}
    if(o.t==='rename'){const p=r.players.get(id);if(p){p.name=String(o.name||'').slice(0,16)||p.name;toTV(r,{t:'roster',players:roster(r)})}}
