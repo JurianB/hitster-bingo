@@ -35,3 +35,6 @@ Elke tv die verbindt krijgt een eigen kamer met eigen roomcode; spelers komen al
 
 ## Prestaties (tv-box)
 De tv-pagina meet de framerate en schakelt bij trage browsers (bv. Formuler) automatisch een lite-modus in (geen blur/glow/gradiënt-animaties, minder confetti). Forceren met `/tv?key=...&lite=1`, uitzetten met `&lite=0` (de keuze wordt onthouden).
+
+## Nieuw spel werkt niet / oude stand blijft staan
+Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `TV_KEY`. "Nieuw spel" gebruikt een eigen bevestigingsvenster (werkt met afstandsbediening: pijltjes + OK, Terug = annuleren). Blijft een browser toch een oude stand tonen, open dan één keer `/tv?key=...&reset=1`.

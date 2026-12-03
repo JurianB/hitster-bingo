@@ -781,6 +781,13 @@ html.lite #grace .gr-ring{display:none}
 .pl.just::after{content:'✓ Antwoord!';position:absolute;right:.5rem;top:.4rem;background:#6df0a2;color:#06301a;font-weight:900;font-size:.8rem;padding:.1rem .6rem;border-radius:1rem;animation:plStamp 1.5s var(--jd,0ms) ease-out both}
 @keyframes plPop{0%{transform:scale(1);box-shadow:0 0 0 0 #6df0a2}25%{transform:scale(1.09);box-shadow:0 0 0 .9rem #6df0a266,0 0 3rem #6df0a2}100%{transform:scale(1);box-shadow:0 0 0 2rem #6df0a200}}
 @keyframes plStamp{0%{transform:scale(2.6) rotate(-14deg);opacity:0}18%{transform:scale(1) rotate(-6deg);opacity:1}80%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-6deg)}}
+#cfm{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:#05020bd9}
+#cfm.on{display:flex}
+#cfm .cfm-b{background:#1c1038;border:.2rem solid #ff7ab8;border-radius:1.4rem;padding:2rem 2.4rem;max-width:min(42rem,86vw);text-align:center;box-shadow:0 1rem 4rem #000c}
+#cfm p{margin:0 0 1.6rem;font-size:min(2.4vw,4vh);font-weight:700;line-height:1.35}
+#cfm .cfm-b div{display:flex;gap:1rem;justify-content:center}
+#cfm button{font-size:min(2.2vw,3.6vh);padding:.7rem 1.6rem}
+#cfm button:focus{outline:.25rem solid #ffd23f;outline-offset:.2rem}
 </style>
 </head>
 <body>
@@ -865,6 +872,8 @@ html.lite #grace .gr-ring{display:none}
 <script>
 const $=s=>document.querySelector(s);
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+
+(function(){const q=new URLSearchParams(location.search);if(q.get('reset')==='1'){['tv_state','tv_live','tv_cards','tv_room'].forEach(k=>localStorage.removeItem(k));q.delete('reset');location.replace(location.pathname+(q.toString()?'?'+q:''));throw new Error('reset')}})();
 const DEFAULT_BASE=`ABBA | Dancing Queen | 1976
 Queen | Bohemian Rhapsody | 1975
 Michael Jackson | Billie Jean | 1982
@@ -1193,7 +1202,7 @@ function loadSongs(){
   drawWheel();
 }
 $('#save').onclick=()=>{songsText=$('#songs').value;LS.set('tv_songs',songsText);loadSongs();$('#msg').textContent=songs.length+' nummers opgeslagen';render()};
-$('#def').onclick=()=>{if(confirm('Standaardlijst terugzetten?')){songsText=DEFAULT;LS.set('tv_songs',songsText);loadSongs();render()}};
+$('#def').onclick=()=>{askConfirm('Standaardlijst terugzetten?','Terugzetten').then(ok=>{if(ok){songsText=DEFAULT;LS.set('tv_songs',songsText);loadSongs();render()}})};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#songs').value],{type:'text/plain'}));a.download='nummers.txt';a.click()};
 $('#impb').onclick=()=>$('#imp').click();
 $('#imp').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('#songs').value=t.replace(/\r/g,'').replace(/;/g,'|')})};
@@ -1684,8 +1693,26 @@ function startGame(){
  fixTurn();live.order.forEach(id=>{if(P(id).conn)sendTo(id,stateFor(id))});
  sendAll({k:'phase',phase:'play'});broadcastTurn();saveLive();renderLobby();renderPlayers();render();
 }
-function newGame(){
- if(!confirm('Nieuw spel starten? Alle spelers worden losgekoppeld en moeten opnieuw meedoen (naam bevestigen en kiezen: zelfde kamer of op afstand).'))return;
+/* --- eigen bevestigingsvenster (confirm() werkt niet in tv-browsers) --- */
+function askConfirm(msg,yes){
+ return new Promise(res=>{
+  let d=document.getElementById('cfm');if(!d){d=document.createElement('div');d.id='cfm';document.body.appendChild(d)}
+  d.innerHTML='<div class="cfm-b"><p></p><div><button class="pri" data-y="1"></button><button data-y="0">Annuleren</button></div></div>';
+  d.querySelector('p').textContent=msg;d.querySelector('[data-y="1"]').textContent=yes||'Ja';d.className='on';
+  const bs=[...d.querySelectorAll('button')];
+  const done=v=>{d.className='';document.removeEventListener('keydown',kd,true);res(v)};
+  const kd=e=>{
+   e.stopPropagation();
+   if(e.key==='Escape'||e.key==='Backspace'||e.key==='GoBack'){e.preventDefault();done(false)}
+   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();const i=bs.indexOf(document.activeElement);bs[(i+1)%2].focus()}
+  };
+  document.addEventListener('keydown',kd,true);
+  d.onclick=e=>{const b=e.target.closest('button');if(b)done(b.dataset.y==='1');else if(e.target===d)done(false)};
+  setTimeout(()=>bs[0].focus(),30);
+ });
+}
+async function newGame(){
+ if(!await askConfirm('Nieuw spel starten? Alle spelers worden losgekoppeld en moeten opnieuw meedoen (naam bevestigen en kiezen: zelfde kamer of op afstand).','Ja, nieuw spel'))return;
  audio.pause();clearTimeout(autoT);
  state={drawn:[],cur:null,shown:false};saveState();
  live.phase='lobby';live.won=[];live.turn=null;live.spinner=null;
@@ -1746,7 +1773,7 @@ const TYPES_CLS={title:'t-title',year:'t-year',artist:'t-artist',decade:'t-decad
 $('#players').onclick=e=>{
  const k=e.target.closest('.kick');if(!k)return;
  const id=k.closest('.pl').dataset.id,p=P(id);
- if(p&&confirm(`${p.name} verwijderen?`)){wsSend({t:'kick',id});delete live.players[id];live.order=live.order.filter(x=>x!==id);live.won=live.won.filter(x=>x!==id);if(live.turn===id){advanceTurn();broadcastTurn()}saveLive();renderPlayers();renderLobby();checkAllAnswered()}
+ if(p)askConfirm(`${p.name} verwijderen?`,'Verwijderen').then(ok=>{if(!ok)return;wsSend({t:'kick',id});delete live.players[id];live.order=live.order.filter(x=>x!==id);live.won=live.won.filter(x=>x!==id);if(live.turn===id){advanceTurn();broadcastTurn()}saveLive();renderPlayers();renderLobby();checkAllAnswered()})
 };
 setInterval(()=>{if(roundOpen())renderPlayers()},1000);
 function updatePills(){
