@@ -850,6 +850,72 @@ html.lite .wn-grid i.ln{box-shadow:0 0 0 .22rem #fff}
 /* focus-wissel v2: geen vaste schaal meer op het rad (gaf een sprong aan het eind) */
 #spelen[data-f=wheel] .wheelwrap,#spelen[data-f=answer] .wheelwrap{transform:none}
 #spelen .wheelwrap,#spelen .players,#spelen .play>div:nth-child(2){will-change:transform}
+
+/* ===== tv-spelscherm v3: twee schermvullende pagina's ===== */
+body.ingame nav{display:none}
+body.ingame #spelen.on{position:fixed;inset:0;padding:0;margin:0;display:block;overflow:hidden;animation:none}
+#spelen .play{position:absolute;inset:0;display:block;transition:none}
+#spelen .play>.pgA,#spelen .play>.pgB{position:absolute;inset:0;padding:3.5vh 3.5vw;display:flex!important;grid-template-columns:none;opacity:1;filter:none;transition:transform .75s cubic-bezier(.5,0,.15,1);will-change:transform}
+#spelen[data-v=round] .pgA{transform:translateX(-102%)}
+#spelen[data-v=wheel] .pgB{transform:translateX(102%)}
+/* pagina A: rad + wie is er aan de beurt */
+#spelen .play>.pgA{flex-direction:row;align-items:center;justify-content:center;gap:3vw}
+.pgA .wcol{flex:1.25;display:flex;align-items:center;justify-content:center;min-width:0}
+#spelen .pgA .wheelwrap{width:min(86vh,52vw);margin:0;transform:none;opacity:1;filter:none;transition:none}
+.pgA .scol{flex:1;min-width:0;height:100%;display:flex;align-items:center}
+#spelen .pgA .stage{background:none;border:0;box-shadow:none;padding:0;min-height:0;width:100%;max-height:100%;animation:none;gap:2vh;overflow:hidden}
+.tn{display:flex;flex-direction:column;align-items:center;gap:.6vh;text-align:center}
+.tn-av{font-size:min(13vh,9vw);line-height:1.1}.tn-av .avi{width:1.15em;height:1.15em;box-shadow:0 0 0 .06em #ffffff66}
+.tn-n{font-size:min(9vh,5.6vw);font-weight:900;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn-t{font-size:min(4.4vh,2.8vw);font-weight:800;color:#ffd23f}
+.tn-h{font-size:min(3vh,1.9vw);font-weight:700;opacity:.75;margin-top:.6vh}
+#spelen .pgA .prev{font-size:min(2.5vh,1.5vw);max-width:34rem;margin:1vh auto 0;background:#ffffff0c;border-radius:1.2rem;padding:1.4vh 1.2vw}
+/* pagina B: opdracht + kaarten van de spelers */
+#spelen .play>.pgB{flex-direction:column;justify-content:flex-start;gap:2vh}
+#rhead{position:relative;flex:none;display:flex;align-items:center;gap:2vw;padding:1.8vh 2vw 2.4vh;border-radius:1.6rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c,#888) 38%,#150a28),#1a0f30);border:.2rem solid var(--c,#888);overflow:hidden}
+.rh-chip{flex:none;background:var(--c);color:var(--f);border-radius:1.2rem;padding:.8vh 1.6vw;font-size:min(5.4vh,3.4vw);font-weight:900;line-height:1.05;text-align:center}
+.rh-chip small{display:block;font-size:.4em;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.rh-main{flex:1;min-width:0}
+.rh-ask{font-size:min(5.6vh,3.5vw);font-weight:900;line-height:1.1}
+.rh-mean{font-size:min(2.8vh,1.75vw);opacity:.85;font-weight:600;margin-top:.4vh}
+.rh-warn{font-size:min(2.2vh,1.4vw);color:#ffd23f;margin-top:.4vh}.rh-warn a{color:#fff}
+.rh-side{flex:none;display:flex;align-items:center;gap:1.6vw}
+#rhead .eq{height:min(7vh,4.4vw);margin:0}
+#rhead .bar{position:absolute;left:0;right:0;bottom:0;height:.7vh;margin:0;border-radius:0;background:#ffffff1f;width:auto}
+#rbarSlot .rbar{margin:0;padding:0;background:none;border:0;min-width:11vw;text-align:right}
+#rbarSlot .rb-t{font-size:min(2.4vh,1.5vw);display:block}#rbarSlot .rb-t b{font-size:1.9em;display:block;line-height:1}
+#rbarSlot .rb-t>span:not(.rb-w){display:none}#rbarSlot .rb-p{display:none}
+#rbarSlot .rb-w{display:block;font-size:.8em;color:#ffd23f}
+#rbarSlot .rb-f{margin-top:.5vh;font-size:min(2vh,1.2vw);padding:.4vh .9vw}
+#spelen .pgB .players{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1.2vh 1.2vw;overflow:hidden;opacity:1;filter:none;transform:none;animation:none;align-content:stretch;padding:0;margin:0;width:auto;max-width:none}
+#spelen .pgB .pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;padding:1vh .8vw;min-height:0;border-left-width:.14rem;border-top:.45rem solid var(--pc);border-radius:1.2rem;font-size:var(--fs,18px)}
+#spelen .pgB .pl-t{justify-content:center;max-width:100%;gap:.35em}
+#spelen .pgB .pl-t b{flex:0 1 auto;font-size:1.25em}
+#spelen .pgB .pl-t .av{font-size:1.3em}
+#spelen .pgB .pl-b{flex-direction:column-reverse;align-items:center;gap:.8vh;margin:0;min-height:0}
+#spelen .pgB .pl-s{flex:none;font-size:.8em;text-align:center}
+#spelen .pgB .players .mini{width:var(--mw,8rem)!important;gap:max(2px,calc(var(--mw,8rem)*.022))}
+#spelen .pgB .mini .m{border-radius:calc(var(--mw,8rem)*.035)}
+#spelen .pgB .pl .kick{position:absolute;top:.3rem;right:.3rem}
+#spelen .pgB .pl .steps{display:none}
+#spelen .pgB .pl-empty{grid-column:1/-1;align-self:center;text-align:center}
+/* hoekje + menu */
+#ginfo{position:absolute;left:1.4vw;bottom:1.2vh;font-size:min(1.9vh,1.1vw);font-weight:700;opacity:.4;pointer-events:none;z-index:2}
+#menuBtn{position:absolute;right:1vw;top:1.2vh;z-index:3;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;background:#ffffff14;border:0;color:#fff;font-size:1.2rem;opacity:.35;transition:opacity .2s}
+#menuBtn:hover,#menuBtn:focus{opacity:1}
+#gmenu{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:#05020bd0}
+#gmenu.on{display:flex}
+.gm-box{background:#1c1038;border:.16rem solid #ffffff2a;border-radius:1.4rem;padding:1.4rem 1.6rem;max-width:min(46rem,92vw);max-height:90vh;overflow:auto;box-shadow:0 1rem 4rem #000c}
+.gm-h{display:flex;align-items:center;justify-content:space-between;font-size:1.4rem;margin-bottom:.4rem}
+.gm-h button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%}
+.gm-box button:focus{outline:.2rem solid #ffd23f;outline-offset:.15rem}
+.gm-box .count,.gm-box .hist{text-align:center}
+#anstoast{top:auto;bottom:3vh}
+@media (max-aspect-ratio:1/1){#spelen .play>.pgA{flex-direction:column}#spelen .pgA .wheelwrap{width:min(46vh,86vw)}.pgA .scol{height:auto;flex:1;min-height:0}#rhead{flex-wrap:wrap}}
+#anstoast{top:1.2vh;bottom:auto}
+#anstoast .at{font-size:min(2vw,3.2vh);padding:.4rem 1.2rem .4rem .8rem}
+#spelen .pgB .pl-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#spelen .pgB .pl-b{max-width:100%}
 </style>
 </head>
 <body>
@@ -864,17 +930,28 @@ html.lite .wn-grid i.ln{box-shadow:0 0 0 .22rem #fff}
  <button id="fs">⛶ Volledig scherm<kbd>F</kbd></button>
 </nav>
 
-<section id="spelen" class="on">
+<section id="spelen" class="on" data-v="wheel">
  <div class="play">
-  <div>
-   <div class="wheelwrap">
-    <div class="pointer"></div>
-    <canvas class="wheel" width="900" height="900"></canvas>
-    <div class="hub">🎵</div>
+  <div class="pgA">
+   <div class="wcol">
+    <div class="wheelwrap">
+     <div class="pointer"></div>
+     <canvas class="wheel" width="900" height="900"></canvas>
+     <div class="hub">🎵</div>
+    </div>
    </div>
+   <div class="scol"><div class="stage" id="stage"></div></div>
   </div>
-  <div>
-   <div class="stage" id="stage"></div>
+  <div class="pgB">
+   <div id="rhead"></div>
+   <div class="players" id="players"></div>
+  </div>
+ </div>
+ <div id="ginfo"></div>
+ <button id="menuBtn" title="Menu (M)">☰</button>
+ <div id="gmenu">
+  <div class="gm-box">
+   <div class="gm-h"><b>Menu</b><button id="gmX" title="Sluiten">✕</button></div>
    <div class="ctrl">
     <button class="pri big" id="spin">🎡 Draai<kbd>spatie</kbd></button>
     <button id="rev">Onthul<kbd>enter</kbd></button>
@@ -883,10 +960,14 @@ html.lite .wn-grid i.ln{box-shadow:0 0 0 .22rem #fff}
     <label class="auto"><input type="checkbox" id="auto" checked> Auto-onthul</label>
     <button id="reset">Nieuw spel</button>
    </div>
+   <div class="ctrl">
+    <button id="mJoin">📱 Join / QR<kbd>J</kbd></button>
+    <button id="mSongs">🎵 Nummers</button>
+    <button id="mFs">⛶ Volledig scherm<kbd>F</kbd></button>
+   </div>
    <div class="count" id="count"></div>
    <div class="hist" id="hist"></div>
   </div>
-  <div class="players" id="players"></div>
  </div>
 </section>
 
@@ -1412,7 +1493,9 @@ const saveState=()=>LS.set('tv_state',state);
 function tab(t){
  document.querySelectorAll('nav button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.body.classList.toggle('ingame',t==='spelen');
 }
+document.body.classList.add('ingame');
 document.querySelectorAll('nav button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 
@@ -1430,10 +1513,10 @@ $('#imp').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('#song
 /* ---------- wheel ---------- */
 const CATS=[
  {type:'title',label:'Titel',color:'Groen',bg:'#38d27a',fg:'#06240f',ask:'noem de titel'},
- {type:'year',label:'± 1 jaar',color:'Roze',bg:'#ff7ab8',fg:'#3a0020',ask:'noem het release jaar (± 1 jaar)'},
+ {type:'year',label:'± 1 jaar',color:'Roze',bg:'#ff7ab8',fg:'#3a0020',ask:'noem het jaar (± 1 jaar)'},
  {type:'artist',label:'Artiest',color:'Geel',bg:'#ffd23f',fg:'#3a2c00',ask:'noem de artiest of groep'},
  {type:'decade',label:'Decennium',color:'Paars',bg:'#9b5de5',fg:'#ffffff',ask:'noem het decennium'},
- {type:'near',label:'± 3 jaar',color:'Blauw',bg:'#3fa0ff',fg:'#00203d',ask:'noem het release jaar (± 3 jaar)'}];
+ {type:'near',label:'± 3 jaar',color:'Blauw',bg:'#3fa0ff',fg:'#00203d',ask:'noem het jaar (± 3 jaar)'}];
 const catOf=type=>CATS.find(c=>c.type===type);
 let WCATS=CATS.slice(),WW=null,WF=null,WFa=0,wheelBusy=false;
 function drawWheel(){document.querySelectorAll('canvas.wheel').forEach(drawOne)}
@@ -1546,6 +1629,25 @@ function landWheel(){
  const h=[...document.querySelectorAll('.hub')].find(e=>e.offsetParent);
  if(h){const r=h.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,45,.8)}
 }
+const MEAN={title:'Kies een groen vakje en typ de titel van het nummer',year:'Kies een roze vakje en raad het jaar. 1 jaar ernaast is ook goed',artist:'Kies een geel vakje en typ de artiest of groep',decade:'Kies een paars vakje en kies het decennium (jaren 80, 90, …)',near:'Kies een blauw vakje en raad het jaar. 3 jaar ernaast is ook goed'};
+function turnHtml(p,line,hint){
+ if(!p)return '<div class="tn"><div class="tn-n">🎵</div></div>';
+ return `<div class="tn"><div class="tn-av">${avOf(p)}</div><div class="tn-n">${esc(p.name)}</div><div class="tn-t">${line}</div>${hint?`<div class="tn-h">${hint}</div>`:''}</div>`;
+}
+function drawRhead(){
+ const el=$('#rhead'),s=curSong(),ct=catOf(needCat());if(!el||!s||!ct)return;
+ const k=state.cur+'|'+(curInfo?curInfo.found+'|'+curInfo.reason:'-')+'|'+audio.paused;
+ if(el.dataset.k===k)return;el.dataset.k=k;
+ const warn=curInfo&&!curInfo.found?`<div class="rh-warn">⚠ ${curInfo.reason==='network'?'Geen verbinding met de muziekdienst':'Geen preview gevonden'} · <a href="#" class="retry">Opnieuw proberen</a></div>`:'';
+ el.style.setProperty('--c',ct.bg);el.style.setProperty('--f',ct.fg);
+ const ask=ct.ask.charAt(0).toUpperCase()+ct.ask.slice(1);
+ el.innerHTML=`<div class="rh-chip"><small>${ct.color}</small>${ct.label}</div><div class="rh-main"><div class="rh-ask">${ask}</div><div class="rh-mean">${MEAN[ct.type]||''}</div>${warn}</div><div class="rh-side"><div class="eq ${audio.paused?'paused':''}"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="rbarSlot"></div></div><div class="bar"><i class="prog"></i></div>`;
+ const b=$('#players');if(b)b._r=null;
+}
+function menu(on){
+ const m=$('#gmenu');if(!m)return;const open=on==null?!m.classList.contains('on'):on;
+ m.classList.toggle('on',open);if(open)setTimeout(()=>{const b=$('#spin');b&&b.focus()},30)
+}
 function prevHtml(){
  const L=live.last;if(!L||live.phase!=='play'||!L.rows||!L.rows.length)return'';
  const c=catOf(L.cat),rows=L.rows.slice().sort((a,b)=>b.ok-a.ok),fmt=a=>L.cat==='decade'?"jaren '"+String(a).slice(0,2):a;
@@ -1555,7 +1657,14 @@ function curSong(){return songs.find(s=>key(s)===state.cur)}
 function spotifyEmbed(u){const m=(u||'').match(/spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/track/${m[1]}`:null}
 function render(){
  const s=curSong();
- if(spinning){setStage(`<div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="title">${spinMsg}</div>${prevHtml()}`);setHub('…')}
+ const gi=$('#ginfo');if(gi)gi.textContent=live.phase==='play'?`Ronde ${state.drawn.length}${typeof roomCode==='string'&&roomCode?' · kamer '+roomCode:''}`:'';
+ if(live.phase==='play'&&live.order.length){
+  const ct=s?catOf((state.catOf||{})[state.cur]):null;
+  if(spinning){const w=P(live.spinner)||P(live.turn);setStage(turnHtml(w,'draait aan het rad…',spinMsg)+prevHtml());setHub('…')}
+  else if(s&&!state.shown){setHub(ct?ct.label:'🎵');setStage(turnHtml(null,'',''));drawRhead()}
+  else{const w=P(live.turn);setHub(ct?ct.label:'🎵');setStage(turnHtml(w,'is aan de beurt','📱 Swipe het rad op je telefoon')+prevHtml())}
+ }
+ else if(spinning){setStage(`<div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="title">${spinMsg}</div>`);setHub('…')}
  else if(!s){setStage('<div class="q">🎵</div><div class="title">Druk op Draai</div><div class="status">Raad artiest, titel en jaar!</div>');setHub('🎵')}
  else{
   const ct=catOf((state.catOf||{})[state.cur]);setHub(ct?ct.label:'🎵');
@@ -1599,7 +1708,7 @@ async function spin(dir,force){
  if(!left.length){setStage('<div class="q">🎉</div><div class="title">Alle nummers gehad!</div>');return}
  wheelBusy=true;try{await wheelSync()}finally{wheelBusy=false}
  if(!WCATS.length){say("Alle kaarten zijn vol! 🎉");return}
- stopSoft(1500);liveSpinStart();
+ liveSpinStart();
  const s=left[Math.random()*left.length|0];
  const i=Math.random()*WCATS.length|0,n=WCATS.length,seg=360/n;
  const center=(i+.5)*seg+(Math.random()-.5)*seg*.7;
@@ -1616,6 +1725,7 @@ async function spin(dir,force){
  document.querySelectorAll('.wheelwrap').forEach(w=>w.classList.add('spinning'));
  document.querySelectorAll('canvas.wheel').forEach(w=>{w.style.transition=`transform ${dur}s cubic-bezier(.12,.7,.1,1)`;void w.offsetWidth});
  rot+=extra;sendAll({k:'anim',dur,extra,fin:((rot%360)+360)%360});document.querySelectorAll('canvas.wheel').forEach(w=>w.style.transform=`rotate(${rot}deg)`);
+ setTimeout(()=>stopSoft(900),Math.max(0,dur*1000-800));
  await new Promise(r=>setTimeout(r,dur*1000+200));
  spinning=false;landWheel();
  state.drawn.push(key(s));state.cur=key(s);state.shown=false;(state.catOf=state.catOf||{})[key(s)]=WCATS[i].type;saveState();liveRoundStart();
@@ -1637,7 +1747,7 @@ function replay(){if(audio.src&&curInfo&&curInfo.found){audio.currentTime=0;audi
   const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();
   o.type='square';o.frequency.setValueAtTime(1500+Math.random()*250,t);o.frequency.exponentialRampToValueAtTime(420,t+.035);
   f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;
-  const v=.22*Math.max(.15,vol)*Math.min(1,.45+speed/900);
+  const v=.22*Math.max(.15,vol)*Math.min(1,.45+speed/900)*(audio.paused?1:.22);
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
   o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.06);
  }
@@ -1652,8 +1762,9 @@ function replay(){if(audio.src&&curInfo&&curInfo.found){audio.currentTime=0;audi
   const K=320,C=13,N=4,h=dt/N;
   let want=0;
   if(!fast){
-   for(let i=0;i<5;i++){
-    const f=wr(deg+i*72);
+   const NS=Math.max(1,WCATS.length),SG=360/NS;
+   for(let i=0;i<NS;i++){
+    const f=wr(deg+i*SG);
     if(ps>0&&f>-3&&f<12)want=Math.max(want,Math.min(28,(f+3)*1.9));
     if(ps<0&&f<3&&f>-12)want=Math.min(want,Math.max(-28,(f-3)*1.9));
    }
@@ -1678,9 +1789,9 @@ function replay(){if(audio.src&&curInfo&&curInfo.found){audio.currentTime=0;audi
     if(v){const [A,B]=v[1].split(',').map(Number),deg=Math.atan2(B,A)*180/Math.PI;
      if(last!==null){
       let d=deg-last;if(d>180)d-=360;if(d<-180)d+=360;
-      const before=Math.floor(acc/72);acc+=d;
-      const n=Math.min(4,Math.abs(Math.floor(acc/72)-before));for(let i=0;i<n;i++)click(Math.abs(d)/Math.max(1,now-lastT)*1000,i*.012);
-      flap(deg,d,Math.abs(Math.floor(acc/72)-before),Math.min(.05,Math.max(.004,(now-lastT)/1000)));
+      const SG=360/Math.max(1,WCATS.length),before=Math.floor(acc/SG);acc+=d;
+      const n=Math.min(4,Math.abs(Math.floor(acc/SG)-before));for(let i=0;i<n;i++)click(Math.abs(d)/Math.max(1,now-lastT)*1000,i*.012);
+      flap(deg,d,Math.abs(Math.floor(acc/SG)-before),Math.min(.05,Math.max(.004,(now-lastT)/1000)));
      }
      last=deg;lastT=now;
     }
@@ -1922,7 +2033,7 @@ function judgeAll(){
 function startGame(){
  if(songs.length<24){say('Minimaal 24 nummers nodig (nu '+songs.length+')');return}
  live.phase='play';joinOpen=false;
- live.order.forEach(id=>{const p=P(id);p.card=makeCard();p.bingos=0;p.full=false;p.fresh=0;p.res=null});WCATS=activeCats();WW=null;
+ live.order.forEach(id=>{const p=P(id);p.card=makeCard();p.bingos=0;p.full=false;p.fresh=0;p.res=null});WCATS=activeCats();WW=null;drawWheel();aimWheel();
  fixTurn();live.order.forEach(id=>{if(P(id).conn)sendTo(id,stateFor(id))});
  sendAll({k:'phase',phase:'play'});broadcastTurn();saveLive();renderLobby();renderPlayers();render();
 }
@@ -1991,21 +2102,22 @@ function drawPlayers(){
    <div class="pl-t"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b>${p.remote?'<span class="rem" title="Speelt op afstand">🌐</span>':''}<button class="kick" title="Verwijderen">✕</button></div>
    <div class="pl-b"><div class="pl-s">${txt}</div><div class="mini">${mini}</div></div>
   </div>`}).join('');
- if(box._h===html){
-  if(box._r===rb)return;
-  const old=box.querySelector('.rbar');box._r=rb;
-  if(old&&rb)old.outerHTML=rb;else if(old)old.remove();else if(rb)box.insertAdjacentHTML('afterbegin',rb);
-  if(!old!==!rb)fitMini(box);
-  return;
- }
- box._h=html;box._r=rb;box.innerHTML=rb+html;fitMini(box);
+ {const slot=$('#rbarSlot');if(slot&&box._r!==rb){box._r=rb;slot.innerHTML=rb}}
+ if(box._h===html)return;
+ box._h=html;box.innerHTML=html;fitMini(box);
 }
 function fitMini(box){
- box.style.setProperty('--mw','12rem');
- const tiles=[...box.querySelectorAll('.pl')];if(!tiles.length)return;
- const rows=new Set(tiles.map(x=>x.offsetTop)).size,rb=box.querySelector('.rbar'),gap=10;
- const H=box.clientHeight-(rb?rb.offsetHeight+gap:0),per=(H-(rows-1)*gap)/rows;
- box.style.setProperty('--mw',Math.max(46,Math.min(230,per-74))+'px');
+ const n=box.querySelectorAll('.pl').length;if(!n)return;
+ const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+ const gap=Math.max(8,innerHeight*.012);let best={c:1,size:0};
+ for(let c=1;c<=Math.min(n,9);c++){
+  const r=Math.ceil(n/c),tw=(W-gap*(c-1))/c,th=(H-gap*(r-1))/r;
+  const size=Math.min(tw*.82,th-Math.max(64,th*.3));          // ruimte voor naam + status
+  if(size>best.size)best={c,size,tw,th};
+ }
+ const sz=Math.max(40,Math.min(best.size,innerHeight*.5));
+ box.style.setProperty('--cols',best.c);box.style.setProperty('--mw',sz+'px');
+ box.style.setProperty('--fs',Math.max(13,Math.min(40,sz*.13))+'px');
 }
 addEventListener('resize',()=>{const b=$('#players');if(b&&b._h)fitMini(b)});
 const TYPES_CLS={title:'t-title',year:'t-year',artist:'t-artist',decade:'t-decade',near:'t-near'};
@@ -2063,24 +2175,10 @@ const STEP={
  artist:{w:'Artiest',n:'de artiest',v:'Vakje gekozen · bedenkt de artiest',type:1},
  decade:{w:'Decennium',n:'',v:'Vakje gekozen · kiest een decennium',type:0},
  near:{w:'Jaartal',n:'het jaartal',v:'Vakje gekozen · vult het jaartal in',type:1}};
-/* focus-wissel: de layout springt direct naar de nieuwe stand; elk blok animeert vanaf zijn oude
-   plek én oude grootte naar de nieuwe (FLIP, alleen transform -> draait op de GPU, ook op tv-kastjes) */
 function applyFocus(){
- const f=live.phase!=='play'?'idle':spinning?'wheel':roundOpen()?'answer':'idle',s=$('#spelen');
- if(!s||s.dataset.f===f)return;
- const vis=s.classList.contains('on')&&s.offsetParent!==null;
- const els=vis?[s.querySelector('.play .wheelwrap'),s.querySelector('.play>div:nth-child(2)'),s.querySelector('.play .players')].filter(Boolean):[];
- const before=els.map(k=>k.getBoundingClientRect());           // huidige (evt. nog bewegende) stand
- els.forEach(k=>k.getAnimations&&k.getAnimations().forEach(x=>{if(x.id==='flip')x.cancel()}));
- s.dataset.f=f;
- els.forEach((k,i)=>{
-  if(!k.animate)return;
-  const a=k.getBoundingClientRect(),b=before[i];if(!a.width||!b.width)return;
-  const sc=b.width/a.width,dx=b.left-a.left,dy=b.top-a.top;
-  if(Math.abs(dx)+Math.abs(dy)<2&&Math.abs(sc-1)<.01)return;
-  const an=k.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sc})`},{transformOrigin:'0 0',transform:'translate(0,0) scale(1)'}],{duration:680,easing:'cubic-bezier(.45,0,.2,1)'});
-  an.id='flip';
- });
+ const s=$('#spelen');if(!s)return;
+ const v=(live.phase==='play'&&live.order.length&&roundOpen()&&!spinning)?'round':'wheel';
+ if(s.dataset.v!==v)s.dataset.v=v;
 }
 setInterval(applyFocus,250);
 function stepsHtml(p){
@@ -2208,7 +2306,7 @@ $('#catPick').onclick=e=>{
  const t0=b.dataset.t,on=live.cats.includes(t0);
  if(on&&live.cats.length<=1){say('Minimaal één categorie');return}
  live.cats=on?live.cats.filter(x=>x!==t0):CATS.map(c=>c.type).filter(x=>x===t0||live.cats.includes(x));
- WCATS=activeCats();WW=null;saveLive();drawWheel();drawCatPick();
+ WCATS=activeCats();WW=null;saveLive();drawWheel();aimWheel();drawCatPick();
  live.order.forEach(id=>{const p=P(id);p.card=makeCard();if(p.conn)sendTo(id,stateFor(id))});
 };
 
@@ -2216,6 +2314,13 @@ $('#catPick').onclick=e=>{
 function wheelWant(){
  const all=live.order.map(P).filter(Boolean),conn=all.filter(p=>p.conn),pool=conn.length?conn:all;
  return activeCats().filter(c=>pool.some(p=>hasOpen(p,c.type)));
+}
+function aimWheel(type){
+ const n=WCATS.length;if(!n)return;const seg=360/n;
+ let i=type?WCATS.findIndex(c=>c.type===type):-1;
+ if(i<0)i=Math.min(n-1,Math.floor((((-rot%360)+360)%360)/seg));
+ const want=-(i+.5)*seg;rot=rot+((((want-rot)%360)+540)%360-180);
+ document.querySelectorAll('canvas.wheel').forEach(c=>{if(c.classList.contains('wm-cv'))return;c.style.transition='none';c.style.transform=`rotate(${rot}deg)`;void c.offsetWidth;c.style.transition=''});
 }
 const easeIO=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 async function wheelSync(){
@@ -2238,7 +2343,8 @@ async function wheelSync(){
  ov.className='on';
  const cv=ov.querySelector('canvas');
  // het segment bovenaan zetten zodat je ziet welk stuk verdwijnt
- const gi=U.findIndex(c=>c.type===(gone[0]||added[0]));cv.style.transform=`rotate(${-(gi+.5)*360/U.length}deg)`;
+ const gi=U.findIndex(c=>c.type===(gone[0]||added[0]));
+ const track=()=>{const W=U.map(c=>WW[c.type]),tot=W.reduce((a,b)=>a+b,0)||1;let u=0;for(let k=0;k<gi;k++)u+=W[k];cv.style.transform=`rotate(${-(u+W[gi]/2)/tot*360}deg)`};track();
  drawOne(cv);boom();
  await new Promise(res=>{
   const t0=performance.now(),FL=1100,MV=1700;let n=0;
@@ -2247,11 +2353,11 @@ async function wheelSync(){
    WF=gone[0]||added[0]||null;WFa=el<FL?(.6*Math.abs(Math.sin(el/FL*Math.PI*3))):0;
    const k=Math.max(0,Math.min(1,(el-FL)/MV)),e=easeIO(k);
    U.forEach(c=>{if(gone.includes(c.type))WW[c.type]=1-e;else if(added.includes(c.type))WW[c.type]=e});
-   if(n++%2===0||el>=FL+MV)drawOne(cv);
+   if(n++%2===0||el>=FL+MV){drawOne(cv);track()}
    if(el<FL+MV)requestAnimationFrame(f);else res();
   })();
  });
- WF=null;WCATS=want;WW=null;drawWheel();drawOne(cv);cv.style.transform='';ov.classList.add('done');boom();
+ WF=null;WCATS=want;WW=null;drawWheel();aimWheel();drawOne(cv);cv.style.transition='transform .5s';cv.style.transform=want.length?`rotate(${-180/want.length}deg)`:'';ov.classList.add('done');boom();
  confetti(innerWidth/2,innerHeight*.45,gone.length?80:40,1.1);
  await new Promise(r=>setTimeout(r,1500));
  ov.className='';ov.innerHTML='';spinning=false;
@@ -2508,6 +2614,16 @@ connect();loadLan();renderPlayers();updatePills();
 loadSongs();render();
 if(state.cur){state.shown=true;lookup(curSong()||{artist:'',title:''}).then(i=>{curInfo=i;render()})}
 if(live.phase==='play')fixTurn();
+
+/* --- spelmenu (☰ of M) --- */
+$('#menuBtn').onclick=()=>menu();$('#gmX').onclick=()=>menu(false);
+$('#gmenu').addEventListener('click',e=>{if(e.target.id==='gmenu')menu(false);else if(e.target.closest('button')&&!e.target.closest('#gmX'))setTimeout(()=>menu(false),60)});
+$('#mJoin').onclick=()=>$('#joinbtn').click();$('#mSongs').onclick=()=>tab('nummers');$('#mFs').onclick=()=>$('#fs').click();
+document.addEventListener('keydown',e=>{
+ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='m'||e.key==='M'||e.key==='ContextMenu'){e.preventDefault();menu()}
+ else if(e.key==='Escape'&&$('#gmenu').classList.contains('on'))menu(false);
+});
 </script>
 </body>
 </html>

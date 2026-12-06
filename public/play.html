@@ -121,6 +121,26 @@ body.remote #mute{display:inline-block}
 #shg{color:#ff8fa3;font-weight:900;text-align:center}#shg:empty{display:none}
 .sh-box #ans{font-size:1.35rem;padding:.9rem;text-align:center}
 .sh-n{opacity:.6;text-align:center;font-size:.75rem}
+/* ---- nooit verticaal scrollen: alles past in het scherm ---- */
+html,body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;min-height:0;position:fixed;inset:0;width:100%}
+.screen{min-height:0;height:100%}
+#join{overflow-y:auto;justify-content:safe center}
+#game{overflow:hidden;gap:.5rem;padding:.6rem .8rem .7rem;touch-action:none}
+#game header,#banner,#sheet,#legend{flex:none}
+#banner{min-height:4.2rem;padding:.6rem .9rem}
+#mid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:.4rem}
+#cardwrap,body.wheelon #cardwrap{flex:1 1 0;min-height:0;width:100%;margin:0;container-type:size;display:grid;place-items:center}
+#card{width:min(100cqw,100cqh);height:min(100cqw,100cqh);aspect-ratio:auto;gap:min(.4rem,1.2cqh)}
+.c{font-size:min(1.6rem,5cqh)}.c.ok::after{font-size:min(1.9rem,6cqh)}
+body.wheelon .c{font-size:min(1rem,5cqh)}
+#spinbox.on{flex:1.3 1 0;min-height:0;container-type:size;justify-content:center;gap:.2rem}
+#pwrap{width:min(88cqw,calc(100cqh - 4.6rem));margin:1.1rem auto .1rem}
+#spinHint{font-size:.85rem;min-height:1.1rem;line-height:1.15}
+body.myturn #spinHint{font-size:.95rem}
+#legend{margin-top:0}
+#sheet.on:not(.modal){padding:.5rem .7rem}
+body.myturn #spinHint{visibility:hidden}
 </style>
 </head>
 <body>
@@ -144,11 +164,13 @@ body.remote #mute{display:inline-block}
  <header><span id="av">🎵</span><b id="name"></b><span id="okc">✓0</span><span id="dot"></span><button id="mute" title="Geluid">🔊</button></header>
  <div id="banner"></div>
  <div id="songcard"></div>
+ <div id="mid">
  <div id="spinbox">
   <div id="pwrap"><div id="ppoint"></div><canvas id="pw" width="720" height="720"></canvas><div id="phub">🎵</div><div id="swipe">👆</div><div id="swipeLbl">SWIPE OM TE DRAAIEN</div></div>
   <div id="spinHint"></div>
  </div>
  <div id="cardwrap"><div id="card"></div></div>
+ </div>
  <div id="sheet"></div>
  <div id="legend">
   <span style="background:var(--g)">Titel</span><span style="background:var(--p)">± 1 jaar</span><span style="background:var(--y)">Artiest</span><span style="background:var(--v);color:#fff">Decennium</span><span style="background:var(--b)">± 3 jaar</span>
@@ -351,7 +373,14 @@ const SEG=()=>360/WS.length;
 function setWheelList(types){
  const l=ALLW.filter(x=>types.includes(x.t));WS=l.length?l:ALLW.slice();WI=Object.fromEntries(WS.map((x,i)=>[x.t,i]));WWt=null;
  const set=new Set(S&&S.cats||types);document.querySelectorAll('#legend span').forEach((el,i)=>{el.style.display=set.has(ALLW[i].t)?'':'none'});
- paintWheel();
+ paintWheel();reAim();
+}
+function reAim(){
+ if(typeof rot!=='number'||easing||drag)return;
+ const r=S&&S.round;
+ if(r&&r.cat&&r.s!=='spin'&&WI[r.cat]!=null){rot=-(WI[r.cat]+.5)*SEG();vel=0}
+ else{const n=WS.length,i=Math.min(n-1,Math.floor(norm(-rot)/SEG()));rot=-(i+.5)*SEG()}
+ try{paintRot()}catch{}
 }
 let sentSpin=false,wasCan=false,animSeen=false,graceUntil=0,lastGs=-1;
 setInterval(()=>{if(graceUntil&&S&&S.round&&S.round.s==='open'){const g=Math.ceil((graceUntil-Date.now())/1000);if(g!==lastGs){lastGs=g;if(g>0&&!S.round.sub){buzz([30,110,20]);if(remote)beatSound(g)}banner()}if(g<=0)graceUntil=0}},200);

@@ -44,3 +44,6 @@ Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `T
 - **Avatar/selfie:** spelers kiezen bij het joinen een avatar of maken een selfie (wordt verkleind tot 112 px en alleen naar de tv gestuurd).
 - **Antwoord-popup** op de telefoon, **vorige antwoorden** op de tv tijdens het draaien, **kaart van de winnaar** bij bingo, **online/offline-meldingen**, fullscreen **kleur compleet**.
 - `public/tv.html` en `public/play.html` zijn nu de bron; de map `build/` is vervallen.
+
+## Tv-scherm v3 (december 2026)
+Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan de beurt is en de antwoorden van de vorige ronde) en de ronde (kleur, opdracht en uitleg bovenaan, daaronder de kaarten van alle spelers). Daartussen schuift het beeld. De knoppen zitten in het menu: ☰ rechtsboven of toets **M**. Sneltoetsen (spatie, enter, P, R, J, F) werken nog steeds. De muziek speelt door als er al aan het rad wordt gedraaid; het geratel is dan zachter.
