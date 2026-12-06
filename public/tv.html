@@ -847,6 +847,9 @@ html.lite #grace .gr-ring{display:none}
 html.lite #wmsg{background:#0a0414}
 html.lite .wn-grid i.ln{box-shadow:0 0 0 .22rem #fff}
 #spelen[data-f=wheel] .play>div:nth-child(2){opacity:1}
+/* focus-wissel v2: geen vaste schaal meer op het rad (gaf een sprong aan het eind) */
+#spelen[data-f=wheel] .wheelwrap,#spelen[data-f=answer] .wheelwrap{transform:none}
+#spelen .wheelwrap,#spelen .players,#spelen .play>div:nth-child(2){will-change:transform}
 </style>
 </head>
 <body>
@@ -1847,6 +1850,7 @@ function liveSpinStart(){
  live.order.forEach(id=>{const p=P(id);p.pick=null;p.answer=null;p.sub=false;p.res=null;p.inRound=false});
  sendAll({k:'spin',by:live.spinner,name:(P(live.spinner)||{}).name});
  saveLive();renderPlayers();
+ applyFocus();
 }
 function liveRoundStart(){
  const cat=needCat();
@@ -1855,6 +1859,7 @@ function liveRoundStart(){
  const c=catOf(cat);
  live.order.forEach(id=>{const p=P(id);if(p.conn)sendTo(id,{k:'round',n:state.drawn.length,cat,ask:c.ask,color:c.color,inRound:p.inRound,skip:!p.inRound});});
  advanceTurn();broadcastTurn();saveLive();renderPlayers();
+ applyFocus();
 }
 const holdsRound=p=>p.inRound&&!p.sub&&p.pick!=null&&!p.conn&&Date.now()-(p.offAt||0)<20000;
 function warnOff(p){if(roundOpen()&&p.inRound&&p.pick!=null&&!p.sub)say('⚠️ '+p.name+' is offline met een gekozen vakje')}
@@ -2058,17 +2063,23 @@ const STEP={
  artist:{w:'Artiest',n:'de artiest',v:'Vakje gekozen · bedenkt de artiest',type:1},
  decade:{w:'Decennium',n:'',v:'Vakje gekozen · kiest een decennium',type:0},
  near:{w:'Jaartal',n:'het jaartal',v:'Vakje gekozen · vult het jaartal in',type:1}};
+/* focus-wissel: de layout springt direct naar de nieuwe stand; elk blok animeert vanaf zijn oude
+   plek én oude grootte naar de nieuwe (FLIP, alleen transform -> draait op de GPU, ook op tv-kastjes) */
 function applyFocus(){
  const f=live.phase!=='play'?'idle':spinning?'wheel':roundOpen()?'answer':'idle',s=$('#spelen');
  if(!s||s.dataset.f===f)return;
- const kids=[...s.querySelectorAll('.play>*')],vis=s.classList.contains('on')&&s.offsetParent!==null;
- const before=vis?kids.map(k=>k.getBoundingClientRect()):[];
+ const vis=s.classList.contains('on')&&s.offsetParent!==null;
+ const els=vis?[s.querySelector('.play .wheelwrap'),s.querySelector('.play>div:nth-child(2)'),s.querySelector('.play .players')].filter(Boolean):[];
+ const before=els.map(k=>k.getBoundingClientRect());           // huidige (evt. nog bewegende) stand
+ els.forEach(k=>k.getAnimations&&k.getAnimations().forEach(x=>{if(x.id==='flip')x.cancel()}));
  s.dataset.f=f;
- if(!vis)return;
- kids.forEach((k,i)=>{
-  if(!k.animate)return;const a=k.getBoundingClientRect(),b=before[i],dx=b.left-a.left,dy=b.top-a.top;
-  if(Math.abs(dx)+Math.abs(dy)<2)return;
-  k.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:.55},{transform:'translate(0,0)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+ els.forEach((k,i)=>{
+  if(!k.animate)return;
+  const a=k.getBoundingClientRect(),b=before[i];if(!a.width||!b.width)return;
+  const sc=b.width/a.width,dx=b.left-a.left,dy=b.top-a.top;
+  if(Math.abs(dx)+Math.abs(dy)<2&&Math.abs(sc-1)<.01)return;
+  const an=k.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sc})`},{transformOrigin:'0 0',transform:'translate(0,0) scale(1)'}],{duration:680,easing:'cubic-bezier(.45,0,.2,1)'});
+  an.id='flip';
  });
 }
 setInterval(applyFocus,250);
