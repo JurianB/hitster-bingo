@@ -47,3 +47,17 @@ Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `T
 
 ## Tv-scherm v3 (december 2026)
 Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan de beurt is en de antwoorden van de vorige ronde) en de ronde (kleur, opdracht en uitleg bovenaan, daaronder de kaarten van alle spelers). Daartussen schuift het beeld. De knoppen zitten in het menu: ☰ rechtsboven of toets **M**. Sneltoetsen (spatie, enter, P, R, J, F) werken nog steeds. De muziek speelt door als er al aan het rad wordt gedraaid; het geratel is dan zachter.
+
+## Medley-quiz (nieuwe spelvorm, december 2026)
+Open `/medley` (of in de bingo-lobby / het menu: **🎹 Medley-quiz**). De medley-tv neemt dezelfde kamer en roomcode over: telefoons schakelen vanzelf mee, en met **🎡 Terug naar Bingo** weer terug.
+- De tv speelt per ronde een **medley**: 3–5 fragmenten (10/15/20 s, met overloop) van bekende nummers **zonder zang**, rond een **verborgen thema** (Het weer, Kleuren, Vuur, Dagen van de week, …).
+- Muziek: de tv zoekt bij iTunes een instrumentale, piano-, orgel- of karaokeversie. Vindt hij die niet, dan speelt het origineel met een **stemfilter** (zang in het midden weggefilterd, bas blijft). Gevonden nummers worden onthouden.
+- Telefoon: typ de titels die je herkent (**10 punten**, **+5** als eerste, max. 8 foute pogingen per medley). Daarna kies je het thema uit 4 opties (**+10**). Na elke medley volgt de onthulling met tussenstand, na de laatste een podium.
+- Instellingen in de lobby: aantal medleys, nummers per medley, fragmentduur. Thema's bewerk je onder **🗂 Thema's** (`# Thema` en daaronder `Artiest | Titel`).
+- Tv-toetsen: spatie = start/doorgaan/volgende, P = pauze, N = volgend fragment, J = QR, M = menu, F = volledig scherm.
+
+## Profiel op de telefoon
+Tik op je naam (bingo of medley) voor: naam wijzigen, avatar/selfie, **🛋️ in de woonkamer** of **🌐 op afstand** (dan wordt de muziek naar je telefoon gestreamd), geluid, trillen, je eigen statistieken en **🚪 spel verlaten**.
+
+## Statistieken (bingo)
+De tv houdt per speler bij: goed/fout, huidige en beste reeks, **on fire** (3× snel goed op rij, binnen 15 s), snelste en gemiddelde antwoordtijd, vaakst snelste vinger, jaartal precies goed, per categorie, en "bijna bingo". Na elke onthulling verschijnen de opvallendste feitjes op de tv (en die over jou op je telefoon); op de spelerstegels staan 🔥 en ×reeks. **📊 Statistieken** in het menu (toets **S**) toont prijzen (Langste reeks, Snelste antwoord, Jaartallenkoning, Pechvogel …) en een tabel.

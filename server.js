@@ -30,6 +30,7 @@ const server=http.createServer((req,res)=>{
  const keyOk=!TV_KEY||u.searchParams.get('key')===TV_KEY;
  if(p==='/')p=(local&&!process.env.RENDER&&!process.env.HOSTED)?'/tv.html':'/play.html';
  else if(p==='/tv'||p==='/tv.html'){if(!keyOk){res.writeHead(403,{'content-type':'text/plain; charset=utf-8'});return res.end('Tv-sleutel ontbreekt: open /tv?key=JOUW_SLEUTEL')}p='/tv.html'}
+ else if(p==='/medley'||p==='/medley.html'){if(!keyOk){res.writeHead(403,{'content-type':'text/plain; charset=utf-8'});return res.end('Tv-sleutel ontbreekt: open /medley?key=JOUW_SLEUTEL')}p='/medley.html'}
  else if(p==='/play'||p==='/join')p='/play.html';
  const f=path.normalize(path.join(PUB,p));
  if(!f.startsWith(PUB)){res.writeHead(403);return res.end('Forbidden')}
@@ -136,6 +137,16 @@ function attach(ws,role,ip,want){
   }else if(id){
    if(o.t==='ping'){ws.send({t:'pong',c:o.c});return}
    if(o.t==='rename'){const p=r.players.get(id);if(p){p.name=String(o.name||'').slice(0,16)||p.name;toTV(r,{t:'roster',players:roster(r)})}}
+   else if(o.t==='profile'){       // naam, avatar en woonkamer/op afstand wijzigen zonder opnieuw te verbinden
+    const p=r.players.get(id);if(!p)return;
+    if(typeof o.name==='string'){const n=o.name.trim().slice(0,16);if(n)p.name=n}
+    if(o.av!==undefined){const a=o.av===''?'':cleanAv(o.av);if(a||o.av==='')p.av=a}
+    if(typeof o.remote==='boolean')p.remote=o.remote;
+    toTV(r,{t:'profile',id,name:p.name,av:p.av,remote:!!p.remote});
+   }
+   else if(o.t==='quit'){          // speler verlaat het spel zelf
+    r.players.delete(id);ws.send({t:'bye'});toTV(r,{t:'quit',id,players:roster(r)});id=null;ws.close();
+   }
    else toTV(r,{t:'msg',id,data:o});
   }
  };

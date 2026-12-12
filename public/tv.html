@@ -916,6 +916,31 @@ body.ingame #spelen.on{position:fixed;inset:0;padding:0;margin:0;display:block;o
 #anstoast .at{font-size:min(2vw,3.2vh);padding:.4rem 1.2rem .4rem .8rem}
 #spelen .pgB .pl-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #spelen .pgB .pl-b{max-width:100%}
+/* ===== statistieken ===== */
+.bdg{flex:none;font-size:.85em;line-height:1}
+.bdg.stk{background:#ffd23f;color:#2a1a00;font-weight:900;border-radius:1em;padding:.1em .45em;font-size:.75em}
+.bdg.fire{animation:fire .8s ease-in-out infinite alternate;display:inline-block}
+@keyframes fire{to{transform:scale(1.25) rotate(-8deg);filter:drop-shadow(0 0 .3em #ff7a00)}}
+.rv-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:100%}
+.fact{display:inline-flex;align-items:center;gap:.5em;background:#ffffff14;border:.12rem solid #ffd23f66;border-radius:2rem;padding:.4em 1em;font-weight:800;font-size:min(1.9vw,2.8vh);opacity:0;animation:factin .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(4.2s + var(--i)*.45s)}
+.fact i{font-style:normal;font-size:1.25em}
+@keyframes factin{from{opacity:0;transform:translateY(.8rem) scale(.9)}to{opacity:1;transform:none}}
+.prev-facts{display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem}
+.prev-facts .fact{animation-delay:calc(.3s + var(--i)*.3s);font-size:min(1.3vw,2vh);justify-content:center}
+#stats{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:#05020be0}
+#stats.on{display:flex}
+.st-box{background:#1c1038;border:.16rem solid #ffffff2a;border-radius:1.4rem;padding:1.4rem 1.6rem;width:min(80rem,94vw);max-height:92vh;overflow:auto;box-shadow:0 1rem 4rem #000c}
+.st-h{display:flex;justify-content:space-between;align-items:center;font-size:1.6rem;margin-bottom:.8rem}
+.st-h button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%}
+.st-aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.7rem;margin-bottom:1.2rem}
+.st-a{background:#ffffff0d;border:.12rem solid #ffffff1f;border-radius:1rem;padding:.7rem .9rem;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:.7rem;align-items:center}
+.st-e{grid-row:1/4;font-size:2rem}.st-a small{color:var(--mut);font-weight:700}.st-a b{font-size:1.15rem;display:flex;gap:.35rem;align-items:center}.st-a em{font-style:normal;color:#ffd23f;font-weight:800}
+.st-dot{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%}
+.st-a .avi,.st-t .avi{width:1.4em;height:1.4em}
+.st-t{width:100%;border-collapse:collapse;font-size:1.05rem}
+.st-t th{text-align:left;color:var(--mut);font-weight:700;padding:.35rem .5rem;border-bottom:.1rem solid #ffffff22}
+.st-t td{padding:.35rem .5rem;border-bottom:.1rem solid #ffffff10}.st-t td:first-child{display:flex;gap:.4rem;align-items:center;font-weight:800}
+.modebtn{margin-top:.6rem;width:100%;background:linear-gradient(135deg,#9b5de5,#3fa0ff)!important;color:#fff}
 </style>
 </head>
 <body>
@@ -964,6 +989,8 @@ body.ingame #spelen.on{position:fixed;inset:0;padding:0;margin:0;display:block;o
     <button id="mJoin">📱 Join / QR<kbd>J</kbd></button>
     <button id="mSongs">🎵 Nummers</button>
     <button id="mFs">⛶ Volledig scherm<kbd>F</kbd></button>
+    <button id="mStats">📊 Statistieken<kbd>S</kbd></button>
+    <button id="mMedley">🎹 Medley-quiz</button>
    </div>
    <div class="count" id="count"></div>
    <div class="hist" id="hist"></div>
@@ -1001,6 +1028,7 @@ body.ingame #spelen.on{position:fixed;inset:0;padding:0;margin:0;display:block;o
    <div class="lob-pl" id="lobPl"></div>
    <button class="pri big" id="lobStart" disabled>Wacht op spelers…</button>
    <div class="mut lob-sub" id="lobSub"></div>
+   <button class="modebtn" id="lobMedley">🎹 Andere spelvorm: Medley-quiz</button>
   </div>
  </div>
 </div>
@@ -1651,7 +1679,7 @@ function menu(on){
 function prevHtml(){
  const L=live.last;if(!L||live.phase!=='play'||!L.rows||!L.rows.length)return'';
  const c=catOf(L.cat),rows=L.rows.slice().sort((a,b)=>b.ok-a.ok),fmt=a=>L.cat==='decade'?"jaren '"+String(a).slice(0,2):a;
- return `<div class="prev ${rows.length>8?'many':''}"><div class="prev-h">Vorige ronde${c?` · <span style="color:${c.bg}">${c.label}</span>`:''}</div><div class="prev-s"><b>${esc(L.title)}</b><span>${esc(L.artist)} · ${esc(L.year)}</span></div><div class="prev-l">${rows.map(r=>{const p=P(r.id);return `<div class="prev-r ${r.ok?'ok':'no'}"><span class="av">${p?avOf(p):'👤'}</span><b>${esc(r.n)}</b><em>${r.a==null?'geen antwoord':esc(fmt(r.a))}</em><i>${r.ok?'✓':'✗'}</i></div>`}).join('')}</div></div>`;
+ return `<div class="prev ${rows.length>8?'many':''}"><div class="prev-h">Vorige ronde${c?` · <span style="color:${c.bg}">${c.label}</span>`:''}</div><div class="prev-s"><b>${esc(L.title)}</b><span>${esc(L.artist)} · ${esc(L.year)}</span></div><div class="prev-l">${rows.map(r=>{const p=P(r.id);return `<div class="prev-r ${r.ok?'ok':'no'}"><span class="av">${p?avOf(p):'👤'}</span><b>${esc(r.n)}</b><em>${r.a==null?'geen antwoord':esc(fmt(r.a))}</em><i>${r.ok?'✓':'✗'}</i></div>`}).join('')}</div>${factsHtml(L.facts,'prev-facts',2)}</div>`;
 }
 function curSong(){return songs.find(s=>key(s)===state.cur)}
 function spotifyEmbed(u){const m=(u||'').match(/spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/track/${m[1]}`:null}
@@ -1901,7 +1929,22 @@ function onServer(m){
   if(live.turn===m.id){advanceTurn();broadcastTurn()}
   checkAllAnswered();saveLive();renderPlayers();renderLobby();return;
  }
+ if(m.t==='profile'){
+  const p=P(m.id);if(!p)return;
+  const wasRemote=!!p.remote;p.name=m.name||p.name;p.av=m.av||'';p.remote=!!m.remote;
+  sendTo(m.id,stateFor(m.id));if(p.remote&&!wasRemote)setTimeout(()=>syncMusicTo(m.id),300);
+  saveLive();renderPlayers();renderLobby();render();return;
+ }
+ if(m.t==='quit'){
+  const p=P(m.id);if(!p)return;say(`👋 ${p.name} heeft het spel verlaten`);dropPlayer(m.id);return;
+ }
  if(m.t==='msg')onPlayerMsg(m.id,m.data||{});
+}
+function dropPlayer(id){
+ try{const m=LS.get('md_live',null);if(m&&m.players){delete m.players[id];m.order=(m.order||[]).filter(x=>x!==id);LS.set('md_live',m)}}catch(e){}   // ook uit de medley
+ delete live.players[id];live.order=live.order.filter(x=>x!==id);live.won=live.won.filter(x=>x!==id);
+ if(live.turn===id){advanceTurn();broadcastTurn()}
+ saveLive();renderPlayers();renderLobby();checkAllAnswered();
 }
 function onPlayerMsg(id,d){
  const p=P(id);if(!p)return;
@@ -1940,7 +1983,7 @@ function roundFor(p){
 function turnInfo(){const t=P(live.turn);return{who:live.turn,name:t&&t.name,ready:canSpinNow()}}
 function stateFor(id){
  const p=P(id);
- return{k:'state',name:p.name,av:p.av||AV[p.idx%25],col:PCOL[p.idx%25],card:cardOut(p),phase:live.phase,won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,cats:activeCats().map(c=>c.type),wheel:WCATS.map(c=>c.type),round:roundFor(p),turn:turnInfo(),n:state.drawn.length};
+ return{k:'state',name:p.name,av:p.av||AV[p.idx%25],col:PCOL[p.idx%25],card:cardOut(p),phase:live.phase,won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,cats:activeCats().map(c=>c.type),wheel:WCATS.map(c=>c.type),round:roundFor(p),turn:turnInfo(),n:state.drawn.length,st:stSum(p)};
 }
 const broadcastTurn=()=>sendAll({k:'turn',...turnInfo()});
 
@@ -2022,18 +2065,103 @@ function judgeAll(){
   if(nb>prev){p.bingos=nb;p.fresh=1;if(!live.won.includes(id))live.won.push(id);fresh.push({kind:'bingo',name:p.name,n:nb,prev,gain:nb-prev,...snap()})}
   if(full&&!p.full){p.full=true;p.fresh=2;live.fulls=(live.fulls||0)+1;const i=fresh.findIndex(f=>f.name===p.name&&f.kind==='bingo');if(i>=0)fresh.splice(i,1);fresh.push({kind:'full',name:p.name,rank:live.fulls,...snap(),lines:[]})}
  });
- live.last={title:s.title,artist:s.artist,year:s.year,cat,rows:live.order.filter(id=>P(id)&&P(id).res).map(id=>{const p=P(id);return{id,n:p.name,a:p.res.none?null:p.res.ans,ok:p.res.ok}})};
- resFn=()=>live.order.forEach(id=>{const p=P(id);if(p&&p.conn&&p.res)sendTo(id,{k:'result',res:p.res,card:cardOut(p),won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,fresh:p.fresh||0,song:p.remote?songInfo():undefined})});
+ const facts=roundStats(cat,s);
+ live.last={facts,title:s.title,artist:s.artist,year:s.year,cat,rows:live.order.filter(id=>P(id)&&P(id).res).map(id=>{const p=P(id);return{id,n:p.name,a:p.res.none?null:p.res.ans,ok:p.res.ok}})};
+ resFn=()=>live.order.forEach(id=>{const p=P(id);if(p&&p.conn&&p.res)sendTo(id,{k:'result',res:p.res,card:cardOut(p),won:live.won.includes(id),bingos:p.bingos||0,full:!!p.full,fresh:p.fresh||0,song:p.remote?songInfo():undefined,st:stSum(p),facts:facts.filter(f=>f.id===id).map(f=>f.me)})});
  clearTimeout(resT);resT=setTimeout(flushRes,RV_LAST+400);
  broadcastTurn();saveLive();renderPlayers();
  if(fresh.length)setTimeout(()=>fresh.forEach(queueWin),RV_LAST+1500);
  if(live.order.some(id=>P(id).res&&P(id).res.ok)&&!fresh.length)setTimeout(()=>confetti(innerWidth*.5,innerHeight*.55,70,1.1),RV_LAST+200);
 }
+/* --- statistieken: reeksen, on fire, snelste vinger, precies goed … --- */
+const FAST=15000;                     // sneller dan 15 s = snel antwoord
+const stOf=p=>p.st||(p.st={ok:0,bad:0,none:0,streak:0,best:0,cold:0,hot:0,fast:null,sum:0,n:0,exact:0,first:0,cat:{},fire:false});
+const secs=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
+function stSum(p){
+ const t=p.st;if(!t)return null;
+ return{ok:t.ok,bad:t.bad+t.none,streak:t.streak,best:t.best,fire:t.fire,fast:t.fast,avg:t.n?Math.round(t.sum/t.n):null,exact:t.exact,first:t.first,cold:t.cold};
+}
+function roundStats(cat,s){
+ const facts=[],add=(id,e,t,me,pr)=>facts.push({id,e,t,me:me||t,pr:pr||0});
+ const rs=live.order.map(P).filter(p=>p&&p.inRound&&p.res);
+ let fastest=null;
+ rs.forEach(p=>{
+  const st=stOf(p),ok=p.res.ok,ms=p.sub&&p.justAt&&live.roundAt?Math.max(0,p.justAt-live.roundAt):null,id=live.order.find(k=>P(k)===p);
+  const prev=st.streak,wasFire=st.fire;
+  if(p.res.none)st.none++;else if(ok)st.ok++;else st.bad++;
+  if(ms!=null){st.n++;st.sum+=ms}
+  if(ok){
+   st.streak++;st.best=Math.max(st.best,st.streak);st.cold=0;st.cat[cat]=(st.cat[cat]||0)+1;
+   st.hot=ms!=null&&ms<FAST?st.hot+1:0;
+   if(ms!=null&&(st.fast==null||ms<st.fast))st.fast=ms;
+   if(ms!=null&&(!fastest||ms<fastest.ms))fastest={p,id,ms};
+   if((cat==='year'||cat==='near')&&parseInt(p.answer)===parseInt(s.year)){st.exact++;add(id,'🎯',`${p.name} raadde het jaartal precies: ${s.year}!`,'Precies het goede jaartal! 🎯',3)}
+  }else{
+   if(prev>=3)add(id,'💥',`De reeks van ${p.name} (${prev}× goed) is voorbij!`,`Je reeks van ${prev} is voorbij 💥`,2);
+   st.streak=0;st.hot=0;st.cold++;
+   if(st.cold===4||st.cold===7)add(id,'🥶',`${p.name} zit in een dip: ${st.cold}× op rij mis`,`${st.cold}× op rij mis… volgende keer beter!`,0);
+  }
+  st.fire=st.hot>=3;
+  if(st.fire&&!wasFire)add(id,'🔥',`${p.name} is ON FIRE! ${st.hot} snelle goede antwoorden op rij`,'Je bent ON FIRE! 🔥',5);
+  else if(ok&&[3,5,7,10,15,20,25].includes(st.streak))add(id,'📈',`${p.name} heeft al ${st.streak} goede antwoorden achter elkaar!`,`Al ${st.streak}× goed achter elkaar!`,4);
+  else if(ok&&st.fire&&st.hot%2===0)add(id,'🔥',`${p.name} blijft on fire: ${st.hot}× snel goed`,`Nog steeds on fire: ${st.hot}× snel goed`,1);
+ });
+ if(fastest&&rs.filter(p=>p.res.ok).length>1){
+  stOf(fastest.p).first++;
+  const rec=live.rec;
+  if(rec&&fastest.ms<rec.ms)add(fastest.id,'🏁',`Nieuw record! ${fastest.p.name} antwoordde goed in ${secs(fastest.ms)}`,`Nieuw snelheidsrecord: ${secs(fastest.ms)}!`,6);
+  else add(fastest.id,'⚡',`Snelste vinger: ${fastest.p.name} (${secs(fastest.ms)})`,`Jij was het snelst goed (${secs(fastest.ms)}) ⚡`,1);
+ }
+ if(fastest&&(!live.rec||fastest.ms<live.rec.ms))live.rec={ms:fastest.ms,name:fastest.p.name};
+ if(rs.length>=3&&rs.every(p=>p.res.ok))add(null,'🙌','Iedereen had het goed!',null,2);
+ else if(rs.length>=2&&!rs.some(p=>p.res.ok))add(null,'😬','Niemand wist het…',null,1);
+ live.order.forEach(id=>{const p=P(id);if(!p)return;
+  if(!(p.bingos>0)&&!p.almost&&lineBest(p.card)===4){p.almost=true;add(id,'👀',`${p.name} mist nog maar één vakje voor bingo!`,'Nog één vakje en je hebt BINGO! 👀',3)}
+ });
+ facts.sort((a,b)=>b.pr-a.pr);
+ return facts;
+}
+function factsHtml(list,cls,max){
+ if(!list||!list.length)return'';
+ const L=list.slice(0,max||4);
+ return `<div class="${cls}">${L.map((f,i)=>`<span class="fact" style="--i:${i}"><i>${f.e}</i>${esc(f.t)}</span>`).join('')}</div>`;
+}
+function badgeHtml(p){
+ const t=p.st;if(!t||live.phase!=='play')return'';
+ return (t.fire?'<span class="bdg fire" title="On fire">🔥</span>':'')+(t.streak>=2?`<span class="bdg stk" title="Goed op rij">×${t.streak}</span>`:'');
+}
+function showStats(){
+ let d=$('#stats');if(!d){d=document.createElement('div');d.id='stats';document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('.st-x'))d.className=''}}
+ const ps=live.order.map(id=>P(id)).filter(p=>p&&p.st);
+ const best=(f,ok=v=>v>0,low)=>{let b=null;ps.forEach(p=>{const v=f(p.st);if(v==null||!ok(v))return;if(!b||(low?v<b.v:v>b.v))b={p,v}});return b};
+ const A=[
+  ['✅','Meeste goed',best(t=>t.ok),v=>v+'× goed'],
+  ['📈','Langste reeks',best(t=>t.best,v=>v>=2),v=>v+' op rij'],
+  ['⚡','Snelste antwoord',best(t=>t.fast,v=>v!=null,true),secs],
+  ['🏎️','Snelst gemiddeld',best(t=>t.n>=3?t.sum/t.n:null,v=>v!=null,true),v=>secs(v)],
+  ['🥇','Vaakst snelste vinger',best(t=>t.first),v=>v+'×'],
+  ['🎯','Jaartal precies',best(t=>t.exact),v=>v+'×'],
+  ['🎓','Trefzekerst',best(t=>{const n=t.ok+t.bad+t.none;return n>=4?t.ok/n:null},v=>v!=null),v=>Math.round(v*100)+'%'],
+  ...activeCats().map(c=>[`<i class="st-dot" style="background:${c.bg}"></i>`,{title:'Titelkenner',year:'Jaartallenkoning',artist:'Artiestenexpert',decade:'Decenniumdeskundige',near:'Schattingskampioen'}[c.type],best(t=>t.cat[c.type]||0),v=>v+'× '+c.label]),
+  ['🥶','Pechvogel',best(t=>t.bad+t.none),v=>v+'× mis'],
+ ].filter(a=>a[2]);
+ const rows=ps.slice().sort((a,b)=>b.st.ok-a.st.ok||b.st.best-a.st.best).map(p=>{const t=p.st,n=t.ok+t.bad+t.none;
+  return `<tr><td><span class="av">${avOf(p)}</span>${esc(p.name)}${t.fire?' 🔥':''}</td><td>${t.ok}</td><td>${t.bad+t.none}</td><td>${n?Math.round(t.ok/n*100)+'%':'–'}</td><td>${t.streak}</td><td>${t.best}</td><td>${t.n?secs(t.sum/t.n):'–'}</td><td>${t.fast!=null?secs(t.fast):'–'}</td></tr>`}).join('');
+ d.innerHTML=`<div class="st-box"><div class="st-h"><b>📊 Statistieken</b><button class="st-x" title="Sluiten">✕</button></div>${ps.length?`<div class="st-aw">${A.map(([e,t,b,f])=>`<div class="st-a"><span class="st-e">${e}</span><small>${t}</small><b><span class="av">${avOf(b.p)}</span>${esc(b.p.name)}</b><em>${f(b.v)}</em></div>`).join('')}</div><table class="st-t"><tr><th>Speler</th><th>Goed</th><th>Fout</th><th>%</th><th>Reeks</th><th>Beste</th><th>Gem. tijd</th><th>Snelste</th></tr>${rows}</table>`:'<p class="mut">Nog geen rondes gespeeld.</p>'}</div>`;
+ d.className='on';setTimeout(()=>{const b=d.querySelector('.st-x');b&&b.focus()},30);
+}
+document.addEventListener('keydown',e=>{
+ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const d=$('#stats');
+ if(e.key==='s'||e.key==='S'){d&&d.classList.contains('on')?d.className='':showStats()}
+ else if(e.key==='Escape'&&d)d.className='';
+});
+
 /* --- spel starten / opnieuw --- */
 function startGame(){
  if(songs.length<24){say('Minimaal 24 nummers nodig (nu '+songs.length+')');return}
  live.phase='play';joinOpen=false;
- live.order.forEach(id=>{const p=P(id);p.card=makeCard();p.bingos=0;p.full=false;p.fresh=0;p.res=null});WCATS=activeCats();WW=null;drawWheel();aimWheel();
+ live.order.forEach(id=>{const p=P(id);p.card=makeCard();p.bingos=0;p.full=false;p.fresh=0;p.res=null;p.st=null;p.almost=false});live.rec=null;WCATS=activeCats();WW=null;drawWheel();aimWheel();
  fixTurn();live.order.forEach(id=>{if(P(id).conn)sendTo(id,stateFor(id))});
  sendAll({k:'phase',phase:'play'});broadcastTurn();saveLive();renderLobby();renderPlayers();render();
 }
@@ -2099,7 +2227,7 @@ function drawPlayers(){
   const mini=p.card.map((c,i)=>`<i class="m ${TYPES_CLS[c.type]} ${c.ok?'ok':''} ${(roundOpen()&&p.pick===i)?'pk':''}"></i>`).join('');
   const jx=p.justAt&&Date.now()-p.justAt<1500?Date.now()-p.justAt:-1;
   return `<div class="pl s-${cls} ${live.turn===id&&live.phase==='play'?'isturn':''} ${jx>=0?'just':''}" style="--pc:${PCOL[p.idx%25]}${jx>=0?`;--jd:-${jx}ms`:''}" data-id="${id}">
-   <div class="pl-t"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b>${p.remote?'<span class="rem" title="Speelt op afstand">🌐</span>':''}<button class="kick" title="Verwijderen">✕</button></div>
+   <div class="pl-t"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b>${badgeHtml(p)}${p.remote?'<span class="rem" title="Speelt op afstand">🌐</span>':''}<button class="kick" title="Verwijderen">✕</button></div>
    <div class="pl-b"><div class="pl-s">${txt}</div><div class="mini">${mini}</div></div>
   </div>`}).join('');
  {const slot=$('#rbarSlot');if(slot&&box._r!==rb){box._r=rb;slot.innerHTML=rb}}
@@ -2124,7 +2252,7 @@ const TYPES_CLS={title:'t-title',year:'t-year',artist:'t-artist',decade:'t-decad
 $('#players').onclick=e=>{
  const k=e.target.closest('.kick');if(!k)return;
  const id=k.closest('.pl').dataset.id,p=P(id);
- if(p)askConfirm(`${p.name} verwijderen?`,'Verwijderen').then(ok=>{if(!ok)return;wsSend({t:'kick',id});delete live.players[id];live.order=live.order.filter(x=>x!==id);live.won=live.won.filter(x=>x!==id);if(live.turn===id){advanceTurn();broadcastTurn()}saveLive();renderPlayers();renderLobby();checkAllAnswered()})
+ if(p)askConfirm(`${p.name} verwijderen?`,'Verwijderen').then(ok=>{if(!ok)return;wsSend({t:'kick',id});dropPlayer(id)})
 };
 setInterval(()=>{if(roundOpen())renderPlayers()},1000);
 function updatePills(){
@@ -2220,7 +2348,7 @@ function showRV(){
  const rows=`<div class="rv-cols">${col('good',good,'✓ Goed',pl.length?'Niemand… 😬':'')}${col('bad',bad,'✗ Fout',pl.length?'Iedereen goed! 🎉':'')}</div>`;
  const art=curInfo&&curInfo.art?`<img class="rv-art" src="${esc(curInfo.art)}">`:'<div class="rv-art rv-no">🎵</div>';
  r.className='on show';
- r.innerHTML=`<div class="rv-flash"></div><div class="rv-in"><div class="rv-top">${art}<div class="rv-m">${ct?`<div class="rv-cat" style="background:${ct.bg};color:${ct.fg}">${ct.color}: ${ct.ask}</div>`:''}${cell('title')}${cell('artist')}${cell('year')}</div></div>${rows}<div class="rv-hint">Spatie of klik voor de volgende draai<i></i></div></div>`;
+ r.innerHTML=`<div class="rv-flash"></div><div class="rv-in"><div class="rv-top">${art}<div class="rv-m">${ct?`<div class="rv-cat" style="background:${ct.bg};color:${ct.fg}">${ct.color}: ${ct.ask}</div>`:''}${cell('title')}${cell('artist')}${cell('year')}</div></div>${rows}${factsHtml(live.last&&live.last.facts,'rv-facts')}<div class="rv-hint">Spatie of klik voor de volgende draai<i></i></div></div>`;
  boomT=setTimeout(revealSound,RV_LAST);
  rvT=setTimeout(hideRV,22000);
 }
@@ -2618,7 +2746,9 @@ if(live.phase==='play')fixTurn();
 /* --- spelmenu (☰ of M) --- */
 $('#menuBtn').onclick=()=>menu();$('#gmX').onclick=()=>menu(false);
 $('#gmenu').addEventListener('click',e=>{if(e.target.id==='gmenu')menu(false);else if(e.target.closest('button')&&!e.target.closest('#gmX'))setTimeout(()=>menu(false),60)});
-$('#mJoin').onclick=()=>$('#joinbtn').click();$('#mSongs').onclick=()=>tab('nummers');$('#mFs').onclick=()=>$('#fs').click();
+$('#mJoin').onclick=()=>$('#joinbtn').click();$('#mStats').onclick=showStats;
+const toMedley=()=>askConfirm('Overschakelen naar de Medley-quiz? De spelers blijven in de kamer en hun telefoon schakelt vanzelf mee.','Ja, naar de medley').then(ok=>{if(ok){audio.pause();const q=new URLSearchParams(location.search);if(roomCode)q.set('room',roomCode);location.href='/medley?'+q}});
+$('#mMedley').onclick=toMedley;$('#lobMedley').onclick=toMedley;$('#mSongs').onclick=()=>tab('nummers');$('#mFs').onclick=()=>$('#fs').click();
 document.addEventListener('keydown',e=>{
  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.key==='m'||e.key==='M'||e.key==='ContextMenu'){e.preventDefault();menu()}

@@ -105,8 +105,11 @@ body.remote #mute{display:inline-block}
 #songcard img{width:4.2rem;height:4.2rem;border-radius:.6rem;object-fit:cover;background:#ffffff18}
 #songcard b{display:block;font-size:1.05rem}#songcard i{font-style:normal;opacity:.8;font-size:.9rem}
 #songcard em{margin-left:auto;font-style:normal;font-weight:900;font-size:1.6rem;color:#ffd23f}
-#avs{display:flex;gap:.45rem;overflow-x:auto;width:100%;max-width:22rem;padding:.3rem .1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#avs::-webkit-scrollbar{display:none}
+#avs,#pavs{display:flex;gap:.45rem;overflow-x:auto;width:100%;max-width:22rem;padding:.3rem .1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#avs::-webkit-scrollbar,#pavs::-webkit-scrollbar{display:none}
+#pavs button{flex:none;width:3.3rem;height:3.3rem;border-radius:50%;border:.16rem solid #ffffff2a;background:#ffffff0d;font-size:1.7rem;padding:0;display:grid;place-items:center;position:relative;color:inherit}
+#pavs button.on{border-color:#ffd23f;background:#ffd23f33}#pavs button img{width:100%;height:100%;border-radius:50%;object-fit:cover}#pavs button small{position:absolute;bottom:-.15rem;left:50%;transform:translateX(-50%);font-size:.55rem;background:#1c1038;border-radius:.5rem;padding:0 .3rem}
+.mdot{width:.8rem;height:.8rem;border-radius:50%;background:#f55;flex:none}.mdot.on{background:var(--g)}
 #avs button{flex:none;width:3.3rem;height:3.3rem;border-radius:50%;border:.16rem solid #ffffff2a;background:#ffffff0d;font-size:1.7rem;padding:0;display:grid;place-items:center;position:relative;color:inherit;font-family:inherit}
 #avs button.on{border-color:#ffd23f;background:#ffd23f33;box-shadow:0 0 0 .15rem #ffd23f55}
 #avs button img{width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -141,6 +144,59 @@ body.myturn #spinHint{font-size:.95rem}
 #legend{margin-top:0}
 #sheet.on:not(.modal){padding:.5rem .7rem}
 body.myturn #spinHint{visibility:hidden}
+/* ---- profielmenu (tik op je naam) ---- */
+#who{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0;background:none;padding:.15rem .3rem;border-radius:.8rem;font-weight:800;text-align:left}
+#who #name{flex:1}
+#who::after,#mwho::after{content:'⚙︎';opacity:.55;font-size:1rem}
+#pmenu{position:fixed;inset:0;z-index:80;display:none;background:#0a0414e8;align-items:flex-start;justify-content:center;padding:max(.8rem,env(safe-area-inset-top)) .8rem .8rem;overflow:auto}
+#pmenu.on{display:flex}
+.pm-box{width:100%;max-width:26rem;background:#1c1038;border:.16rem solid #ffffff2a;border-radius:1.3rem;padding:1rem;display:flex;flex-direction:column;gap:.75rem;box-shadow:0 1rem 3rem #000c;animation:shIn .26s cubic-bezier(.2,1.3,.4,1)}
+.pm-h{display:flex;align-items:center;justify-content:space-between}.pm-h b{font-size:1.2rem}
+.pm-h button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;background:#ffffff1a}
+.pm-l{font-weight:800;font-size:.85rem;color:#e6d8f5;margin-bottom:-.35rem}
+.pm-row{display:flex;gap:.5rem}.pm-row input{flex:1;min-width:0}
+#pmenu #pavs{max-width:none}
+#pwhere{display:flex;gap:.5rem}
+#pwhere button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.6rem .3rem;border:2px solid #ffffff33;background:#ffffff0d;font-size:1.5rem}
+#pwhere button span{font-size:.8rem}#pwhere button.on{border-color:#ffd23f;background:#ffd23f22}
+.pm-note{font-size:.78rem;color:var(--mut);margin-top:-.3rem}
+.pm-tg{display:flex;justify-content:space-between;align-items:center;background:#ffffff0d;border-radius:1rem;padding:.55rem .8rem;font-weight:700}
+.pm-tg button{padding:.35rem .9rem;min-width:4.2rem}.pm-tg button.on{background:var(--g);color:#06301a}
+.pm-st{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.pm-st div{background:#ffffff0d;border-radius:.8rem;padding:.45rem .3rem;text-align:center}
+.pm-st b{display:block;font-size:1.25rem;color:var(--acc2)}.pm-st small{font-size:.7rem;color:var(--mut);font-weight:700}
+#pleave{background:#5e1a28;border:.12rem solid #ff8a8a66}#pleave.sure{background:#c0263f;animation:tp .6s ease-in-out infinite alternate}
+#stk{font-weight:900;font-size:.85rem;border-radius:2rem;padding:.15rem .5rem;background:#ff7a0033;color:#ffb36b;display:none}
+#stk.on{display:inline-block}
+/* ---- medley-quiz ---- */
+#medley{gap:.55rem;padding:.6rem .8rem .8rem;overflow:hidden}
+#medley header{flex:none}
+#mscore{font-weight:900;color:var(--acc2);background:#ffffff14;border-radius:2rem;padding:.2rem .7rem;white-space:nowrap}
+#mban{flex:none;border-radius:1.2rem;padding:.6rem .9rem;text-align:center;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:.12rem solid #ffffff22}
+#mban .t{font-size:1.2rem;font-weight:900;line-height:1.15}#mban .s{font-size:.9rem;color:#e6d8f5}
+#mban.play{background:linear-gradient(135deg,#9b5de5,#3fa0ff)}#mban.theme{background:linear-gradient(135deg,#ff3d8b,#ffd23f);color:#2a0a1a}#mban.theme .s{color:inherit}
+#mbody{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.55rem;touch-action:pan-y}
+#mslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.45rem}
+.ms{border-radius:1rem;padding:.6rem .7rem;background:#ffffff0d;border:.14rem solid #ffffff22;display:flex;gap:.5rem;align-items:center;min-height:3.2rem}
+.ms i{font-style:normal;font-weight:900;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;flex:none;font-size:.85rem}
+.ms b{font-size:.95rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.ms.now{border-color:#ffd23f;box-shadow:0 0 1rem #ffd23f55}.ms.now i{background:#ffd23f;color:#2a1a00;animation:hl .6s ease-in-out infinite alternate}
+.ms.ok{background:linear-gradient(145deg,#1f8f4f,#146b38);border-color:#6df0a2}.ms.ok i{background:#6df0a2;color:#06301a}
+.ms.miss{opacity:.75}.ms.miss b{color:#ffb3c0}
+.ms.pop{animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+#mguess{display:flex;flex-direction:column;gap:.45rem;flex:none}
+#mguess .pm-row button{flex:none}
+#mtries{font-size:.8rem;color:var(--mut);text-align:center}
+#mtheme{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#mtheme button{padding:1rem .5rem;font-size:1.05rem;background:#2a1745;border:.16rem solid #ffffff22;line-height:1.2}
+#mtheme button.on{border-color:#ffd23f;background:#ffd23f33}
+#mtheme button.ok{background:var(--g);color:#06301a}#mtheme button.no{opacity:.45}
+.mtop{display:flex;flex-direction:column;gap:.3rem}
+.mtop div{display:flex;align-items:center;gap:.5rem;background:#ffffff0d;border-radius:.8rem;padding:.4rem .7rem;font-weight:800}
+.mtop div.me{background:#ffd23f26;border:.12rem solid #ffd23f88}
+.mtop span{width:1.6rem;text-align:center}.mtop b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtop em{font-style:normal;color:var(--acc2)}
+.mtop img{width:1.6rem;height:1.6rem;border-radius:50%;object-fit:cover}
+.mh{font-weight:900;font-size:.9rem;color:#e6d8f5;margin-top:.2rem}
 </style>
 </head>
 <body>
@@ -161,7 +217,7 @@ body.myturn #spinHint{visibility:hidden}
 </div>
 
 <div class="screen" id="game">
- <header><span id="av">🎵</span><b id="name"></b><span id="okc">✓0</span><span id="dot"></span><button id="mute" title="Geluid">🔊</button></header>
+ <header><button id="who" type="button" aria-label="Profiel en instellingen"><span id="av">🎵</span><b id="name"></b></button><span id="stk"></span><span id="okc">✓0</span><span id="dot"></span><button id="mute" title="Geluid">🔊</button></header>
  <div id="banner"></div>
  <div id="songcard"></div>
  <div id="mid">
@@ -176,6 +232,17 @@ body.myturn #spinHint{visibility:hidden}
   <span style="background:var(--g)">Titel</span><span style="background:var(--p)">± 1 jaar</span><span style="background:var(--y)">Artiest</span><span style="background:var(--v);color:#fff">Decennium</span><span style="background:var(--b)">± 3 jaar</span>
  </div>
 </div>
+<div class="screen" id="medley">
+ <header><button id="mwho" type="button" class="whob" aria-label="Profiel en instellingen" style="display:flex;align-items:center;gap:.5rem;flex:1;min-width:0;background:none;padding:.15rem .3rem;font-weight:800;text-align:left"><span id="mav" style="font-size:1.9rem">🎵</span><b id="mname" style="font-size:1.2rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b></button><span id="mscore">0 pt</span><span id="mdot" class="mdot"></span></header>
+ <div id="mban"></div>
+ <div id="mbody">
+  <div id="mslots"></div>
+  <div id="mguess"><div class="pm-row"><input id="mgin" maxlength="60" placeholder="Welk nummer hoor je?" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="send"><button class="pri" id="mgo">Raad</button></div><div id="mtries"></div></div>
+  <div id="mtheme"></div>
+  <div id="mrest"></div>
+ </div>
+</div>
+<div id="pmenu"></div>
 <div id="toast"></div>
 
 <script>
@@ -200,7 +267,7 @@ let ws=null,wsOk=false,tvOn=true,stop=false,retry=0,draft='',lastPop=-1;
 
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function toast(m,ms=2200){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+const buzz=p=>{try{if(LS.get('hl_vib','1')==='1'&&navigator.vibrate)navigator.vibrate(p)}catch{}};
 
 /* ---------- verbinding ---------- */
 function connect(){
@@ -211,7 +278,7 @@ function connect(){
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}on(m)};
 }
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ws||ws.readyState>1)connect();else send({k:'sync'});wake()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curScreen()!=='join'){if(!ws||ws.readyState>1)connect();else send({k:'sync'});wake()}});
 let wl=null;async function wake(){try{if(navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch{}}
 
 function on(m){
@@ -219,17 +286,20 @@ function on(m){
  if(m.t==='tv'){tvOn=m.on;if(m.on)send({k:'sync'});draw();return}
  if(m.t==='badcode'){stop=true;S=null;show('join');$('#rc').value='';$('#joinmsg').textContent=m.locked?'Te veel pogingen. Probeer het over een paar minuten opnieuw.':'Onjuiste roomcode. Kijk op de tv.';return}
  if(m.t==='full'){stop=true;show('join');$('#joinmsg').textContent='Het spel zit vol (max 25 spelers).';return}
+ if(m.t==='bye')return;
  if(m.t==='pong'){const r=Date.now()-m.c;rtt=rtt?rtt*.6+r*.4:r;return}
  if(m.t==='kicked'&&m.why==='newgame'){LS.set('hl_force','1');try{au.pause()}catch{}location.reload();return}
  if(m.t==='kicked'){stop=true;S=null;show('join');$('#joinmsg').textContent=m.why==='elders'?'Je bent op een ander apparaat ingelogd.':'Je bent uit het spel verwijderd.';return}
  if(m.t!=='msg')return;
  const d=m.data||{};
  switch(d.k){
-  case 'state':S=d;if(d.wheel&&d.wheel.length)setWheelList(d.wheel);draft='';sentSpin=false;if(d.round&&d.round.cat)wheelSet(d.round.cat);break;
+  case 'state':if(d.mode==='medley'){if(typeof d.now==='number')d._skew=d.now-Date.now();if(d.m&&S&&S.m&&S.m.no===d.m.no&&S.m.stage==='theme'&&d.m.stage==='theme'&&d.m.pick==null)d.m.pick=S.m.pick;S=d;break}
+   S=d;if(d.wheel&&d.wheel.length)setWheelList(d.wheel);draft='';sentSpin=false;if(d.round&&d.round.cat)wheelSet(d.round.cat);break;
   case 'phase':if(S)S.phase=d.phase;break;
   case 'turn':if(S)S.turn={who:d.who,name:d.name,ready:d.ready};sentSpin=false;break;
   case 'anim':wheelAnim(d);break;
   case 'music':if(remote)onMusic(d);break;
+  case 'fb':toast(d.msg,d.ok?2600:2000);buzz(d.ok?[60,40,120]:[200]);if(d.ok&&S&&S.m){/* nieuwe state volgt */}break;
   case 'grace':graceUntil=d.sec?Date.now()+d.sec*1000:0;lastGs=-1;banner();break;
   case 'spin':hideSong();if(S){S.fresh=0;S.round={s:'spin'};S.turn={...(S.turn||{}),ready:false,spinner:d.by,spinnerName:d.name}}draft='';sentSpin=false;buzz(30);wheelKick();break;
   case 'wheel':onWheel(d);break;
@@ -238,7 +308,7 @@ function on(m){
   case 'nopick':toast('Dat vakje kan nu niet');break;
   case 'answered':if(S&&S.round){S.round.sub=true;S.round.ans=d.v}buzz(40);break;
   case 'editing':if(S&&S.round)S.round.sub=false;break;
-  case 'result':graceUntil=0;if(d.song&&remote)showSong(d.song);if(S){if(d.fresh){S.fresh=d.fresh;S.bingos=d.bingos;S.full=d.full;bingoConfetti();if(d.fresh===2){setTimeout(bingoConfetti,700);setTimeout(bingoConfetti,1500)}}else S.fresh=0;S.round={...S.round,s:'revealed',res:d.res};const old=S.card;S.card=d.card;S.won=d.won;if(d.res&&d.res.ok){buzz([80,40,80,40,200]);lastPop=S.round.pick}else buzz(200)}break;
+  case 'result':graceUntil=0;if(d.song&&remote)showSong(d.song);if(S){if(d.fresh){S.fresh=d.fresh;S.bingos=d.bingos;S.full=d.full;bingoConfetti();if(d.fresh===2){setTimeout(bingoConfetti,700);setTimeout(bingoConfetti,1500)}}else S.fresh=0;S.round={...S.round,s:'revealed',res:d.res};if(d.st)S.st=d.st;showFacts(d.facts);const old=S.card;S.card=d.card;S.won=d.won;if(d.res&&d.res.ok){buzz([80,40,80,40,200]);lastPop=S.round.pick}else buzz(200)}break;
  }
  draw();
 }
@@ -349,6 +419,10 @@ function drawSpin(){
  $('#phub').textContent=r.cat&&r.s!=='spin'&&AW[r.cat]?AW[r.cat].l:'🎵';
 }
 function draw(){
+ {const sc=curScreen();if(sc==='game'||sc==='medley'){const want=S&&S.mode==='medley'?'medley':'game';if(sc!==want)show(want)}}
+ {const ps=$('#pstats');if(ps&&$('#pmenu').classList.contains('on')){const h=statsHtml();if(ps.innerHTML!==h&&ps._h!==h){ps._h=h;ps.innerHTML=h}}}
+ if(S&&S.mode==='medley'){drawMedley();return}
+ drawStreak();
  $('#dot').className=wsOk&&tvOn?'on':'';
  if(S){const a=$('#av');if(a.dataset.v!==S.av){a.dataset.v=S.av;if(String(S.av).startsWith('data:')){a.innerHTML='<img alt="">';a.firstChild.src=S.av}else a.textContent=S.av}$('#name').textContent=S.name;myName=S.name}
  banner();drawCard();drawSheet();drawSpin();
@@ -494,10 +568,12 @@ $('#nm').value=myName;$('#rc').value=myCode;
 const AVS=['🦊','🐼','🐸','🦉','🐙','🦄','🐯','🐵','🐧','🦁','🐳','🦋','🐶','🐱','🐰','🐻','🐨','🐷','🐢','🦖','🦈','🦜','🐝','🦔','🐞','😎','🤠','🥳','👽','🤖','👻','🎃','🔥','⭐','🍕','🎸','🎤','👑'];
 function drawAvs(){
  const pic=myAv.startsWith('data:');
- $('#avs').innerHTML=`<button type="button" data-a="selfie" class="${pic?'on':''}">${pic?'<img alt="">':'📷'}<small>${pic?'Opnieuw':'Selfie'}</small></button>`+AVS.map(a=>`<button type="button" data-a="${a}" class="${myAv===a?'on':''}">${a}</button>`).join('');
- if(pic)$('#avs img').src=myAv;
+ const html=`<button type="button" data-a="selfie" class="${pic?'on':''}">${pic?'<img alt="">':'📷'}<small>${pic?'Opnieuw':'Selfie'}</small></button>`+AVS.map(a=>`<button type="button" data-a="${a}" class="${myAv===a?'on':''}">${a}</button>`).join('');
+ ['#avs','#pavs'].forEach(q=>{const el=$(q);if(!el)return;el.innerHTML=html;if(pic)el.querySelector('img').src=myAv});
 }
-$('#avs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='selfie'){$('#selfie').click();return}myAv=myAv===b.dataset.a?'':b.dataset.a;LS.set('hl_av',myAv);drawAvs()};
+const pickAv=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='selfie'){$('#selfie').click();return}myAv=myAv===b.dataset.a?'':b.dataset.a;LS.set('hl_av',myAv);drawAvs();avChanged()};
+const avChanged=()=>{if(curScreen()!=='join'&&wsOk){sendProfile();toast('Avatar gewijzigd ✓')}};
+$('#avs').onclick=pickAv;document.addEventListener('click',e=>{if(e.target.closest('#pavs'))pickAv(e)});
 $('#selfie').onchange=e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
  const img=new Image(),url=URL.createObjectURL(f);
@@ -506,7 +582,7 @@ $('#selfie').onchange=e=>{
   x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,N,N);URL.revokeObjectURL(url);
   let q=.78,d=c.toDataURL('image/jpeg',q);while(d.length>22000&&q>.3){q-=.12;d=c.toDataURL('image/jpeg',q)}
   if(d.length>22000){$('#joinmsg').textContent='Foto is te groot, kies een avatar.';return}
-  myAv=d;LS.set('hl_av',myAv);drawAvs();
+  myAv=d;LS.set('hl_av',myAv);drawAvs();avChanged();
  };
  img.onerror=()=>{$('#joinmsg').textContent='Die foto kon niet worden geladen.'};img.src=url;
 };
@@ -559,6 +635,136 @@ function showSong(s){
 }
 function hideSong(){$('#songcard').classList.remove('on')}
 $('#songcard').onclick=hideSong;
+
+
+/* ---------- profielmenu: tik op je naam ---------- */
+let leaveSure=0;
+function curScreen(){const e=document.querySelector('.screen.on');return e&&e.id}
+function openMenu(){leaveSure=0;drawMenu();$('#pmenu').classList.add('on')}
+function closeMenu(){$('#pmenu').classList.remove('on');if(document.activeElement)document.activeElement.blur()}
+function statsHtml(){
+ if(!S)return'';
+ if(S.mode==='medley'){
+  const m=S.m||{};
+  return `<div class="pm-l">📊 Jouw medley-score</div><div class="pm-st"><div><b>${S.score||0}</b><small>punten</small></div><div><b>${S.rank?'#'+S.rank:'–'}</b><small>van ${S.np||1}</small></div><div><b>${S.found||0}</b><small>nummers geraden</small></div></div>`;
+ }
+ const t=S.st;
+ if(!t)return `<div class="pm-l">📊 Jouw statistieken</div><p class="pm-note" style="margin:0">Na de eerste ronde zie je hier je reeksen en snelheid.</p>`;
+ const sec=ms=>ms==null?'–':(ms/1000).toFixed(1).replace('.',',')+'s';
+ return `<div class="pm-l">📊 Jouw statistieken</div><div class="pm-st">
+  <div><b>${t.ok}</b><small>goed</small></div><div><b>${t.bad}</b><small>fout</small></div><div><b>${t.ok+t.bad?Math.round(t.ok/(t.ok+t.bad)*100)+'%':'–'}</b><small>trefzeker</small></div>
+  <div><b>${t.fire?'🔥 ':''}${t.streak}</b><small>op rij nu</small></div><div><b>${t.best}</b><small>beste reeks</small></div><div><b>${t.first}</b><small>× snelste</small></div>
+  <div><b>${sec(t.fast)}</b><small>snelste goed</small></div><div><b>${sec(t.avg)}</b><small>gem. tijd</small></div><div><b>${t.exact}</b><small>× jaar precies</small></div></div>`;
+}
+function drawMenu(){
+ const el=$('#pmenu'),vib=LS.get('hl_vib','1')==='1';
+ el.innerHTML=`<div class="pm-box">
+  <div class="pm-h"><b>Jouw profiel</b><button id="pmx" aria-label="Sluiten">✕</button></div>
+  <div class="pm-l">Naam</div>
+  <div class="pm-row"><input id="pnm" maxlength="16" value="${esc(myName)}" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="pri" id="pnmok">Opslaan</button></div>
+  <div class="pm-l">Avatar</div>
+  <div id="pavs" class="avs"></div>
+  <div class="pm-l">Waar speel je?</div>
+  <div id="pwhere"><button type="button" data-r="0" class="${remote?'':'on'}">🛋️<span>In de woonkamer</span></button><button type="button" data-r="1" class="${remote?'on':''}">🌐<span>Op afstand</span></button></div>
+  <div class="pm-note">${remote?'De muziek wordt naar deze telefoon gestreamd, synchroon met de tv.':'Je hoort de muziek via de tv. Kies <b>Op afstand</b> als je ergens anders zit: dan speelt de muziek op je telefoon.'}</div>
+  ${remote?`<div class="pm-tg"><span>🔊 Muziek op deze telefoon</span><button id="pmute" class="${muted?'':'on'}">${muted?'Uit':'Aan'}</button></div>`:''}
+  <div class="pm-tg"><span>📳 Trillen</span><button id="pvib" class="${vib?'on':''}">${vib?'Aan':'Uit'}</button></div>
+  <div id="pstats" style="display:flex;flex-direction:column;gap:.75rem">${statsHtml()}</div>
+  <button id="pleave">🚪 Spel verlaten</button>
+ </div>`;
+ drawAvs();
+ const saveName=()=>{const n=$('#pnm').value.trim().slice(0,16);if(!n||n===myName){if(!n)$('#pnm').value=myName;return}myName=n;LS.set('hl_name',n);$('#nm').value=n;if(S)S.name=n;sendProfile();toast('Naam gewijzigd ✓');draw()};
+ $('#pnmok').onclick=saveName;$('#pnm').onkeydown=e=>{if(e.key==='Enter'){saveName();e.target.blur()}};
+ $('#pmx').onclick=closeMenu;
+ $('#pwhere').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r==='1';if(r===remote)return;setRemote(r);drawMenu()};
+ const mu=$('#pmute');if(mu)mu.onclick=()=>{muted=!muted;LS.set('hl_mute',muted?'1':'0');applyRemote();if(!muted&&mus)playMus();drawMenu()};
+ $('#pvib').onclick=()=>{LS.set('hl_vib',vib?'0':'1');drawMenu();buzz(40)};
+ $('#pleave').onclick=e=>{
+  if(!leaveSure){leaveSure=1;e.target.classList.add('sure');e.target.textContent='Zeker weten? Tik nog een keer';setTimeout(()=>{if(leaveSure&&$('#pleave')){leaveSure=0;$('#pleave').classList.remove('sure');$('#pleave').textContent='🚪 Spel verlaten'}},4000);return}
+  leaveGame();
+ };
+}
+$('#pmenu').addEventListener('click',e=>{if(e.target.id==='pmenu')closeMenu()});
+$('#who').onclick=openMenu;$('#mwho').onclick=openMenu;
+function sendProfile(){send({t:'profile',name:myName,av:myAv,remote})}
+function setRemote(r){
+ remote=r;LS.set('hl_remote',r?'1':'0');needChoice=false;
+ if(r){unlockAudio()}                  // binnen de tik: iOS staat geluid dan toe
+ else{mus=null;try{au.pause()}catch{}}
+ applyRemote();sendProfile();toast(r?'🌐 Op afstand: de muziek speelt nu op je telefoon':'🛋️ In de woonkamer: muziek via de tv');
+}
+function leaveGame(){
+ send({t:'quit'});
+ stop=true;S=null;mus=null;try{au.pause()}catch{}
+ myCode='';LS.set('hl_code','');
+ try{const u=new URL(location.href);u.searchParams.delete('c');history.replaceState(null,'',u.pathname+(u.search||''))}catch{}
+ setTimeout(()=>{try{ws&&ws.close()}catch{}},500);
+ closeMenu();$('#rc').value='';show('join');$('#joinmsg').textContent='Je hebt het spel verlaten. Vul een roomcode in om weer mee te doen.';
+}
+
+/* ---------- feitjes na de onthulling ---------- */
+function showFacts(list){(list||[]).forEach((f,i)=>setTimeout(()=>{toast(f,3000);buzz([30,40,30])},3800+i*3200))}
+function drawStreak(){
+ const e=$('#stk'),t=S&&S.st;if(!e)return;
+ const txt=t?(t.fire?'🔥 '+t.streak:t.streak>=2?'×'+t.streak:''):'';
+ e.textContent=txt;e.classList.toggle('on',!!txt);
+}
+
+/* ---------- medley-quiz ---------- */
+let mLast='',mFoundBefore=new Set();
+function drawMedley(){
+ $('#mdot').className='mdot'+(wsOk&&tvOn?' on':'');
+ const a=$('#mav');if(a.dataset.v!==S.av){a.dataset.v=S.av;if(String(S.av).startsWith('data:')){a.innerHTML='<img alt="" style="width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;display:block">';a.firstChild.src=S.av}else a.textContent=S.av}
+ $('#mname').textContent=S.name;myName=S.name;
+ $('#mscore').textContent=(S.score||0)+' pt';
+ const m=S.m,b=$('#mban');let cls='',t='',st='';
+ if(!wsOk){t='Verbinding maken…'}
+ else if(!tvOn){t='De tv is niet verbonden';st='Wachten op het tv-scherm…'}
+ else if(S.phase==='lobby'){t='🎹 Medley-quiz';st='Wachten tot het spel start… Je hoort steeds een medley zonder zang. Raad de nummers en het verborgen thema!'}
+ else if(S.phase==='end'){t='🏁 Einde van de quiz';st=S.rank?`Je bent ${S.rank===1?'🥇 eerste!':S.rank===2?'🥈 tweede!':S.rank===3?'🥉 derde!':'#'+S.rank} met ${S.score} punten`:''}
+ else if(!m){t='Even wachten…'}
+ else if(m.stage==='prep'){t=`Medley ${m.no} van ${m.total}`;st='Maak je klaar… 🎹'}
+ else if(m.stage==='play'){cls='play';t=`🎹 Fragment ${m.frag+1} van ${m.frags}`;st='Typ de titel van elk nummer dat je herkent'}
+ else if(m.stage==='pause'){t='⏸ Gepauzeerd';st='De quizmaster heeft even pauze genomen'}
+ else if(m.stage==='theme'){cls='theme';t='Wat is het thema?';st=`Kies hieronder · nog ${Math.max(0,Math.ceil((m.until-Date.now()-(S._skew||0))/1000))}s · titels raden mag nog`}
+ else if(m.stage==='reveal'){t=`Medley ${m.no}: +${m.gain||0} punten`;st=m.themeName?'Het thema was: '+m.themeName:''}
+ b.className=cls;b.innerHTML=`<div class="t">${esc(t)}</div>${st?`<div class="s">${esc(st)}</div>`:''}`;
+ const live=m&&S.phase==='play'&&['play','theme','pause'].includes(m.stage);
+ // slots
+ const sl=$('#mslots');
+ if(m&&S.phase==='play'&&m.stage!=='prep'){
+  sl.style.display='';
+  const rv=m.stage==='reveal'&&m.rev;
+  sl.innerHTML=Array.from({length:m.frags},(_,i)=>{
+   const f=m.slots[i],r=rv&&rv[i];
+   const c=f?'ok':r?'miss':(m.stage==='play'&&m.frag===i?'now':'');
+   const pop=f&&!mFoundBefore.has(m.no+'|'+i);if(f)mFoundBefore.add(m.no+'|'+i);
+   return `<div class="ms ${c} ${pop?'pop':''}"><i>${f?'✓':i+1}</i><b>${f?esc(f):r?esc(r.t)+'<br><small style="opacity:.7">'+esc(r.a)+'</small>':m.stage==='play'&&m.frag===i?'speelt nu…':m.stage==='play'&&i>m.frag?'komt nog':'?'}</b></div>`}).join('');
+ }else sl.style.display='none';
+ // raden
+ const g=$('#mguess'),can=live&&m.stage!=='pause'&&m.tries>0&&m.slots.some(x=>!x);
+ g.style.display=live?'':'none';
+ $('#mgin').disabled=!can;$('#mgo').disabled=!can;
+ $('#mtries').textContent=!live?'':!m.slots.some(x=>!x)?'Alles geraden! 🎉':m.tries>0?`Nog ${m.tries} ${m.tries===1?'poging':'pogingen'} voor deze medley`:'Geen pogingen meer voor deze medley';
+ // thema
+ const th=$('#mtheme');
+ if(m&&S.phase==='play'&&(m.stage==='theme'||m.stage==='reveal')&&m.opts){
+  th.style.display='';
+  const key=m.no+'|'+m.stage+'|'+m.pick+'|'+m.truth;
+  if(th.dataset.k!==key){th.dataset.k=key;
+   th.innerHTML=m.opts.map((o,i)=>`<button data-i="${i}" class="${m.stage==='reveal'?(i===m.truth?'ok':i===m.pick?'no':'no'):m.pick===i?'on':''}">${esc(o)}${m.stage==='reveal'&&i===m.pick?(i===m.truth?' ✓':' ✗'):''}</button>`).join('');
+  }
+ }else{th.style.display='none';th.dataset.k=''}
+ // ranglijst
+ const r=$('#mrest');
+ if(S.top&&(S.phase==='end'||(m&&m.stage==='reveal')||S.phase==='lobby')){
+  r.innerHTML=`<div class="mh">${S.phase==='end'?'🏆 Eindstand':'Tussenstand'}</div><div class="mtop">${S.top.map((p,i)=>`<div class="${p.me?'me':''}"><span>${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${String(p.av).startsWith('data:')?`<img src="${p.av}" alt="">`:`<span>${esc(p.av)}</span>`}<b>${esc(p.name)}</b><em>${p.score} pt</em></div>`).join('')}</div>`;
+ }else r.innerHTML='';
+}
+$('#mtheme').onclick=e=>{const b=e.target.closest('button');if(!b||!S||!S.m||S.m.stage!=='theme')return;S.m.pick=+b.dataset.i;send({k:'theme',i:+b.dataset.i});buzz(30);drawMedley()};
+function mGuess(){const v=$('#mgin').value.trim();if(!v)return;send({k:'guess',v});$('#mgin').value='';try{$('#mgin').focus({preventScroll:true})}catch{}}
+$('#mgo').onclick=mGuess;$('#mgin').onkeydown=e=>{if(e.key==='Enter')mGuess()};
+setInterval(()=>{if(S&&S.mode==='medley'&&S.m&&S.m.stage==='theme'&&curScreen()==='medley')drawMedley()},500);
 
 /* ---------- confetti bij bingo ---------- */
 const cf=document.createElement('canvas');cf.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90';document.body.appendChild(cf);
