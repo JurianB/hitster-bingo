@@ -210,7 +210,7 @@ kbd{font:inherit;font-size:.7em;opacity:.6;border:1px solid #fff5;border-radius:
 <div class="ov" id="cfm"><div class="box"><p></p><div><button class="pri" data-y="1">Ja</button><button data-y="0">Annuleren</button></div></div></div>
 <div id="endov"></div>
 <div id="toasts"></div>
-<div id="unlock">🔊 Klik of druk op een toets om verder te gaan</div>
+<div id="unlock">🔇 De browser houdt het geluid tegen: klik hier of druk op een toets</div>
 <canvas id="fx"></canvas>
 
 <script src="/qr.js"></script>
@@ -554,19 +554,23 @@ function bestStart(en,dur,len){
  return best;
 }
 async function startDeck(song,fadeIn,len0){
- audioGraph();if(AC&&AC.state==='suspended')try{await AC.resume()}catch{}
+ audioGraph();await acWake()
  dk=1-dk;const d=decks[dk];
  d.a.pause();d.a.src=song.u;setCut(d,song.kind==='orig');
  if(d.g)d.g.gain.value=0;else d.a.volume=0;
  await new Promise(r=>{let done=false;const ok=()=>{if(!done){done=true;r()}};d.a.addEventListener('canplay',ok,{once:true});setTimeout(ok,5000)});
  try{const dur=d.a.duration||30,len=len0||C()&&C().fl||md.cfg.frag;d.a.currentTime=bestStart(song.en,dur,len)}catch{}
  try{await d.a.play()}catch(e){needUnlock()}
+ if(AC&&AC.state!=='running')needUnlock();
  fade(d,1,fadeIn);sendMusic();
  return d;
 }
 const musicOn=()=>!!rp||!!(md.phase==='play'&&md.cur&&md.cur.stage==='play');
 function stopAll(sec=.8){decks.forEach(d=>{fade(d,0,sec);setTimeout(()=>{if(!(musicOn()&&decks[dk]===d))d.a.pause()},sec*1000+60)})}
 function needUnlock(){$('#unlock').classList.add('on')}
+// de browser laat geen geluid toe zolang niemand op de tv heeft geklikt; wacht daar niet eeuwig op
+async function acWake(){if(AC&&AC.state!=='running')try{await Promise.race([AC.resume(),sleep(700)])}catch{}}
+setInterval(()=>{if(AC&&AC.state!=='running'&&musicOn()&&!paused&&!decks[dk].a.paused)needUnlock()},1000);
 $('#unlock').onclick=()=>{$('#unlock').classList.remove('on');audioGraph();AC&&AC.resume();const d=decks[dk];if(musicOn()&&d.a.src)d.a.play().catch(()=>{})};
 
 /* ---------- verloop van een medley ---------- */
@@ -842,7 +846,7 @@ function renderLB(){
 }
 async function replayStart(h,i){
  const H=md.hist[h];if(md.phase!=='end'||!H||!H.songs[i]||rp&&rp.busy)return;
- audioGraph();if(AC&&AC.state==='suspended')try{await AC.resume()}catch{}
+ audioGraph();await acWake()
  const old=decks[dk],wasOn=!!rp,me={h,i,until:Date.now()+md.cfg.frag*1000,busy:true};rp=me;
  renderLB();pushAll();
  await startDeck(H.songs[i],wasOn?XF*.6:.8,md.cfg.frag);
