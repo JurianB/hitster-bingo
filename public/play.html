@@ -196,6 +196,15 @@ body.myturn #spinHint{visibility:hidden}
 .mtop div.me{background:#ffd23f26;border:.12rem solid #ffd23f88}
 .mtop span{width:1.6rem;text-align:center}.mtop b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtop em{font-style:normal;color:var(--acc2)}
 .mtop img{width:1.6rem;height:1.6rem;border-radius:50%;object-fit:cover}
+.mready{flex:none;padding:1rem;font-size:1.15rem;font-weight:900;border-radius:1rem;background:linear-gradient(135deg,#38d27a,#1f9f5a);color:#06301a;border:0}
+.mready.on{background:#ffffff14;color:var(--txt,#fff);border:.14rem solid #6df0a2}
+.mready small{display:block;font-size:.8rem;font-weight:700;opacity:.8;margin-top:.15rem}
+.mlb{display:flex;flex-direction:column;gap:.45rem}
+.mlb .mm{background:#ffffff0d;border:.12rem solid #ffffff22;border-radius:.9rem;padding:.45rem .55rem}
+.mlb .mm.on{border-color:#ffd23f}
+.mlb .mm>div{font-weight:900;font-size:.9rem;margin-bottom:.25rem}.mlb .mm>div em{font-style:normal;color:var(--acc2)}
+.mlb button{display:flex;width:100%;align-items:center;gap:.5rem;background:none;border:0;color:inherit;text-align:left;padding:.35rem .3rem;border-radius:.6rem;font-size:.9rem}
+.mlb button.now{background:#ffd23f26}.mlb button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlb button small{color:var(--mut)}
 .mh{font-weight:900;font-size:.9rem;color:#e6d8f5;margin-top:.2rem}
 </style>
 </head>
@@ -239,6 +248,8 @@ body.myturn #spinHint{visibility:hidden}
   <div id="mslots"></div>
   <div id="mguess"><div class="pm-row"><input id="mgin" maxlength="60" placeholder="Welk nummer hoor je?" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="send"><button class="pri" id="mgo">Raad</button></div><div id="mtries"></div></div>
   <div id="mtheme"></div>
+  <button id="mready" class="mready" type="button" style="display:none"></button>
+  <div id="mlb" class="mlb"></div>
   <div id="mrest"></div>
  </div>
 </div>
@@ -299,7 +310,7 @@ function on(m){
   case 'turn':if(S)S.turn={who:d.who,name:d.name,ready:d.ready};sentSpin=false;break;
   case 'anim':wheelAnim(d);break;
   case 'music':if(remote)onMusic(d);break;
-  case 'fb':toast(d.msg,d.ok?2600:2000);buzz(d.ok?[60,40,120]:[200]);if(d.ok&&S&&S.m){/* nieuwe state volgt */}break;
+  case 'fb':toast(d.msg,d.ok?2600:2000);if(d.ok)pling();buzz(d.ok?[60,40,120]:[200]);if(d.ok&&S&&S.m){/* nieuwe state volgt */}break;
   case 'grace':graceUntil=d.sec?Date.now()+d.sec*1000:0;lastGs=-1;banner();break;
   case 'spin':hideSong();if(S){S.fresh=0;S.round={s:'spin'};S.turn={...(S.turn||{}),ready:false,spinner:d.by,spinnerName:d.name}}draft='';sentSpin=false;buzz(30);wheelKick();break;
   case 'wheel':onWheel(d);break;
@@ -755,6 +766,19 @@ function drawMedley(){
    th.innerHTML=m.opts.map((o,i)=>`<button data-i="${i}" class="${m.stage==='reveal'?(i===m.truth?'ok':i===m.pick?'no':'no'):m.pick===i?'on':''}">${esc(o)}${m.stage==='reveal'&&i===m.pick?(i===m.truth?' ✓':' ✗'):''}</button>`).join('');
   }
  }else{th.style.display='none';th.dataset.k=''}
+ // klaar voor de volgende
+ const rb=$('#mready');
+ if(m&&S.phase==='play'&&m.stage==='reveal'){
+  rb.style.display='';rb.classList.toggle('on',!!m.ready);
+  const nr=m.nready||[0,0],last=m.no>=m.total;
+  rb.innerHTML=m.ready?`✓ Jij bent klaar<small>wacht op de rest · ${nr[0]}/${nr[1]} klaar · tik om terug te nemen</small>`:`✋ Klaar voor ${last?'de eindstand':'de volgende medley'}<small>${nr[0]}/${nr[1]} klaar · als iedereen klaar is gaat het meteen verder</small>`;
+  const key=m.no;if(m.pick!=null&&m.truth!=null&&m.pick===m.truth&&mPlinged!==key){mPlinged=key;pling()}
+ }else rb.style.display='none';
+ // terugluisteren
+ const lb=$('#mlb');
+ if(S.phase==='end'&&S.hist&&S.hist.length){
+  lb.innerHTML=`<div class="mh">🎧 Terugluisteren${S.rp?' · speelt op de tv':''}</div>`+S.hist.map((h,hi)=>`<div class="mm ${S.rp&&S.rp.h===hi?'on':''}"><div>Medley ${h.no} · <em>${esc(h.theme)}</em></div>${h.songs.map((x,i)=>{const now=S.rp&&S.rp.h===hi&&S.rp.i===i;return `<button type="button" class="${now?'now':''}" data-h="${hi}" data-i="${i}"><span>${now?'⏹':'▶'}</span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></button>`}).join('')}</div>`).join('');
+ }else lb.innerHTML='';
  // ranglijst
  const r=$('#mrest');
  if(S.top&&(S.phase==='end'||(m&&m.stage==='reveal')||S.phase==='lobby')){
@@ -762,7 +786,15 @@ function drawMedley(){
  }else r.innerHTML='';
 }
 $('#mtheme').onclick=e=>{const b=e.target.closest('button');if(!b||!S||!S.m||S.m.stage!=='theme')return;S.m.pick=+b.dataset.i;send({k:'theme',i:+b.dataset.i});buzz(30);drawMedley()};
-function mGuess(){const v=$('#mgin').value.trim();if(!v)return;send({k:'guess',v});$('#mgin').value='';try{$('#mgin').focus({preventScroll:true})}catch{}}
+function mGuess(){const v=$('#mgin').value.trim();if(!v)return;sfxCtx();send({k:'guess',v});$('#mgin').value='';try{$('#mgin').focus({preventScroll:true})}catch{}}
+$('#mready').onclick=()=>{if(!S||!S.m||S.m.stage!=='reveal')return;S.m.ready=!S.m.ready;if(S.m.nready)S.m.nready[0]+=S.m.ready?1:-1;send({k:'ready'});buzz(30);sfxCtx();drawMedley()};
+$('#mlb').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b||!S)return;const h=+b.dataset.h,i=+b.dataset.i;if(S.rp&&S.rp.h===h&&S.rp.i===i)send({k:'replay',stop:true});else send({k:'replay',h,i});buzz(20)};
+let mPlinged=null,pCtx=null;
+function sfxCtx(){try{const A=window.AudioContext||window.webkitAudioContext;if(!pCtx)pCtx=new A();if(pCtx.state==='suspended')pCtx.resume();return pCtx}catch{return null}}
+function pling(){
+ try{const x=sfxCtx();if(!x)return;const t=x.currentTime;
+  [[1568,0,.5,.25],[2093,.09,.7,.22],[3136,.09,.35,.07]].forEach(([f,at,len,g])=>{const o=x.createOscillator(),gn=x.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(.0001,t+at);gn.gain.exponentialRampToValueAtTime(g,t+at+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+at+len);o.connect(gn);gn.connect(x.destination);o.start(t+at);o.stop(t+at+len+.05)})}catch{}
+}
 $('#mgo').onclick=mGuess;$('#mgin').onkeydown=e=>{if(e.key==='Enter')mGuess()};
 setInterval(()=>{if(S&&S.mode==='medley'&&S.m&&S.m.stage==='theme'&&curScreen()==='medley')drawMedley()},500);
 
