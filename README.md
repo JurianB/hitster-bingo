@@ -50,8 +50,8 @@ Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan d
 
 ## Medley-quiz (nieuwe spelvorm, december 2026)
 Open `/medley` (of in de bingo-lobby / het menu: **🎹 Medley-quiz**). De medley-tv neemt dezelfde kamer en roomcode over: telefoons schakelen vanzelf mee, en met **🎡 Terug naar Bingo** weer terug.
-- De tv speelt per ronde een **medley**: 3–5 fragmenten (10/15/20 s, met overloop) van bekende nummers **zonder zang**, rond een **verborgen thema** (Het weer, Kleuren, Vuur, Dagen van de week, …).
-- Muziek: de tv zoekt bij iTunes een instrumentale, piano-, orgel- of karaokeversie. Vindt hij die niet, dan speelt het origineel met een **stemfilter** (zang in het midden weggefilterd, bas blijft). Gevonden nummers worden onthouden.
+- De tv speelt per ronde een **medley**: 3–5 fragmenten (15/20/25 s, standaard 25 s, met overloop) van echte meezingers **zonder zang**, rond een **verborgen thema** (Het weer, Getallen, Vuur, Liefde, Dagen van de week, …). Duur en aantallen zijn ook tijdens het spel aan te passen via ☰ → ⚙️ Instellingen.
+- Muziek: de tv zoekt bij iTunes eerst een **karaoke- of officiële instrumentale versie** (die klinkt bijna als het origineel), vrije bewerkingen (jazz, slaapliedjes, strijkers) alleen als er niets beters is. Vindt hij niets, dan speelt het origineel met een **stemfilter**. Binnen de 30 s preview (door Apple gekozen, meestal rond het refrein) start het fragment op het luidste, meest herkenbare stuk. Gevonden nummers worden onthouden.
 - Telefoon: typ de titels die je herkent (**10 punten**, **+5** als eerste, max. 8 foute pogingen per medley). Daarna kies je het thema uit 4 opties (**+10**). Na elke medley volgt de onthulling met tussenstand, na de laatste een podium.
 - Instellingen in de lobby: aantal medleys, nummers per medley, fragmentduur. Thema's bewerk je onder **🗂 Thema's** (`# Thema` en daaronder `Artiest | Titel`).
 - Tv-toetsen: spatie = start/doorgaan/volgende, P = pauze, N = volgend fragment, J = QR, M = menu, F = volledig scherm.

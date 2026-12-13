@@ -156,7 +156,7 @@ kbd{font:inherit;font-size:.7em;opacity:.6;border:1px solid #fff5;border-radius:
    <div class="set">
     <label>Aantal medleys<div class="seg" data-k="count"><button data-v="3">3</button><button data-v="5">5</button><button data-v="8">8</button><button data-v="12">12</button></div></label>
     <label>Nummers per medley<div class="seg" data-k="n"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></label>
-    <label>Fragment<div class="seg" data-k="frag"><button data-v="10">10 s</button><button data-v="15">15 s</button><button data-v="20">20 s</button></div></label>
+    <label>Fragment<div class="seg" data-k="frag"><button data-v="15">15 s</button><button data-v="20">20 s</button><button data-v="25">25 s</button></div></label>
    </div>
    <div class="chips" id="lobPl"></div>
    <div class="lob-btns">
@@ -178,6 +178,7 @@ kbd{font:inherit;font-size:.7em;opacity:.6;border:1px solid #fff5;border-radius:
   <button id="mSkip">⏭ Volgend fragment<kbd>N</kbd></button>
   <button id="mJoin">📱 Join / QR<kbd>J</kbd></button>
   <button id="mThemes">🗂 Thema's bewerken</button>
+  <button id="mSet">⚙️ Instellingen (duur, aantal)</button>
   <button id="mNew">↺ Nieuw medley-spel</button>
   <button id="mBingo">🎡 Terug naar Bingo</button>
   <button id="mFs">⛶ Volledig scherm<kbd>F</kbd></button>
@@ -213,69 +214,70 @@ const PTS={song:10,first:5,theme:10},MAXT=8,THEME_S=15,XF=1.6,REV_S=26;
 const DEF_THEMES=`# Het weer
 The Beatles | Here Comes the Sun
 Prince | Purple Rain
-Guns N' Roses | November Rain
 Katrina & The Waves | Walking on Sunshine
-Creedence Clearwater Revival | Have You Ever Seen the Rain
 The Weather Girls | It's Raining Men
 Rihanna | Umbrella
+Creedence Clearwater Revival | Have You Ever Seen the Rain
+Guns N' Roses | November Rain
 
 # Kleuren
 Coldplay | Yellow
 The Rolling Stones | Paint It Black
 Chris de Burgh | The Lady in Red
-Procol Harum | A Whiter Shade of Pale
 Eiffel 65 | Blue (Da Ba Dee)
 Amy Winehouse | Back to Black
+Procol Harum | A Whiter Shade of Pale
 
 # Getallen
-U2 | One
 Bryan Adams | Summer of '69
 Nena | 99 Luftballons
 Lou Bega | Mambo No. 5
+The White Stripes | Seven Nation Army
+The Proclaimers | I'm Gonna Be (500 Miles)
+Dolly Parton | 9 to 5
 Youssou N'Dour & Neneh Cherry | 7 Seconds
-Prince | 1999
 
-# Vrouwennamen
+# Namen
+The Beatles | Hey Jude
 Michael Jackson | Billie Jean
-The Police | Roxanne
-Derek & The Dominos | Layla
 Dolly Parton | Jolene
-The Rolling Stones | Angie
-Toto | Rosanna
+The Police | Roxanne
 Neil Diamond | Sweet Caroline
+Chuck Berry | Johnny B. Goode
+Derek & The Dominos | Layla
 
 # Dagen van de week
 The Cure | Friday I'm in Love
 The Bangles | Manic Monday
 The Boomtown Rats | I Don't Like Mondays
 U2 | Sunday Bloody Sunday
+Whigfield | Saturday Night
 The Rolling Stones | Ruby Tuesday
-The Easybeats | Friday on My Mind
 
-# Plaatsen en landen
+# Plaatsen
 Eagles | Hotel California
 Toto | Africa
 ABBA | Waterloo
-Elvis Presley | Viva Las Vegas
-Duran Duran | Rio
-The Clash | London Calling
+Lynyrd Skynyrd | Sweet Home Alabama
 Bruce Springsteen | Born in the U.S.A.
+The Clash | London Calling
+Elvis Presley | Viva Las Vegas
 
 # Dieren
 Survivor | Eye of the Tiger
-Duran Duran | Hungry Like the Wolf
+The Tokens | The Lion Sleeps Tonight
+Baha Men | Who Let the Dogs Out
 Elvis Presley | Hound Dog
 Elton John | Crocodile Rock
-The Beatles | Blackbird
 Culture Club | Karma Chameleon
 
 # De ruimte
 David Bowie | Space Oddity
-David Bowie | Starman
 Elton John | Rocket Man
-The Police | Walking on the Moon
 Coldplay | A Sky Full of Stars
-R.E.M. | Man on the Moon
+Frank Sinatra | Fly Me to the Moon
+David Bowie | Starman
+The Police | Walking on the Moon
 
 # Vuur
 The Doors | Light My Fire
@@ -284,83 +286,90 @@ Jerry Lee Lewis | Great Balls of Fire
 Billy Joel | We Didn't Start the Fire
 Adele | Set Fire to the Rain
 Kings of Leon | Sex on Fire
+Alicia Keys | Girl on Fire
 
 # Water en zee
 Deep Purple | Smoke on the Water
 Simon & Garfunkel | Bridge over Troubled Water
 Rod Stewart | Sailing
+Boney M. | Rivers of Babylon
 Otis Redding | (Sittin' On) The Dock of the Bay
-Bobby Darin | Beyond the Sea
 The Beatles | Yellow Submarine
 
 # Onderweg
 AC/DC | Highway to Hell
+Steppenwolf | Born to Be Wild
 Tracy Chapman | Fast Car
 Golden Earring | Radar Love
-Prince | Little Red Corvette
-The Beatles | Drive My Car
 Wilson Pickett | Mustang Sally
+The Beatles | Drive My Car
 
 # Hemel en hel
 Led Zeppelin | Stairway to Heaven
 Bob Dylan | Knockin' on Heaven's Door
+Belinda Carlisle | Heaven Is a Place on Earth
 Bryan Adams | Heaven
 AC/DC | Hells Bells
-Belinda Carlisle | Heaven Is a Place on Earth
 Meat Loaf | Bat Out of Hell
 
 # Koningen en koninginnen
-Queen | Killer Queen
 ABBA | Dancing Queen
-Lorde | Royals
+Queen | Killer Queen
 Coldplay | Viva la Vida
-Adam & The Ants | Prince Charming
-Roger Miller | King of the Road
+Lorde | Royals
 
 # Dansen
-David Bowie | Let's Dance
-Bruce Springsteen | Dancing in the Dark
 Whitney Houston | I Wanna Dance with Somebody (Who Loves Me)
+Lady Gaga | Just Dance
+David Bowie | Let's Dance
 Tones and I | Dance Monkey
-Lionel Richie | Dancing on the Ceiling
+Bruce Springsteen | Dancing in the Dark
 Martha Reeves & The Vandellas | Dancing in the Street
 
 # De tijd
-Cyndi Lauper | Time After Time
-Cher | If I Could Turn Back Time
-Bill Haley & His Comets | Rock Around the Clock
-Coldplay | Clocks
 Europe | The Final Countdown
-Pink Floyd | Time
+Bill Medley & Jennifer Warnes | (I've Had) The Time of My Life
+Cyndi Lauper | Time After Time
+Bill Haley & His Comets | Rock Around the Clock
+Cher | If I Could Turn Back Time
+Coldplay | Clocks
 
 # Avond en nacht
 Guus Meeuwis | Het Is Een Nacht (Levensecht)
-Boudewijn de Groot | Avond
-The Moody Blues | Nights in White Satin
-The Beatles | A Hard Day's Night
-Whigfield | Saturday Night
 Bee Gees | Night Fever
+The Beatles | A Hard Day's Night
+The Moody Blues | Nights in White Satin
+Boudewijn de Groot | Avond
+
+# Liefde
+Whitney Houston | I Will Always Love You
+Elvis Presley | Can't Help Falling in Love
+The Beatles | All You Need Is Love
+Beyoncé | Crazy in Love
+The B-52's | Love Shack
+Tina Turner | What's Love Got to Do with It
 
 # Lichaamsdelen
-Blondie | Heart of Glass
 Bonnie Tyler | Total Eclipse of the Heart
-Kim Carnes | Bette Davis Eyes
+Blondie | Heart of Glass
 Shakira | Hips Don't Lie
 The Beatles | I Want to Hold Your Hand
+Billy Ray Cyrus | Achy Breaky Heart
+Kim Carnes | Bette Davis Eyes
 
 # Eten en drinken
 UB40 | Red Red Wine
 The Archies | Sugar, Sugar
 Harry Styles | Watermelon Sugar
-The Beatles | Strawberry Fields Forever
+Harry Belafonte | Banana Boat Song (Day-O)
 The Champs | Tequila`;
-let themesText=LS.get('md_themes',DEF_THEMES);
+let themesText=LS.get('md_themes_v',0)===2?LS.get('md_themes',DEF_THEMES):DEF_THEMES;   // v2: alleen echte meezingers
 const parseThemes=t=>{const out=[];let cur=null;t.split('\n').map(l=>l.trim()).forEach(l=>{if(!l)return;if(l.startsWith('#')){cur={name:l.replace(/^#+/,'').trim(),songs:[]};if(cur.name)out.push(cur)}else if(cur){const p=l.split('|').map(x=>x.trim());if(p[1])cur.songs.push({artist:p[0],title:p[1]})}});return out.filter(x=>x.songs.length>=3)};
 let THEMES=parseThemes(themesText);
 
 /* ---------- spelstatus ---------- */
 let md=LS.get('md_live',null)||{};
-md.players=md.players||{};md.order=md.order||[];md.phase=md.phase||'lobby';md.cfg={count:5,n:4,frag:15,...(md.cfg||{})};md.no=md.no||0;md.used=md.used||[];md.cur=md.cur||null;md.nextIdx=md.nextIdx||md.order.length;
+md.players=md.players||{};md.order=md.order||[];md.phase=md.phase||'lobby';md.cfg={count:5,n:4,frag:25,...(md.cfg||{})};if(md.cfg.v!==2){md.cfg.frag=25;md.cfg.v=2}md.no=md.no||0;md.used=md.used||[];md.cur=md.cur||null;md.nextIdx=md.nextIdx||md.order.length;
 Object.values(md.players).forEach(p=>p.conn=false);
 const save=()=>LS.set('md_live',md);
 const P=id=>md.players[id];
@@ -381,7 +390,7 @@ function fuzzy(a,t){
 }
 
 /* ---------- muziek zoeken: liefst een versie zonder zang ---------- */
-const rcache=LS.get('md_cache4',{});
+const rcache=LS.get('md_cache6',{});
 function jsonp(url){return new Promise(res=>{
  const cb='cb'+Date.now()+Math.random().toString(36).slice(2);const s=document.createElement('script');
  const done=d=>{clearTimeout(t);delete window[cb];s.remove();res(d)};
@@ -396,13 +405,14 @@ async function itunes(term){
  if(!d||!d.results)return null;
  return d.results.filter(r=>r.previewUrl).map(r=>({artist:r.artistName||'',title:r.trackName||'',coll:r.collectionName||'',u:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','300x300')}));
 }
-const MARK=/instrumental|piano|organ|orgel|karaoke|guitar|gitaar|lullaby|music box|string quartet|strings|cello|violin|harp|marimba|8.?bit|ukulele|saxophone|sax /i;
-const VOX=/vocal|live|remix|a cappella|acapella|feat\./i;
+const MARK=/instrumental|piano|organ|orgel|karaoke|backing track|minus one|guitar|gitaar|lullaby|music box|string quartet|strings|cello|violin|harp|marimba|8.?bit|ukulele|saxophone|sax /i;
+const VOX=/vocal|live|remix|a cappella|acapella|feat\.|demo|guide/i;
+const FREE=/lullaby|jazz|bossa|lounge|quartet|string|music box|8.?bit|ukulele|harp|chill|relax|sleep|cello|violin|orchestr|symphon|acoustic|guitar|gitaar|marimba|sax|meditation|spa |yoga|baby/i;
 const bare=t=>t.replace(/\(.*?\)|\[.*?\]/g,' ').replace(/\s[-–]\s.*$/,' ');
 const aKey=a=>normT(a).split(' ').filter(w=>w.length>2);
 function pickInstr(list,s,needRef){
  const oa=normT(s.artist),ak=aKey(s.artist);
- const refs=r=>{const x=normT(r.title+' '+r.coll+' '+r.artist);return ak.some(w=>x.includes(w))};
+ const refs=r=>{const x=norm(r.title+' '+r.coll+' '+r.artist);return ak.some(w=>x.includes(w))};   // ook tussen haakjes: "(In the Style of Toto)"
  const c=list.filter(r=>{
   if(!MARK.test(r.title+' '+r.artist)||VOX.test(r.title))return false;
   if(!fuzzy(bare(r.title),s.title))return false;
@@ -410,8 +420,19 @@ function pickInstr(list,s,needRef){
   if(needRef&&!refs(r))return false;      // anders kan het een ander nummer met dezelfde titel zijn
   return true;
  });
- const sc=r=>(MARK.test(r.title)?3:0)+(/organ|orgel/i.test(r.title+r.artist+r.coll)?2:0)+(/instrumental|piano/i.test(r.title)?1:0)-(/karaoke/i.test(r.title+r.coll)?1:0);
- return c.sort((a,b)=>sc(b)-sc(a))[0]||null;
+ return c.map(r=>({...r,sc:instrScore(r,s)})).sort((a,b)=>b.sc-a.sc)[0]||null;
+}
+// hoe dicht ligt deze versie bij het origineel? karaoke-tracks en officiële instrumentals volgen het origineel vrijwel noot voor noot
+function instrScore(r,s){
+ const all=r.title+' '+r.artist+' '+r.coll;let v=0;
+ if(normT(r.artist).includes(normT(s.artist))&&/instrumental/i.test(r.title))v+=10;
+ if(/karaoke|backing track|minus one/i.test(all))v+=6;
+ if(/originally performed|in the style of|made famous|made popular/i.test(all))v+=2;
+ if(/instrumental/i.test(r.title))v+=3;
+ if(/piano|organ|orgel/i.test(r.title+' '+r.artist))v+=1;
+ if(FREE.test(all))v-=8;
+ if(/lower key|higher key|shortened|piano karaoke/i.test(all))v-=3;   // liever de volledige band-versie
+ return v;
 }
 function pickOrig(list,s){
  const oa=norm(s.artist).split(' ')[0];
@@ -421,13 +442,14 @@ async function resolve(s){
  const k=s.artist+'|'+s.title,c=rcache[k];
  if(c&&c.u)return c;
  if(c&&c.miss&&Date.now()-c.t<864e5)return null;
- let reached=false,hit=null;
- for(const [q,ref] of [[s.title+' '+s.artist+' instrumental',0],[s.title+' '+s.artist+' piano',0],[s.title+' instrumental',0]]){
-  const l=await itunes(q);if(l){reached=true;const r=pickInstr(l,s,ref||normT(s.title).split(' ').length<2);if(r){hit={u:r.u,art:r.art,kind:'instr',by:r.artist,tr:r.title};break}}
+ let reached=false,hit=null,best=null;const strict=normT(s.title).split(' ').length<2;
+ for(const q of [s.title+' '+s.artist+' karaoke',s.title+' '+s.artist+' instrumental',s.title+' instrumental']){
+  const l=await itunes(q);if(l){reached=true;const r=pickInstr(l,s,strict);if(r&&(!best||r.sc>best.sc))best=r;if(best&&best.sc>=6)break}
  }
+ if(best&&best.sc>-4)hit={u:best.u,art:best.art,kind:'instr',by:best.artist,tr:best.title,sc:best.sc};
  if(!hit){const l=await itunes(s.artist+' '+s.title);if(l){reached=true;const r=pickOrig(l,s);if(r)hit={u:r.u,art:r.art,kind:'orig',by:r.artist}}}
- if(hit){rcache[k]=hit;LS.set('md_cache4',rcache);return hit}
- if(reached){rcache[k]={miss:1,t:Date.now()};LS.set('md_cache4',rcache)}
+ if(hit){rcache[k]=hit;LS.set('md_cache6',rcache);return hit}
+ if(reached){rcache[k]={miss:1,t:Date.now()};LS.set('md_cache6',rcache)}
  return null;
 }
 /* volgende medley alvast klaarzetten */
@@ -443,7 +465,7 @@ async function prepMedley(){
   const songs=[],orig=[],noOrig=md.order.some(id=>P(id).conn&&P(id).remote);   // op afstand hoor je het origineel zonder filter
   for(const s of shuffle(th.songs)){
    if(songs.length>=md.cfg.n)break;
-   const r=await resolve(s);if(r)(r.kind==='instr'?songs:orig).push({...s,...r});
+   const r=await resolve(s);if(r){if(!r.en){r.en=await energy(r.u);if(r.en){rcache[s.artist+'|'+s.title]=r;LS.set('md_cache6',rcache)}}(r.kind==='instr'?songs:orig).push({...s,...r})}
   }
   if(!noOrig)while(songs.length<md.cfg.n&&orig.length)songs.push(orig.shift());
   shuffle(songs).forEach((x,i)=>songs[i]=x);
@@ -466,7 +488,7 @@ function mkDeck(){
 const decks=[mkDeck(),mkDeck()];let dk=0;
 decks.forEach(d=>d.a.addEventListener('error',()=>{
  const c=C();if(!c||!d.a.src)return;const s=c.songs.find(x=>x.u===d.a.src);if(!s)return;
- delete rcache[s.artist+'|'+s.title];LS.set('md_cache4',rcache);
+ delete rcache[s.artist+'|'+s.title];LS.set('md_cache6',rcache);
  if(decks[dk]===d&&c.stage==='play'&&!paused){toast('⚠️ Dit fragment kon niet laden, door naar het volgende');setTimeout(skipFrag,800)}
 }));
 function audioGraph(){
@@ -492,13 +514,36 @@ function fade(d,to,sec){
  if(d.g){const t=AC.currentTime;d.g.gain.cancelScheduledValues(t);d.g.gain.setValueAtTime(d.g.gain.value,t);d.g.gain.linearRampToValueAtTime(to,t+sec)}
  else{const from=d.a.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/(sec*1000));d.a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f)})()}
 }
+// luidheid per kwart seconde; daarmee kiezen we het startpunt met het meeste 'refrein'
+async function energy(u){
+ try{
+  const buf=await (await fetch(u)).arrayBuffer();
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new O(1,22050,22050);
+  const ab=await new Promise((res,rej)=>{const p=oc.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});
+  const step=Math.floor(ab.sampleRate/4),out=[];
+  const L=ab.getChannelData(0),R=ab.numberOfChannels>1?ab.getChannelData(1):L;
+  for(let i=0;i+step<=L.length;i+=step){let e=0;for(let j=i;j<i+step;j+=8){const v=(L[j]+R[j])/2;e+=v*v}out.push(Math.round(Math.sqrt(e/(step/8))*1000))}
+  return out;
+ }catch(e){return null}
+}
+function bestStart(en,dur,len){
+ const maxS=Math.max(0,dur-len-XF-.3);if(!en||!en.length||maxS<=.25)return Math.min(maxS,1);
+ let best=0,bv=-1;
+ for(let s=0;s<=maxS;s+=.25){                       // de eerste 6 s tellen dubbel: meteen in de hook beginnen
+  const a=Math.round(s*4);let v=0;
+  for(let k=0;k<len*4&&a+k<en.length;k++)v+=en[a+k]*(k<24?2:1);
+  if(a>0&&en[a]>en[a-1]*1.15)v*=1.03;                // liefst op een inzet starten
+  if(v>bv){bv=v;best=s}
+ }
+ return best;
+}
 async function startDeck(song,fadeIn){
  audioGraph();if(AC&&AC.state==='suspended')try{await AC.resume()}catch{}
  dk=1-dk;const d=decks[dk];
  d.a.pause();d.a.src=song.u;setCut(d,song.kind==='orig');
  if(d.g)d.g.gain.value=0;else d.a.volume=0;
  await new Promise(r=>{let done=false;const ok=()=>{if(!done){done=true;r()}};d.a.addEventListener('canplay',ok,{once:true});setTimeout(ok,5000)});
- try{const dur=d.a.duration||30;d.a.currentTime=Math.max(0,Math.min(4,dur-md.cfg.frag-1))}catch{}
+ try{const dur=d.a.duration||30,len=C()&&C().fl||md.cfg.frag;d.a.currentTime=bestStart(song.en,dur,len)}catch{}
  try{await d.a.play()}catch(e){needUnlock()}
  fade(d,1,fadeIn);sendMusic();
  return d;
@@ -527,12 +572,12 @@ async function beginMedley(){
  }finally{busy=false}
 }
 async function playFrag(i,fadeIn){
- const c=C();c.stage='play';c.frag=i;c.fragAt=Date.now();c.until=Date.now()+md.cfg.frag*1000;
+ const c=C();c.stage='play';c.frag=i;c.fragAt=Date.now();c.fl=md.cfg.frag;c.until=Date.now()+c.fl*1000;
  save();render();pushAll();
  const old=decks[dk];
  await startDeck(c.songs[i],fadeIn);
  if(i>0)fade(old,0,XF);setTimeout(()=>{if(decks[dk]!==old)old.a.pause()},XF*1000+100);
- c.until=Date.now()+md.cfg.frag*1000;      // laadtijd niet meetellen
+ c.until=Date.now()+c.fl*1000;      // laadtijd niet meetellen
 }
 function toTheme(){
  const c=C();c.stage='theme';c.until=Date.now()+THEME_S*1000;stopAll(1.2);sendMusic();save();render();pushAll();
@@ -737,7 +782,7 @@ const countFound=i=>{const c=C();return c?md.order.filter(id=>(c.found[id]||[]).
 function renderTimer(){
  const c=C(),el=$('#timer');
  if(c&&!paused&&md.phase==='play'&&(c.stage==='theme'||c.stage==='prep')&&c.until){const n=Math.max(0,Math.ceil((c.until-Date.now())/1000));el.textContent=c.stage==='prep'?(c.songs.length&&n?n:''):n}else el.textContent='';
- if(c&&c.stage==='play'&&!paused){const k=1-Math.max(0,(c.until-Date.now())/(md.cfg.frag*1000));const i=document.querySelector('.fr.now i');if(i)i.style.width=Math.min(100,k*100)+'%'}
+ if(c&&c.stage==='play'&&!paused){const k=1-Math.max(0,(c.until-Date.now())/((c.fl||md.cfg.frag)*1000));const i=document.querySelector('.fr.now i');if(i)i.style.width=Math.min(100,k*100)+'%'}
 }
 function renderBoard(){
  const b=$('#board'),c=C(),r=ranked(),n=c?(c.songs.length||md.cfg.n):0;
@@ -771,7 +816,14 @@ function renderLobby(){
  const n=ids.filter(id=>P(id).conn).length,b=$('#lobStart');
  b.disabled=md.phase==='lobby'&&!n;b.textContent=md.phase==='lobby'?(n?`▶ Start (${n} speler${n===1?'':'s'})`:'Wacht op spelers…'):'Sluiten';
 }
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||md.phase!=='lobby')return;md.cfg[s.dataset.k]=+b.dataset.v;prepP=null;save();renderLobby()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{
+ e.preventDefault();const b=e.target.closest('button');if(!b)return;
+ const k=s.dataset.k,v=+b.dataset.v;md.cfg[k]=v;
+ if(k==='n')prepP=null;                                    // volgende medley opnieuw samenstellen
+ if(k==='count'&&md.phase==='play'&&md.no>v)md.cfg.count=md.no;
+ save();renderLobby();render();pushAll();
+ if(md.phase==='play')toast(k==='frag'?`Fragmenten duren nu ${v} s (vanaf het volgende fragment)`:k==='n'?`${v} nummers per medley (vanaf de volgende medley)`:`${md.cfg.count} medleys in totaal`);
+});
 $('#lobPl').onclick=e=>{const b=e.target.closest('[data-kick]');if(!b)return;const id=b.dataset.kick,p=P(id);if(p)askConfirm(`${p.name} verwijderen?`,'Verwijderen').then(ok=>{if(ok){wsSend({t:'kick',id});dropPlayer(id)}})};
 $('#lobStart').onclick=()=>{if(md.phase==='lobby')startGame();else{joinOpen=false;renderLobby()}};
 function modeUrl(path){const q=new URLSearchParams(location.search);if(roomCode)q.set('room',roomCode);return path+'?'+q}
@@ -786,10 +838,10 @@ document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.
 $('#menuBtn').onclick=()=>{$('#mInfo').textContent=`${THEMES.length} thema's · ${Object.keys(rcache).filter(k=>rcache[k].u).length} nummers gevonden in de cache`;ov('#menu')};
 $('#menu').addEventListener('click',e=>{if(e.target.closest('.grid button'))setTimeout(()=>ov('#menu',false),50)});
 $('#mNext').onclick=next;$('#mPause').onclick=togglePause;$('#mSkip').onclick=skipFrag;$('#mNew').onclick=newGame;
-$('#mJoin').onclick=()=>{joinOpen=!joinOpen;renderLobby()};
+$('#mJoin').onclick=()=>{joinOpen=!joinOpen;renderLobby()};$('#mSet').onclick=()=>{joinOpen=true;renderLobby()};
 const openThemes=()=>{$('#thTxt').value=themesText;$('#thMsg').textContent='';ov('#themes',true)};
 $('#mThemes').onclick=openThemes;$('#lobThemes').onclick=openThemes;
-$('#thSave').onclick=()=>{themesText=$('#thTxt').value;LS.set('md_themes',themesText);THEMES=parseThemes(themesText);prepP=null;$('#thMsg').textContent=`${THEMES.length} thema's opgeslagen`};
+$('#thSave').onclick=()=>{themesText=$('#thTxt').value;LS.set('md_themes',themesText);LS.set('md_themes_v',2);THEMES=parseThemes(themesText);prepP=null;$('#thMsg').textContent=`${THEMES.length} thema's opgeslagen`};
 $('#thDef').onclick=()=>{$('#thTxt').value=DEF_THEMES};
 function askConfirm(msg,yes){return new Promise(res=>{const d=$('#cfm');d.querySelector('p').textContent=msg;d.querySelector('[data-y="1"]').textContent=yes||'Ja';d.classList.add('on');setTimeout(()=>d.querySelector('[data-y="1"]').focus(),30);d.onclick=e=>{const b=e.target.closest('button');if(b||e.target===d){d.classList.remove('on');res(!!b&&b.dataset.y==='1')}}})}
 function toast(m,cls){const box=$('#toasts'),el=document.createElement('div');el.className='tst '+(cls||'');el.textContent=m;box.appendChild(el);setTimeout(()=>el.remove(),3200);while(box.children.length>3)box.firstChild.remove()}
