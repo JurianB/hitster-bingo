@@ -778,6 +778,9 @@ function drawMedley(){
  const lb=$('#mlb');
  if(S.phase==='end'&&S.hist&&S.hist.length){
   lb.innerHTML=`<div class="mh">🎧 Terugluisteren${S.rp?' · speelt op de tv':''}</div>`+S.hist.map((h,hi)=>`<div class="mm ${S.rp&&S.rp.h===hi?'on':''}"><div>Medley ${h.no} · <em>${esc(h.theme)}</em></div>${h.songs.map((x,i)=>{const now=S.rp&&S.rp.h===hi&&S.rp.i===i;return `<button type="button" class="${now?'now':''}" data-h="${hi}" data-i="${i}"><span>${now?'⏹':'▶'}</span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></button>`}).join('')}</div>`).join('');
+ }else if(m&&S.phase==='play'&&m.stage==='reveal'&&m.rev){
+  const on=S.rp&&S.rp.cur;
+  lb.innerHTML=`<div class="mh">🎧 Luister deze medley terug${on?' · speelt op de tv':''}</div><div class="mm ${on?'on':''}">${m.rev.map((x,i)=>{const now=on&&S.rp.i===i;return `<button type="button" class="${now?'now':''}" data-c="1" data-i="${i}"><span>${now?'⏹':'▶'}</span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></button>`}).join('')}</div>`;
  }else lb.innerHTML='';
  // ranglijst
  const r=$('#mrest');
@@ -788,7 +791,8 @@ function drawMedley(){
 $('#mtheme').onclick=e=>{const b=e.target.closest('button');if(!b||!S||!S.m||S.m.stage!=='theme')return;S.m.pick=+b.dataset.i;send({k:'theme',i:+b.dataset.i});buzz(30);drawMedley()};
 function mGuess(){const v=$('#mgin').value.trim();if(!v)return;sfxCtx();send({k:'guess',v});$('#mgin').value='';try{$('#mgin').focus({preventScroll:true})}catch{}}
 $('#mready').onclick=()=>{if(!S||!S.m||S.m.stage!=='reveal')return;S.m.ready=!S.m.ready;if(S.m.nready)S.m.nready[0]+=S.m.ready?1:-1;send({k:'ready'});buzz(30);sfxCtx();drawMedley()};
-$('#mlb').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b||!S)return;const h=+b.dataset.h,i=+b.dataset.i;if(S.rp&&S.rp.h===h&&S.rp.i===i)send({k:'replay',stop:true});else send({k:'replay',h,i});buzz(20)};
+$('#mlb').onclick=e=>{const c=e.target.closest('button[data-c]');if(c&&S){const i=+c.dataset.i;if(S.rp&&S.rp.cur&&S.rp.i===i)send({k:'replay',stop:true});else send({k:'replay',i});buzz(20);return}
+ const b=e.target.closest('button[data-h]');if(!b||!S)return;const h=+b.dataset.h,i=+b.dataset.i;if(S.rp&&S.rp.h===h&&S.rp.i===i)send({k:'replay',stop:true});else send({k:'replay',h,i});buzz(20)};
 let mPlinged=null,pCtx=null;
 function sfxCtx(){try{const A=window.AudioContext||window.webkitAudioContext;if(!pCtx)pCtx=new A();if(pCtx.state==='suspended')pCtx.resume();return pCtx}catch{return null}}
 function pling(){
