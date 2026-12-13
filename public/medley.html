@@ -745,18 +745,19 @@ function jsonp(url){return new Promise(res=>{
  window[cb]=d=>done(d);s.onerror=()=>done(null);
  s.src=url+'&callback='+cb;document.head.appendChild(s)})}
 let fetchOk=false;   // werkte fetch al eens, dan is een fout een blokkade: niet nog eens via jsonp aankloppen
-async function getJSON(url){try{const r=await fetch(url);if(r.ok){fetchOk=true;return await r.json()}if(r.status===403||r.status===429)return null}catch(e){if(fetchOk)return null}return jsonp(url)}
+async function getJSON(url){try{const r=await fetch(url);if(r.ok){fetchOk=true;return await r.json()}if(r.status===403||r.status===429)return null}catch(e){if(fetchOk&&itFail>0)return null}return jsonp(url)}
 // iTunes staat maar ~20 zoekvragen per minuut toe; bij een blokkade rustig terugschakelen
-let lastQ=0,qGap=2600,itFail=0;
+let lastQ=0,qGap=2600,itFail=0,lastFail=0;
+setInterval(()=>{if(itFail>=2&&Date.now()-lastFail>9e4){itFail=1;qGap=6000}},10000);   // na anderhalve minuut voorzichtig opnieuw proberen
 async function itunes(term){
  for(;;){const wait=lastQ+qGap-Date.now();if(wait<=0)break;await sleep(wait)}lastQ=Date.now();
  const d=await getJSON(`https://itunes.apple.com/search?media=music&entity=song&limit=30&country=NL&term=${encodeURIComponent(term)}`);
- if(!d||!d.results){itFail++;qGap=Math.min(20000,qGap*2);if(itFail===3&&md.cur&&md.cur.stage==='prep')toast('⏳ iTunes is even druk, de muziek komt eraan…');return null}
- itFail=0;qGap=Math.max(2600,qGap*.7);
+ if(!d||!d.results){itFail++;lastFail=Date.now();qGap=Math.min(20000,qGap*2);if(itFail===3&&md.cur&&md.cur.stage==='prep')toast('⏳ iTunes is even druk, de muziek komt eraan…');return null}
+ itFail=0;qGap=Math.max(2600,qGap*.7);lastFail=0;
  return d.results.filter(r=>r.previewUrl).map(r=>({artist:r.artistName||'',title:r.trackName||'',coll:r.collectionName||'',u:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','300x300')}));
 }
 const MARK=/instrumental|piano|organ|orgel|karaoke|backing track|minus one|guitar|gitaar|lullaby|music box|string quartet|strings|cello|violin|harp|marimba|8.?bit|ukulele|saxophone|sax /i;
-const VOX=/vocal|vox|live|remix|a cappella|acapella|feat\.|demo|guide|lyric|sing.?along|with melody|cover|tribute|choir|koor|duet|version by/i;
+const VOX=/vocal|\bvox\b|\blive\b|remix|a cappella|acapella|feat\.|\bdemo\b|guide|lyric|sing.?along|with melody|\bcover\b|tribute|choir|\bkoor\b|\bduet\b|version by/i;
 const FREE=/lullaby|jazz|bossa|lounge|quartet|string|music box|8.?bit|ukulele|harp|chill|relax|sleep|cello|violin|orchestr|symphon|acoustic|guitar|gitaar|marimba|sax|meditation|spa |yoga|baby/i;
 const bare=t=>t.replace(/\(.*?\)|\[.*?\]/g,' ').replace(/\s[-–]\s.*$/,' ');
 const aKey=a=>normT(a).split(' ').filter(w=>w.length>2);
@@ -764,7 +765,7 @@ function pickInstr(list,s,needRef){
  const oa=normT(s.artist),ak=aKey(s.artist);
  const refs=r=>{const x=norm(r.title+' '+r.coll+' '+r.artist);return ak.some(w=>x.includes(w))};   // ook tussen haakjes: "(In the Style of Toto)"
  const c=list.filter(r=>{
-  if(!MARK.test(r.title+' '+r.artist)||VOX.test(r.title)||/vocal|sing.?along|lyric|choir|tribute|cover/i.test(r.artist+' '+r.coll)&&!/karaoke|instrumental/i.test(r.title))return false;
+  if(!MARK.test(r.title+' '+r.artist)||VOX.test(r.title)||/vocal|sing.?along|lyric|choir|tribute|\bcover/i.test(r.artist+' '+r.coll)&&!/karaoke|instrumental/i.test(r.title))return false;
   if(!fuzzy(bare(r.title),s.title))return false;
   if(normT(r.artist).includes(oa)&&!/instrumental/i.test(r.title))return false;   // origineel met zang
   if(needRef&&!refs(r))return false;      // anders kan het een ander nummer met dezelfde titel zijn
@@ -789,18 +790,21 @@ function pickOrig(list,s){
  const oa=norm(s.artist).split(' ')[0];
  return list.find(r=>norm(r.artist).includes(oa)&&fuzzy(bare(r.title),s.title)&&!/live|remix|karaoke/i.test(r.title))||null;
 }
+const okCache=c=>!!(c&&c.u&&c.kind==='instr'&&!VOX.test(c.tr||'')&&(c.v===2||c.sc>=6));
+const iDown=()=>itFail>=2;      // iTunes blokkeert: alleen nog onthouden nummers gebruiken
 async function resolve(s){
  const k=s.artist+'|'+s.title,c=rcache[k];
- if(c&&c.u&&c.kind==='instr'&&!VOX.test(c.tr||'')&&(c.v===2||c.sc>=6))return c;     // oude originelen met stemfilter niet meer gebruiken
+ if(okCache(c))return c;     // oude originelen met stemfilter niet meer gebruiken
  if(c&&c.miss&&Date.now()-c.t<864e5)return null;
- let reached=false,hit=null,best=null;const strict=normT(s.title).split(' ').length<2;
+ let reached=false,failed=false,hit=null,best=null;const strict=normT(s.title).split(' ').length<2;
  for(const q of [s.title+' '+s.artist+' karaoke',s.title+' '+s.artist+' instrumental',s.title+' instrumental']){
-  const l=await itunes(q);if(l){reached=true;const r=pickInstr(l,s,strict);if(r&&(!best||r.sc>best.sc))best=r;if(best&&best.sc>=6)break}
+  if(iDown()){failed=true;break}
+  const l=await itunes(q);if(!l){failed=true;break}{reached=true;const r=pickInstr(l,s,strict);if(r&&(!best||r.sc>best.sc))best=r;if(best&&best.sc>=6)break}
  }
  if(best&&best.sc>-4)hit={u:best.u,art:best.art,kind:'instr',by:best.artist,tr:best.title,sc:best.sc,v:2};
  // geen terugval meer op het origineel met stemfilter: daar bleef soms toch zang hoorbaar
  if(hit){rcache[k]=hit;LS.set('md_cache6',rcache);return hit}
- if(reached){rcache[k]={miss:1,t:Date.now()};LS.set('md_cache6',rcache)}
+ if(reached&&!failed){rcache[k]={miss:1,t:Date.now()};LS.set('md_cache6',rcache)}
  return null;
 }
 /* volgende medley alvast klaarzetten */
@@ -813,8 +817,8 @@ function markPlayed(th,songs){const now=Date.now();tPlayed[th]=now;songs.forEach
  const ks=Object.keys(played);if(ks.length>1500)ks.sort((a,b)=>played[a]-played[b]).slice(0,ks.length-1500).forEach(k=>delete played[k]);
  LS.set('md_played',played);LS.set('md_tplayed',tPlayed)}
 let lastGrp='';
-function pickTheme(){
- let free=THEMES.filter(t=>!md.used.includes(t.name)&&t.songs.length>=Math.min(3,md.cfg.n));if(!free.length)free=THEMES.slice();
+function pickTheme(excl){
+ let free=THEMES.filter(t=>!md.used.includes(t.name)&&!(excl&&excl.has(t.name))&&t.songs.length>=Math.min(3,md.cfg.n));if(!free.length)free=THEMES.filter(t=>!(excl&&excl.has(t.name)));
  const other=free.filter(t=>t.grp!==lastGrp);if(other.length)free=other;      // wissel af tussen genre, decennium en woordthema
  // eerst de soort kiezen: Top 2000-genres en -decennia vaker dan de verborgen woordthema's
  const grps=[...new Set(free.map(t=>t.grp))],w=g=>/woord/i.test(g)?1:2,tot=grps.reduce((x,g)=>x+w(g),0);
@@ -827,19 +831,31 @@ function pickTheme(){
 // nummers die lang niet (of nooit) gespeeld zijn eerst, met wat toeval
 const freshOrder=list=>shuffle(list).map(s=>({s,k:(played[s.artist+'|'+s.title]||0)+Math.random()*6048e5})).sort((a,b)=>a.k-b.k).map(x=>x.s);
 async function prepMedley(){
- for(let attempt=0;attempt<3;attempt++){
-  const th=pickTheme();if(!th)return null;
-  md.used.push(th.name);save();
-  const songs=[],seen=new Set(md.hist.flatMap(h=>h.songs.map(x=>x.artist+'|'+x.title)));
-  let tried=0;
+ const need=Math.min(3,md.cfg.n),excl=new Set();
+ const seenNow=()=>new Set([...md.hist.flatMap(h=>h.songs),...(md.cur&&md.cur.songs||[])].map(x=>x.artist+'|'+x.title));   // niet twee keer hetzelfde nummer in één spel
+ const build=async(th,cacheOnly)=>{
+  const songs=[],seen=seenNow();let tried=0;
   for(const s of freshOrder(th.songs)){
+   const k=s.artist+'|'+s.title;
    if(songs.length>=md.cfg.n||tried>=md.cfg.n*3)break;   // dit thema levert te weinig op: ander thema
-   const k=s.artist+'|'+s.title;if(!(rcache[k]&&rcache[k].u))tried++;
-   if(seen.has(s.artist+'|'+s.title))continue;                // niet twee keer hetzelfde nummer in één spel
-   const r=await resolve(s);if(r&&r.kind==='instr'){if(!r.en){r.en=await energy(r.u);if(r.en){rcache[s.artist+'|'+s.title]=r;LS.set('md_cache6',rcache)}}songs.push({...s,...r})}
+   if(seen.has(k))continue;
+   if(!okCache(rcache[k])){if(cacheOnly||iDown())continue;tried++}
+   const r=await resolve(s);if(r){if(!r.en){r.en=await energy(r.u);if(r.en){rcache[k]=r;LS.set('md_cache6',rcache)}}songs.push({...s,...r})}
   }
+  return songs;
+ };
+ const cachedN=th=>{const seen=seenNow();return th.songs.filter(s=>{const k=s.artist+'|'+s.title;return !seen.has(k)&&okCache(rcache[k])}).length};
+ for(let attempt=0;attempt<4;attempt++){
+  let th=attempt<3&&!iDown()?pickTheme(excl):null;
+  if(!th){      // iTunes werkt niet mee: kies een thema waarvan we genoeg nummers onthouden hebben
+   const c=shuffle(THEMES.filter(t=>!excl.has(t.name)&&cachedN(t)>=need));
+   th=c.find(t=>!md.used.includes(t.name))||c[0];if(!th)return null;
+  }
+  excl.add(th.name);
+  const songs=await build(th,attempt===3||iDown());
   shuffle(songs).forEach((x,i)=>songs[i]=x);
-  if(songs.length>=Math.min(3,md.cfg.n)){
+  if(songs.length>=need){
+   if(!md.used.includes(th.name))md.used.push(th.name);save();
    markPlayed(th.name,songs);
    const pool=THEMES.filter(t=>t.name!==th.name),same=pool.filter(t=>t.grp===th.grp);   // afleiders uit dezelfde soort: genre bij genre, decennium bij decennium
    const others=shuffle(same.length>=3?same:pool).slice(0,3).map(t=>t.name);
