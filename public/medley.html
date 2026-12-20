@@ -1169,7 +1169,7 @@ const wantRoom=()=>{const q=(new URLSearchParams(location.search).get('room')||'
 function connect(){
  ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=tv&key=${encodeURIComponent(new URLSearchParams(location.search).get('key')||'')}&room=${encodeURIComponent(wantRoom())}`);
  ws.onopen=()=>{wsOk=true;renderTop()};
- ws.onclose=()=>{wsOk=false;renderTop();setTimeout(connect,1500)};
+ ws.onclose=()=>{wsOk=false;if(window.__replaced)return;renderTop();setTimeout(connect,1500)};
  ws.onmessage=e=>{try{onServer(JSON.parse(e.data))}catch(err){console.error(err)}};
 }
 const wsSend=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
@@ -1183,7 +1183,7 @@ function onServer(m){
  if(m.t==='room'){roomCode=m.code;LS.set('tv_room',m.code);renderLobby();renderTop();if(FRESH.stale&&!staleDone){staleDone=staleWait=true;wsSend({t:'reset'})}return}
  if(m.t==='roster'&&staleWait){if(!m.players.length)staleWait=false;return}
  if(m.t!=='roster')FRESH.touch();
- if(m.t==='replaced'){stopAll();document.body.innerHTML='<h1 style="padding:2rem">Dit tv-scherm is overgenomen door een ander venster.</h1>';return}
+ if(m.t==='replaced'){window.__replaced=true;stopAll();document.body.innerHTML='<h1 style="padding:2rem">Dit tv-scherm is overgenomen door een ander venster.</h1>';return}
  if(m.t==='roster'){
   const on=new Set(m.players.filter(x=>x.connected).map(x=>x.id));
   m.players.forEach(x=>{if(!P(x.id)&&x.connected)ensureP(x.id,x.name);const p=P(x.id);if(p){p.name=x.name;p.remote=!!x.remote;if(x.av)p.av=x.av}});
@@ -1207,7 +1207,7 @@ function dropPlayer(id){
  delete md.players[id];md.order=md.order.filter(x=>x!==id);save();render();renderLobby();pushAll()}
 
 /* ---------- tekenen ---------- */
-function renderTop(){
+function renderTop(){if(window.__replaced)return;
  $('#pcode').textContent=roomCode?'Kamer '+roomCode:'····';
  const n=md.order.filter(id=>P(id).conn).length,c=$('#conn');c.className='pill '+(wsOk?'':'off');c.textContent=wsOk?`📱 ${n} speler${n===1?'':'s'}`:'⚠ server niet verbonden';
  $('#mno').textContent=md.phase==='play'&&md.no?`Medley ${md.no} / ${md.cfg.count}`:'';
@@ -1253,7 +1253,7 @@ function renderTimer(){
  if(c&&!paused&&md.phase==='play'&&(c.stage==='theme'||c.stage==='prep')&&c.until){const n=Math.max(0,Math.ceil((c.until-Date.now())/1000));el.textContent=c.stage==='prep'?(c.songs.length&&n?n:''):n}else el.textContent='';
  if(c&&c.stage==='play'&&!paused){const k=1-Math.max(0,(c.until-Date.now())/((c.fl||md.cfg.frag)*1000));const i=document.querySelector('.fr.now i');if(i)i.style.width=Math.min(100,k*100)+'%'}
 }
-function renderBoard(){
+function renderBoard(){if(window.__replaced)return;
  const b=$('#board'),c=C(),r=ranked(),n=c?(c.songs.length||md.cfg.n):0;
  const h=`<h3>🏆 Stand</h3>`+r.map((x,i)=>{const p=x.p,f=c?(c.found[x.id]||[]):[],fl=flash[x.id]&&Date.now()-flash[x.id].t<2400?flash[x.id]:null;
   return `<div class="bp ${p.conn?'':'off'} ${fl?'flash':''}" style="--pc:${PCOL[p.idx%25]}"><span class="r">${i+1}</span><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b>${p.remote?'<span title="Op afstand">🌐</span>':''}${c&&md.phase==='play'?`<span class="pips">${Array.from({length:n},(_,k)=>`<i class="${f.includes(k)?'on':''}"></i>`).join('')}</span>`:''}${c&&c.stage==='theme'&&c.pick[x.id]!=null?'<span class="tp">✅</span>':''}${c&&c.stage==='reveal'&&md.phase==='play'&&c.ready&&c.ready[x.id]?'<span class="tp" title="Klaar">✋</span>':''}<span class="sc">${p.score||0}</span>${fl?`<span class="gn">+${fl.pts}</span>`:''}</div>`}).join('');

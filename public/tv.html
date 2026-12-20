@@ -683,9 +683,9 @@ nav .pill{margin-left:.2rem}
 .rv-in.t1 .rv-art{width:min(20vh,16rem);height:min(20vh,16rem)}.rv-in.t1 .rv-facts{display:none}
 .rv-in.t1 .rv-year .rv-c{font-size:min(9vw,14vh)}.rv-in.t1 .rv-title .rv-c,.rv-in.t1 .rv-artist .rv-c{font-size:min(4vw,6.5vh)}
 .rv-in.t1 .rv-title.last .rv-c,.rv-in.t1 .rv-artist.last .rv-c{font-size:min(5vw,8vh)}
-.rv-in.t2 .rv-list{grid-template-columns:repeat(3,1fr);gap:.3rem}.rv-in.t2 .rv-p em{display:none}
+#rv .rv-in.t2 .rv-list{grid-template-columns:repeat(3,1fr);gap:.3rem}#rv .rv-in.t2 .rv-p em{display:none}
 .rv-in.t2 .rv-p{padding:.25rem .5rem}.rv-in.t2 .rv-p .av{font-size:1.2rem}.rv-in.t2 .rv-p b{font-size:.95rem}.rv-in.t2 .rv-p i{font-size:1.2rem}
-.rv-in.t3 .rv-art{width:min(13vh,10rem);height:min(13vh,10rem)}.rv-in.t3 .rv-list{grid-template-columns:repeat(4,1fr)}
+.rv-in.t3 .rv-art{width:min(13vh,10rem);height:min(13vh,10rem)}#rv .rv-in.t3 .rv-list{grid-template-columns:repeat(4,1fr)}
 .rv-in.t3 .rv-year .rv-c{font-size:min(7vw,10vh)}.rv-in.t3 .rv-title .rv-c,.rv-in.t3 .rv-artist .rv-c{font-size:min(3vw,4.8vh)}
 .rv-in.t3 .rv-title.last .rv-c,.rv-in.t3 .rv-artist.last .rv-c{font-size:min(3.6vw,5.6vh)}
 .rv-col.s3 .rv-list{grid-template-columns:repeat(3,1fr);gap:.35rem}
@@ -2091,7 +2091,7 @@ function connect(){
  if(location.protocol==='file:'){wsOk=false;updatePills();return}
  ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=tv&key=${encodeURIComponent(new URLSearchParams(location.search).get('key')||'')}&room=${encodeURIComponent(wantRoom())}`);
  ws.onopen=()=>{wsOk=true;updatePills()};
- ws.onclose=()=>{wsOk=false;updatePills();setTimeout(connect,1500)};
+ ws.onclose=()=>{wsOk=false;if(window.__replaced)return;updatePills();setTimeout(connect,1500)};
  ws.onmessage=e=>{try{onServer(JSON.parse(e.data))}catch(err){console.error(err)}};
 }
 const wsSend=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
@@ -2111,7 +2111,7 @@ function onServer(m){
  if(m.t==='room'){roomCode=m.code;LS.set('tv_room',m.code);renderLobby();if(FRESH.stale&&!staleDone){staleDone=staleWait=true;wsSend({t:'reset'})}return}
  if(m.t==='roster'&&staleWait){if(!m.players.length)staleWait=false;return}
  if(m.t!=='roster')FRESH.touch();
- if(m.t==='replaced'){document.body.innerHTML='<h1 style="padding:2rem">Dit tv-scherm is overgenomen door een ander venster.</h1>';return}
+ if(m.t==='replaced'){window.__replaced=true;document.body.innerHTML='<h1 style="padding:2rem">Dit tv-scherm is overgenomen door een ander venster.</h1>';return}
  if(m.t==='roster'){
   const on=new Set(m.players.filter(x=>x.connected).map(x=>x.id));
   m.players.forEach(x=>{if(!P(x.id)&&x.connected)ensureP(x.id,x.name);else if(P(x.id)){P(x.id).name=x.name}});
@@ -2571,9 +2571,9 @@ function showRV(){
  const good=pl.filter(p=>p.res&&p.res.ok).sort(byIdx),bad=pl.filter(p=>!(p.res&&p.res.ok)).sort((x,y)=>(!x.res)-(!y.res)||byIdx(x,y));
  const mx=Math.max(good.length,bad.length),sz=mx<=4?'s1':mx<=8?'s2':'s3';
  const why=p=>!p.conn?'offline':'deed niet mee';
- const mk=(p,i)=>p.res?`<div class="rv-p ${p.res.ok?'good':'bad'}" style="--pc:${PCOL[p.idx%25]};--i:${i}"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em>${p.res.none?'geen antwoord':'“'+esc(p.res.ans)+'”'}</em><i>${p.res.ok?'✓':'✗'}</i></div>`
-  :`<div class="rv-p bad out" style="--pc:${PCOL[p.idx%25]};--i:${i}"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em>${why(p)}</em><i>–</i></div>`;
- const col=(k,list,title,empty)=>`<div class="rv-col ${k} ${sz}"><div class="rv-ch"><span>${title}</span><b>${list.length}</b></div><div class="rv-list">${list.length?list.map(mk).join(''):`<div class="rv-none">${empty}</div>`}</div></div>`;
+ const mk=(p,i)=>p.res?`<div class="rv-p ${p.res.ok?'good':'bad'}" style="--pc:${PCOL[p.idx%25]};--i:${Math.min(i,12)}"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em>${p.res.none?'geen antwoord':'“'+esc(p.res.ans)+'”'}</em><i>${p.res.ok?'✓':'✗'}</i></div>`
+  :`<div class="rv-p bad out" style="--pc:${PCOL[p.idx%25]};--i:${Math.min(i,12)}"><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em>${why(p)}</em><i>–</i></div>`;
+ const col=(k,list,title,empty)=>`<div class="rv-col ${k} ${sz}"><div class="rv-ch"><span>${title}</span><b>${list.filter(p=>p.res).length}</b></div><div class="rv-list">${list.length?list.map(mk).join(''):`<div class="rv-none">${empty}</div>`}</div></div>`;
  const rows=`<div class="rv-cols">${col('good',good,'✓ Goed',pl.length?'Niemand… 😬':'')}${col('bad',bad,'✗ Fout',pl.length?'Iedereen goed! 🎉':'')}</div>`;
  const art=curInfo&&curInfo.art?`<img class="rv-art" src="${esc(curInfo.art)}">`:'<div class="rv-art rv-no">🎵</div>';
  r.className='on show';
