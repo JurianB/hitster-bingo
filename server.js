@@ -31,6 +31,7 @@ const server=http.createServer((req,res)=>{
  if(p==='/')p=(local&&!process.env.RENDER&&!process.env.HOSTED)?'/tv.html':'/play.html';
  else if(p==='/tv'||p==='/tv.html'){if(!keyOk){res.writeHead(403,{'content-type':'text/plain; charset=utf-8'});return res.end('Tv-sleutel ontbreekt: open /tv?key=JOUW_SLEUTEL')}p='/tv.html'}
  else if(p==='/medley'||p==='/medley.html'){if(!keyOk){res.writeHead(403,{'content-type':'text/plain; charset=utf-8'});return res.end('Tv-sleutel ontbreekt: open /medley?key=JOUW_SLEUTEL')}p='/medley.html'}
+ else if(p==='/tekst'||p==='/tekst.html'){if(!keyOk){res.writeHead(403,{'content-type':'text/plain; charset=utf-8'});return res.end('Tv-sleutel ontbreekt: open /tekst?key=JOUW_SLEUTEL')}p='/tekst.html'}
  else if(p==='/play'||p==='/join')p='/play.html';
  const f=path.normalize(path.join(PUB,p));
  if(!f.startsWith(PUB)){res.writeHead(403);return res.end('Forbidden')}

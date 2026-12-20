@@ -1,0 +1,22 @@
+/* ===================== Thema "Avondstudio" =====================
+   Gedeeld door tv (bingo, medley, songtekst) en telefoon, zodat alles er hetzelfde uitziet.
+   Inktblauw als basis, koraal en amber als accent, crème tekst. Geen bewegende achtergrond:
+   rustig voor de ogen en licht voor trage tv-kastjes. */
+:root{
+ --bg:#0d1022;--card:#1a1f3d;--acc:#ff7a59;--acc2:#ffc65c;--tx:#f5f1ea;--mut:#9aa3c7;
+ --line:#ffffff1c;--soft:#ffffff0d;--good:#4fdc8f;--bad:#ff6b6b;
+ --warm:linear-gradient(135deg,#ff7a59,#ffb547);
+ --themeBg:radial-gradient(ellipse 70% 55% at 0% 0%,#2b2c63 0%,transparent 62%),
+           radial-gradient(ellipse 65% 55% at 100% 100%,#3f2443 0%,transparent 62%),
+           linear-gradient(180deg,#11142c,#090b19);
+}
+html{background:#090b19}
+body{background:var(--themeBg)!important;background-attachment:fixed!important;color:var(--tx);
+ font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em}
+button{transition:transform .12s,background-color .2s,box-shadow .2s}
+button.pri{background:var(--warm)!important;color:#1d1208!important;box-shadow:0 .5rem 1.4rem #ff7a5940!important;font-weight:900}
+button:focus-visible{outline:.2rem solid var(--acc2);outline-offset:.15rem}
+input,textarea{caret-color:var(--acc2)}
+::selection{background:#ffb54766}

@@ -49,13 +49,20 @@ Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `T
 Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan de beurt is en de antwoorden van de vorige ronde) en de ronde (kleur, opdracht en uitleg bovenaan, daaronder de kaarten van alle spelers). Daartussen schuift het beeld. De knoppen zitten in het menu: ☰ rechtsboven of toets **M**. Sneltoetsen (spatie, enter, P, R, J, F) werken nog steeds. De muziek speelt door als er al aan het rad wordt gedraaid; het geratel is dan zachter.
 
 ## Tv-scherm v4 (december 2026)
-- **Thema:** ruimte-achtergrond met sterren, neon-rad en zachte paars/blauwe randen. Alle animaties draaien via transform/opacity en `requestAnimationFrame` (bedoeld voor 60 fps); trage kastjes schakelen naar lite.
+- **Animaties:** alle animaties draaien via transform/opacity en `requestAnimationFrame` (bedoeld voor 60 fps); trage kastjes schakelen naar lite.
 - **Vaste volgorde na een ronde:** eerst de onthulling (goed/fout, met **alle** spelers: ook wie niet mee kon doen of offline was), dan eventuele bingo's, dan een lijngrafiek van de goede antwoorden per beurt (ook op de telefoons), en pas daarna verdwijnt eventueel een stuk van het rad. Spatie/klik slaat een stap over.
 - **Rad-scherm rechts:** vorige ronde (hoes, titel, artiest, jaar, wie goed/fout had), stand, wie in vorm is, en weetjes.
 - **Avatars:** 🔥-ring en teller bij een reeks goed, ❄️-ring bij een reeks fout. Vakjes die je nog 1 nodig hebt voor bingo krijgen een ★; tegels van spelers die voor bingo spelen lichten goud op.
 - **Offline:** telefoons sturen elke 2 s een signaal; stopt dat (of gaat het scherm uit), dan staat de speler binnen ~5 s als offline.
-- **Na een uur niet geopend:** tv en medley beginnen dan automatisch een nieuw spel in de lobby.
 - **Geluid:** blijft het stil terwijl er iets zou moeten spelen, dan probeert de tv (en de medley) het automatisch opnieuw.
+
+## Songtekst-quiz (nieuwe spelvorm, december 2026)
+Open `/tekst` (of kies *Songtekst-quiz* in de lobby of het menu van de bingo/medley; telefoons schakelen vanzelf mee). De tv speelt een stukje van een bekend nummer, dan stopt de muziek en verschijnt een zin uit de songtekst met het laatste woord als gat. Spelers typen het woord op hun telefoon: 10 punten, +5 voor de snelste, na de helft van de bedenktijd een hint (eerste letter, dan 6 punten), 3 pogingen. Eén letter verschil telt als goed. De songtekst wordt live opgehaald bij lrclib.net, de muziek bij iTunes (30 s fragment); omdat niet bekend is waar dat fragment in het nummer begint, stopt de muziek niet precies vóór het woord.
+
+## Thema "Avondstudio" en vaste layout (december 2026)
+- Eén gedeeld thema (`public/theme.css`) voor bingo, medley, songtekst-quiz en telefoon: inktblauw met koraal/amber, geen bewegende achtergrond.
+- Tv-layout in vaste vakken: niets verspringt en er hoeft nooit gescrold te worden. Past iets niet, dan worden hele regels weggelaten in plaats van half afgesneden.
+- **Nieuw spel bij opstarten:** is het spel meer dan een uur geleden gestart, dan begint de tv bij het openen altijd in de lobby (ook met `?key=...`), tenzij er de laatste 10 minuten nog gespeeld werd (per ongeluk herladen). Blijft de pagina open staan, dan gebeurt hetzelfde zodra het spel ouder is dan een uur en 10 minuten stil ligt.
 
 ## Medley-quiz (nieuwe spelvorm, december 2026)
 Open `/medley` (of in de bingo-lobby / het menu: **🎹 Medley-quiz**). De medley-tv neemt dezelfde kamer en roomcode over: telefoons schakelen vanzelf mee, en met **🎡 Terug naar Bingo** weer terug.
