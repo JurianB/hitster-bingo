@@ -72,6 +72,15 @@ body.wheelon .c{font-size:1rem}
 .c.dim{opacity:.22;filter:saturate(.5)}
 .c.hl{animation:hl 1s ease-in-out infinite alternate;z-index:1}
 @keyframes hl{to{transform:scale(1.07);box-shadow:0 0 1rem #fff9}}
+/* bingo-kans: vakjes die nog 1 nodig hebben voor een bingo */
+.c.nb::after{content:'★';position:absolute;top:.1rem;right:.25rem;font-size:.85rem;color:#ffe14d;text-shadow:0 0 .4rem #000;pointer-events:none}
+.c.nb{box-shadow:inset 0 0 0 .14rem #ffe14d99}
+.c.nb.hot{box-shadow:inset 0 0 0 .22rem #ffe14d,0 0 1rem #ffe14d88;animation:nbHot .7s ease-in-out infinite alternate}
+@keyframes nbHot{to{transform:scale(1.05)}}
+/* avatar: in vorm / koud */
+#av{position:relative;display:inline-grid;place-items:center;border-radius:50%}
+#av.fire{box-shadow:0 0 0 .14rem #ff9f1c,0 0 .9rem #ff5e00}
+#av.cold{box-shadow:0 0 0 .14rem #9fe8ff,0 0 .9rem #4fb8ff;filter:saturate(.6)}
 .c.pk{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0 .55rem,transparent .55rem 1.1rem);outline:.2rem solid #fff;transform:scale(1.06);z-index:2}
 .c{min-width:0;min-height:0;overflow:hidden}
 .c.ok::after{content:'✓';text-shadow:0 .1rem .3rem #0007;font-size:1.9rem;line-height:1}
@@ -772,7 +781,7 @@ function lineChartSvg(d,o){
  let g='';
  for(let v=0;v<=ymax;v+=step)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" class="cg${v?'':' c0'}"/><text x="${L-14}" y="${Y(v)}" class="cy">${v}</text>`;
  const xs=Math.max(1,Math.ceil(N/12));
- for(let i=0;i<=N;i+=xs)g+=`<text x="${X(i)}" y="${T+ph+34}" class="cx">${d.r[i]}</text>`;
+ for(let i=0;i<=N;i+=xs)g+=`<text x="${X(i)}" y="${T+ph+34}" class="cx">${i}</text>`;
  g+=`<text x="${L+pw/2}" y="${H-4}" class="ct">beurt</text>`;
  const S=d.s.map((x,k)=>{let p='',first=-1,last=-1;x.v.forEach((v,i)=>{if(v==null)return;if(first<0)first=i;last=i;p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});return{...x,k,p,last,end:last>=0?x.v[last]:0}}).filter(x=>x.p);
  // eigen lijn en de koplopers bovenop

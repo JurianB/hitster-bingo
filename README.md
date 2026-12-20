@@ -48,6 +48,15 @@ Het spelverloop (o.a. het rondenummer) wordt per browser opgeslagen, niet per `T
 ## Tv-scherm v3 (december 2026)
 Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan de beurt is en de antwoorden van de vorige ronde) en de ronde (kleur, opdracht en uitleg bovenaan, daaronder de kaarten van alle spelers). Daartussen schuift het beeld. De knoppen zitten in het menu: ☰ rechtsboven of toets **M**. Sneltoetsen (spatie, enter, P, R, J, F) werken nog steeds. De muziek speelt door als er al aan het rad wordt gedraaid; het geratel is dan zachter.
 
+## Tv-scherm v4 (december 2026)
+- **Thema:** ruimte-achtergrond met sterren, neon-rad en zachte paars/blauwe randen. Alle animaties draaien via transform/opacity en `requestAnimationFrame` (bedoeld voor 60 fps); trage kastjes schakelen naar lite.
+- **Vaste volgorde na een ronde:** eerst de onthulling (goed/fout, met **alle** spelers: ook wie niet mee kon doen of offline was), dan eventuele bingo's, dan een lijngrafiek van de goede antwoorden per beurt (ook op de telefoons), en pas daarna verdwijnt eventueel een stuk van het rad. Spatie/klik slaat een stap over.
+- **Rad-scherm rechts:** vorige ronde (hoes, titel, artiest, jaar, wie goed/fout had), stand, wie in vorm is, en weetjes.
+- **Avatars:** 🔥-ring en teller bij een reeks goed, ❄️-ring bij een reeks fout. Vakjes die je nog 1 nodig hebt voor bingo krijgen een ★; tegels van spelers die voor bingo spelen lichten goud op.
+- **Offline:** telefoons sturen elke 2 s een signaal; stopt dat (of gaat het scherm uit), dan staat de speler binnen ~5 s als offline.
+- **Na een uur niet geopend:** tv en medley beginnen dan automatisch een nieuw spel in de lobby.
+- **Geluid:** blijft het stil terwijl er iets zou moeten spelen, dan probeert de tv (en de medley) het automatisch opnieuw.
+
 ## Medley-quiz (nieuwe spelvorm, december 2026)
 Open `/medley` (of in de bingo-lobby / het menu: **🎹 Medley-quiz**). De medley-tv neemt dezelfde kamer en roomcode over: telefoons schakelen vanzelf mee, en met **🎡 Terug naar Bingo** weer terug.
 - De tv speelt per ronde een **medley**: 3–5 fragmenten (15/20/25 s, standaard 25 s, met overloop) van echte meezingers **zonder zang**, rond een **thema**. De thema's zijn gebaseerd op de Top 2000: **genre en taal** (Nederlandstalig, Rock, Pop, Disco en dance, Soul en Motown, Ballads en slows), **decennium** (jaren 60 t/m na 2010) en af en toe een **verborgen woordthema** (Het weer, Vuur, Getallen, …). De antwoordopties komen uit dezelfde soort (genre bij genre, decennium bij decennium). De tv onthoudt welke nummers en thema's al gespeeld zijn en kiest eerst wat het langst niet geweest is. Duur en aantallen zijn ook tijdens het spel aan te passen via ☰ → ⚙️ Instellingen.
