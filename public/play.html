@@ -206,6 +206,25 @@ body.myturn #spinHint{visibility:hidden}
 .mlb button{display:flex;width:100%;align-items:center;gap:.5rem;background:none;border:0;color:inherit;text-align:left;padding:.35rem .3rem;border-radius:.6rem;font-size:.9rem}
 .mlb button.now{background:#ffd23f26}.mlb button b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlb button small{color:var(--mut)}
 .mh{font-weight:900;font-size:.9rem;color:#e6d8f5;margin-top:.2rem}
+
+/* ---- lijngrafiek na een bingo ---- */
+#chartov{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;background:#07031af2;padding:max(1rem,env(safe-area-inset-top)) .6rem 1rem}
+#chartov.on{display:flex;animation:shIn .3s ease-out}
+.co-in{width:100%;max-width:30rem;display:flex;flex-direction:column;gap:.4rem;text-align:center}
+.co-in b{font-size:1.4rem}.co-in small{color:var(--mut);font-weight:700}
+.lchart{width:100%;height:auto;max-height:72dvh;overflow:visible}
+.lchart .cg{stroke:#ffffff22;stroke-width:1.5;stroke-dasharray:6 8}.lchart .c0{stroke:#ffffff66;stroke-dasharray:none}
+.lchart .cy{fill:#ffffffaa;font-size:24px;font-weight:700;text-anchor:end;dominant-baseline:middle}
+.lchart .cx{fill:#ffffffaa;font-size:22px;font-weight:700;text-anchor:middle}
+.lchart .ct{fill:#ffffff77;font-size:20px;text-anchor:middle;letter-spacing:.2em;text-transform:uppercase}
+.lchart .cl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:chDraw 2.6s cubic-bezier(.35,.05,.25,1) forwards}
+.lchart .cl.me{stroke-width:10}
+.lchart .cb{font-size:24px;text-anchor:middle;opacity:0;animation:chIn .5s 2.8s forwards}
+.lchart .cn{opacity:0;animation:chIn .5s forwards}.lchart .cn.me .cv{font-size:28px}
+.lchart .cc{stroke-width:2;fill:none;opacity:.6}
+.lchart .ca{font-size:28px;text-anchor:middle;dominant-baseline:central}
+.lchart .cv{fill:#fff;font-size:24px;font-weight:800;dominant-baseline:central}.lchart .cn2{fill:#ffd23f;font-weight:900}
+@keyframes chDraw{to{stroke-dashoffset:0}}@keyframes chIn{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -281,15 +300,29 @@ function toast(m,ms=2200){const t=$('#toast');t.textContent=m;t.classList.add('o
 const buzz=p=>{try{if(LS.get('hl_vib','1')==='1'&&navigator.vibrate)navigator.vibrate(p)}catch{}};
 
 /* ---------- verbinding ---------- */
+let connT=0;
 function connect(){
- if(stop)return;
- ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=player`);
- ws.onopen=()=>{wsOk=true;retry=0;ws.send(JSON.stringify({t:'hello',id:myId,name:myName,code:myCode,remote,av:myAv}));pingNow();draw()};
- ws.onclose=()=>{wsOk=false;draw();if(!stop)setTimeout(connect,Math.min(5000,500+retry++*700))};
- ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}on(m)};
+ if(stop)return;clearTimeout(connT);
+ if(ws&&ws.readyState<2&&!ws._dead)return;            // er loopt al een verbinding
+ const sk=ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=player`);
+ sk.onopen=()=>{if(ws!==sk)return;wsOk=true;retry=0;lastPong=Date.now();sk.send(JSON.stringify({t:'hello',id:myId,name:myName,code:myCode,remote,av:myAv,hb:1}));pingNow();draw()};
+ sk.onclose=()=>{if(ws!==sk)return;wsOk=false;draw();if(!stop)connT=setTimeout(connect,Math.min(5000,500+retry++*700))};
+ sk.onmessage=e=>{if(ws!==sk)return;let m;try{m=JSON.parse(e.data)}catch{return}on(m)};
 }
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curScreen()!=='join'){if(!ws||ws.readyState>1)connect();else send({k:'sync'});wake()}});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'away'}));return}      // weg = meteen offline op de tv
+ if(curScreen()!=='join'){if(!ws||ws.readyState>1||Date.now()-lastPong>7000)reconnectNow();else{ws.send(JSON.stringify({t:'back'}));send({k:'sync'})}wake()}
+});
+addEventListener('pagehide',()=>{try{ws&&ws.readyState===1&&ws.send(JSON.stringify({t:'away'}))}catch{}});
+/* hartslag: elke 2 s een ping; komt er 7 s geen antwoord, dan is de verbinding dood en verbinden we opnieuw */
+let lastPong=Date.now();
+setInterval(()=>{
+ if(document.hidden||!ws||ws.readyState!==1)return;
+ pingNow();
+ if(Date.now()-lastPong>7000)reconnectNow();
+},2000);
+function reconnectNow(){if(stop)return;const o=ws;if(o){o._dead=true;try{o.close()}catch{}}wsOk=false;lastPong=Date.now();draw();connect()}
 let wl=null;async function wake(){try{if(navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch{}}
 
 function on(m){
@@ -298,7 +331,7 @@ function on(m){
  if(m.t==='badcode'){stop=true;S=null;show('join');$('#rc').value='';$('#joinmsg').textContent=m.locked?'Te veel pogingen. Probeer het over een paar minuten opnieuw.':'Onjuiste roomcode. Kijk op de tv.';return}
  if(m.t==='full'){stop=true;show('join');$('#joinmsg').textContent='Het spel zit vol (max 25 spelers).';return}
  if(m.t==='bye')return;
- if(m.t==='pong'){const r=Date.now()-m.c;rtt=rtt?rtt*.6+r*.4:r;return}
+ if(m.t==='pong'){lastPong=Date.now();const r=Date.now()-m.c;rtt=rtt?rtt*.6+r*.4:r;return}
  if(m.t==='kicked'&&m.why==='newgame'){LS.set('hl_force','1');try{au.pause()}catch{}location.reload();return}
  if(m.t==='kicked'){stop=true;S=null;show('join');$('#joinmsg').textContent=m.why==='elders'?'Je bent op een ander apparaat ingelogd.':'Je bent uit het spel verwijderd.';return}
  if(m.t!=='msg')return;
@@ -307,7 +340,10 @@ function on(m){
   case 'state':if(d.mode==='medley'){if(typeof d.now==='number')d._skew=d.now-Date.now();if(d.m&&S&&S.m&&S.m.no===d.m.no&&S.m.stage==='theme'&&d.m.stage==='theme'&&d.m.pick==null)d.m.pick=S.m.pick;S=d;break}
    S=d;if(d.wheel&&d.wheel.length)setWheelList(d.wheel);draft='';sentSpin=false;if(d.round&&d.round.cat)wheelSet(d.round.cat);break;
   case 'phase':if(S)S.phase=d.phase;break;
-  case 'turn':if(S)S.turn={who:d.who,name:d.name,ready:d.ready};sentSpin=false;break;
+  case 'turn':if(S)S.turn={who:d.who,name:d.name,ready:d.ready,post:d.post};sentSpin=false;break;
+  case 'bingo':if(S){S.fresh=d.fresh;S.bingos=d.bingos;S.full=d.full;bingoConfetti();if(d.fresh===2){setTimeout(bingoConfetti,700);setTimeout(bingoConfetti,1500)}}break;
+  case 'seen':if(S&&d.name&&d.name!==S.name)toast(d.what==='full'?`🏆 ${d.name} heeft een VOLLE KAART!`:`🎉 ${d.name} heeft BINGO!`,3000);break;
+  case 'chart':showChart(d.d);break;
   case 'anim':wheelAnim(d);break;
   case 'music':if(remote)onMusic(d);break;
   case 'fb':toast(d.msg,d.ok?2600:2000);if(d.ok)pling();buzz(d.ok?[60,40,120]:[200]);if(d.ok&&S&&S.m){/* nieuwe state volgt */}break;
@@ -319,7 +355,7 @@ function on(m){
   case 'nopick':toast('Dat vakje kan nu niet');break;
   case 'answered':if(S&&S.round){S.round.sub=true;S.round.ans=d.v}buzz(40);break;
   case 'editing':if(S&&S.round)S.round.sub=false;break;
-  case 'result':graceUntil=0;if(d.song&&remote)showSong(d.song);if(S){if(d.fresh){S.fresh=d.fresh;S.bingos=d.bingos;S.full=d.full;bingoConfetti();if(d.fresh===2){setTimeout(bingoConfetti,700);setTimeout(bingoConfetti,1500)}}else S.fresh=0;S.round={...S.round,s:'revealed',res:d.res};if(d.st)S.st=d.st;showFacts(d.facts);const old=S.card;S.card=d.card;S.won=d.won;if(d.res&&d.res.ok){buzz([80,40,80,40,200]);lastPop=S.round.pick}else buzz(200)}break;
+  case 'result':graceUntil=0;if(d.song&&remote)showSong(d.song);if(S){S.fresh=0;S.round={...S.round,s:'revealed',res:d.res};if(d.st)S.st=d.st;showFacts(d.facts);const old=S.card;S.card=d.card;S.won=d.won;if(d.res&&d.res.ok){buzz([80,40,80,40,200]);lastPop=S.round.pick}else buzz(200)}break;
  }
  draw();
 }
@@ -341,11 +377,12 @@ function banner(){
    else if(!r.inRound){t='Je doet mee vanaf de volgende ronde';cls=''}
    else if(r.sub){t=`${c.c}: antwoord verstuurd ✓`;s='Wachten op de onthulling…'}
    else if(graceUntil>Date.now()){cls='bad';t=`⏱ Nog ${Math.ceil((graceUntil-Date.now())/1000)}s!`;s=r.pick==null?'Het nummer is afgelopen. Kies snel een vakje en antwoord!':'Het nummer is afgelopen. Stuur nu je antwoord in!'}
-   else if(r.pick==null){t=`${c.c}: noem ${c.t}`;s=`Tik een ${c.c.toLowerCase()} vakje op je kaart`}
+   else if(r.pick==null){t=`${c.c}: noem ${c.t}`;s=[...nearCells(S.card)].some(i=>S.card[i].t===r.cat)?'🎯 Kies het ★-vakje: dat geeft BINGO!':`Tik een ${c.c.toLowerCase()} vakje op je kaart`}
+   else if(nearCells(S.card).has(r.pick)){t=`${c.c}: noem ${c.t}`;s='🎯 Goed = BINGO! Vul je antwoord in'}
    else{t=`${c.c}: noem ${c.t}`;s='Vul je antwoord in'}
   }else if(r.s==='revealed'){
    const x=r.res;
-   if(!x){t='Het nummer is onthuld';s=mine()&&S.turn.ready?'':'Wachten op de volgende ronde'}
+   if(!x){t='Het nummer is onthuld';s=mine()&&S.turn.ready?'':S.turn&&S.turn.post?'Kijk naar de tv 📺':'Wachten op de volgende ronde'}
    else if(x.ok){cls='good';t='Goed! ✓';s='Het was: '+x.truth}
    else if(x.none){cls='bad';t='Geen antwoord';s='Het was: '+x.truth}
    else{cls='bad';t='Helaas ✗';s=`Het was: ${x.truth}`}
@@ -356,13 +393,17 @@ function banner(){
   if(S.fresh===2){cls='win';t='🏆 VOLLE KAART! 🏆';s='Alle 25 vakjes vol!'}
   else if(S.fresh===1){cls='win';t='🎉 BINGO! 🎉';s=S.bingos>1?`Voor de ${S.bingos}e keer!`:'Je hebt een rij vol!'}
   else if(r.s==='revealed'&&mine()&&S.turn.ready&&r.res){s+=(s?' · ':'')+'Jij mag draaien!'}
+  else if(r.s==='revealed'&&S.turn&&S.turn.post&&r.res){s+=(s?' · ':'')+'kijk naar de tv 📺'}
  }
  {const g=$('#shg');if(g){const l=graceUntil-Date.now();g.textContent=l>0?`⏱ Nog ${Math.ceil(l/1000)}s! Stuur nu je antwoord in`:''}}
  b.className=cls;b.innerHTML=`<div class="t">${esc(t)}</div>${s?`<div class="s">${esc(s)}</div>`:''}`;
 }
+const LINES=(()=>{const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(c=>i*5+c),[0,1,2,3,4].map(r=>r*5+i))}L.push([0,6,12,18,24],[4,8,12,16,20]);return L})();
+function nearCells(card){const out=new Set();if(!card)return out;LINES.forEach(l=>{const m=l.filter(j=>!card[j].ok);if(m.length===1)out.add(m[0])});return out}
 function drawCard(){
  const c=$('#card');if(!S){c.innerHTML='';return}
  const r=S.round||{},open=r.s==='open'&&r.inRound;
+ const near=S.phase==='play'?nearCells(S.card):new Set();
  if(c.children.length!==25){c.innerHTML=Array.from({length:25},(_,i)=>`<div class="c" data-i="${i}"></div>`).join('')}
  S.card.forEach((x,i)=>{
   const el=c.children[i];
@@ -370,6 +411,7 @@ function drawCard(){
   if(x.ok)cls+=' ok';
   if(open&&!x.ok){if(x.t===r.cat){cls+=r.pick===i?' pk':(r.sub?'':' hl');if(r.sub&&r.pick!==i)cls+=' dim'}else cls+=' dim'}
   if(open&&r.pick===i&&r.sub)cls+=' pk';
+  if(near.has(i)){cls+=' nb';if(open&&x.t===r.cat&&!r.sub)cls+=' hot'}
   if(lastPop===i&&x.ok&&r.s==='revealed')cls+=' pop';
   if(el.className!==cls)el.className=cls;
  });
@@ -624,7 +666,7 @@ function beatSound(n){
   th(t,90,50,.6,.2);th(t+.19,80,45,.4,.22)}catch{}
 }
 function pingNow(){try{ws&&ws.readyState===1&&ws.send(JSON.stringify({t:'ping',c:Date.now()}))}catch{}}
-setInterval(()=>{if(remote)pingNow()},5000);
+
 function wantPos(){return mus.pos+(performance.now()-musAt)/1000+rtt/2000}
 function playMus(){
  if(!mus||!mus.url)return;
@@ -638,6 +680,14 @@ function onMusic(d){
  if(au.paused||au.ended){playMus();return}
  if(Math.abs(au.currentTime-wantPos())>.35)try{au.currentTime=wantPos()}catch{}
 }
+/* muziek op afstand staat stil? opnieuw proberen, desnoods herladen */
+let muLast=0,muBad=0;
+setInterval(()=>{
+ if(!remote||!mus||muted||!unlocked||document.hidden){muBad=0;return}
+ const t=au.currentTime,adv=!au.paused&&t-muLast>.3;muLast=t;
+ if(adv||(au.duration&&t>=au.duration-.5)){muBad=0;return}
+ muBad++;if(muBad===2)playMus();else if(muBad===4){au.src=mus.url;au.load();playMus()}else if(muBad>=7)muBad=0;
+},1000);
 let songT=0;
 function showSong(s){
  const el=$('#songcard');
@@ -713,11 +763,44 @@ function leaveGame(){
  closeMenu();$('#rc').value='';show('join');$('#joinmsg').textContent='Je hebt het spel verlaten. Vul een roomcode in om weer mee te doen.';
 }
 
+/* ---------- lijngrafiek: goede antwoorden per beurt (na een bingo, Wii Party-achtig) ---------- */
+function lineChartSvg(d,o){
+ o=o||{};const W=o.w||1600,H=o.h||820,L=o.l||70,R=o.r||250,T=24,B=56,pw=W-L-R,ph=H-T-B,me=o.me;
+ const N=d.r.length-1,mx=Math.max(3,...d.s.flatMap(x=>x.v.filter(v=>v!=null)));
+ const step=mx<=6?1:mx<=12?2:mx<=30?5:10,ymax=Math.ceil(mx/step)*step;
+ const X=i=>L+(N?i/N*pw:pw),Y=v=>T+ph-v/ymax*ph,e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let g='';
+ for(let v=0;v<=ymax;v+=step)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" class="cg${v?'':' c0'}"/><text x="${L-14}" y="${Y(v)}" class="cy">${v}</text>`;
+ const xs=Math.max(1,Math.ceil(N/12));
+ for(let i=0;i<=N;i+=xs)g+=`<text x="${X(i)}" y="${T+ph+34}" class="cx">${d.r[i]}</text>`;
+ g+=`<text x="${L+pw/2}" y="${H-4}" class="ct">beurt</text>`;
+ const S=d.s.map((x,k)=>{let p='',first=-1,last=-1;x.v.forEach((v,i)=>{if(v==null)return;if(first<0)first=i;last=i;p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});return{...x,k,p,last,end:last>=0?x.v[last]:0}}).filter(x=>x.p);
+ // eigen lijn en de koplopers bovenop
+ S.sort((a,b)=>(a.id===me)-(b.id===me)||a.end-b.end);
+ S.forEach((x,j)=>{g+=`<path d="${x.p}" pathLength="1" class="cl${x.id===me?' me':''}" style="stroke:${x.col};animation-delay:${.3+j*.04}s"/>`;
+  (x.b||[]).forEach(i=>{if(x.v[i]!=null)g+=`<text x="${X(i)}" y="${Y(x.v[i])-14}" class="cb">⭐</text>`})});
+ // labels aan het eind, uit elkaar geschoven zodat ze niet overlappen
+ const lab=S.slice().sort((a,b)=>b.end-a.end),max=o.labels||12,gap=o.gap||40;
+ const shown=lab.filter((x,i)=>i<max||x.id===me);let ys=shown.map(x=>Y(x.end));
+ for(let it=0;it<40;it++){for(let i=1;i<ys.length;i++)if(ys[i]-ys[i-1]<gap)ys[i]=ys[i-1]+gap;const over=ys.length?ys[ys.length-1]-(T+ph):0;if(over>0)ys=ys.map(y=>y-over);for(let i=ys.length-2;i>=0;i--)if(ys[i+1]-ys[i]<gap)ys[i]=ys[i+1]-gap;if(ys[0]>=T-6)break}
+ shown.forEach((x,i)=>{const ex=X(x.last),ey=Y(x.end),ly=ys[i],lx=L+pw+18;
+  g+=`<g class="cn${x.id===me?' me':''}" style="animation-delay:${3.3+i*.06}s"><circle cx="${ex}" cy="${ey}" r="7" fill="${x.col}"/><path d="M${ex+8} ${ey} L${lx-4} ${ly}" stroke="${x.col}" class="cc"/>`+
+   (x.img?`<clipPath id="cp${x.k}"><circle cx="${lx+16}" cy="${ly}" r="16"/></clipPath><image href="${x.img}" x="${lx}" y="${ly-16}" width="32" height="32" clip-path="url(#cp${x.k})"/>`:`<text x="${lx+16}" y="${ly}" class="ca">${e(x.av||'')}</text>`)+
+   `<text x="${lx+40}" y="${ly}" class="cv"><tspan style="fill:${x.col}">●</tspan> ${e(x.name)} <tspan class="cn2">${x.end}</tspan></text></g>`});
+ return `<svg viewBox="0 0 ${W} ${H}" class="lchart" role="img" aria-label="Goede antwoorden per beurt">${g}</svg>`;
+}
+function showChart(d){
+ let el=$('#chartov');if(!el){el=document.createElement('div');el.id='chartov';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on')}
+ clearTimeout(showChart.t);if(!d){el.classList.remove('on');return}
+ el.innerHTML=`<div class="co-in"><b>📈 Zo staat het ervoor</b><small>Goede antwoorden per beurt · jouw lijn is dik · ⭐ = bingo</small>${lineChartSvg(d,{w:720,h:900,l:44,r:200,me:myId,labels:8,gap:46})}<small>Tik om te sluiten</small></div>`;
+ el.classList.add('on');buzz([30,40,30]);showChart.t=setTimeout(()=>el.classList.remove('on'),16000);
+}
 /* ---------- feitjes na de onthulling ---------- */
 function showFacts(list){(list||[]).forEach((f,i)=>setTimeout(()=>{toast(f,3000);buzz([30,40,30])},3800+i*3200))}
 function drawStreak(){
  const e=$('#stk'),t=S&&S.st;if(!e)return;
- const txt=t?(t.fire?'🔥 '+t.streak:t.streak>=2?'×'+t.streak:''):'';
+ const txt=t?(t.fire?'🔥 '+t.streak:t.streak>=2?'×'+t.streak:t.cold>=3?'🥶 '+t.cold+'× mis':''):'';
+ const a=$('#av');if(a){a.classList.toggle('fire',!!t&&(t.fire||t.streak>=3));a.classList.toggle('cold',!!t&&!(t.fire||t.streak>=3)&&t.cold>=3)}
  e.textContent=txt;e.classList.toggle('on',!!txt);
 }
 

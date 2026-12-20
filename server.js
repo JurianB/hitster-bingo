@@ -90,7 +90,8 @@ server.on('upgrade',(req,sock)=>{
 
 /* ---------- kamers: server is alleen post (de tv beslist). Elke tv heeft een eigen kamer + roomcode ---------- */
 const rooms=new Map();             // code -> {code,tv,players:Map(id->{ws,name,connected,remote}),idle}
-const roster=(r,av)=>[...r.players].map(([id,p])=>({id,name:p.name,connected:p.connected,remote:!!p.remote,...(av&&p.av?{av:p.av}:{})}));
+const live=p=>p.connected&&!p.away;   // 'away': socket staat nog open, maar de telefoon is weg (scherm uit, andere app)
+const roster=(r,av)=>[...r.players].map(([id,p])=>({id,name:p.name,connected:live(p),remote:!!p.remote,...(av&&p.av?{av:p.av}:{})}));
 const cleanAv=v=>typeof v==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v.length<=24000:v.length>0&&v.length<=8&&!/[<>&"']/.test(v))?v:'';
 const toTV=(r,o)=>r.tv&&r.tv.send(o);
 function newCode(){let c;do{c=(!rooms.size&&FIRST.length===4)?FIRST:rnd()}while(rooms.has(c));return c}
@@ -131,10 +132,17 @@ function attach(ws,role,ip,want){
    if(!old&&r.players.size>=MAXP){ws.send({t:'full'});return ws.close()}
    if(old&&old.connected&&old.ws!==ws){old.ws.onclose=null;old.ws.send({t:'kicked',why:'elders'});old.ws.close()}
    const av=cleanAv(o.av)||(old&&old.av)||'';
-   r.players.set(id,{ws,name,connected:true,remote:!!o.remote,av});
+   r.players.set(id,{ws,name,connected:true,away:false,hb:!!o.hb,seen:Date.now(),remote:!!o.remote,av});
    ws.send({t:'welcome',id,tv:!!r.tv});
    toTV(r,{t:old?'rejoin':'join',id,name,av,players:roster(r)});
   }else if(id){
+   const me=r.players.get(id);
+   if(me&&me.ws===ws){
+    me.seen=Date.now();
+    if(o.t==='away'){if(!me.away){me.away=true;toTV(r,{t:'leave',id,players:roster(r)})}return}
+    if(me.away){me.away=false;toTV(r,{t:'rejoin',id,name:me.name,av:me.av,players:roster(r)})}   // weer terug: meteen melden
+    if(o.t==='back')return;
+   }
    if(o.t==='ping'){ws.send({t:'pong',c:o.c});return}
    if(o.t==='rename'){const p=r.players.get(id);if(p){p.name=String(o.name||'').slice(0,16)||p.name;toTV(r,{t:'roster',players:roster(r)})}}
    else if(o.t==='profile'){       // naam, avatar en woonkamer/op afstand wijzigen zonder opnieuw te verbinden
@@ -150,13 +158,21 @@ function attach(ws,role,ip,want){
    else toTV(r,{t:'msg',id,data:o});
   }
  };
- ws.onclose=()=>{const p=id&&r&&r.players.get(id);if(p&&p.ws===ws){p.connected=false;r.idle=Date.now();toTV(r,{t:'leave',id,players:roster(r)})}};
+ ws.onclose=()=>{const p=id&&r&&r.players.get(id);if(p&&p.ws===ws){const was=live(p);p.connected=false;p.away=false;r.idle=Date.now();if(was)toTV(r,{t:'leave',id,players:roster(r)})}};
 }
+/* offline vrijwel direct zien: telefoons sturen elke 2 s een hartslag; 5 s stil = weg */
+const AWAY_MS=5000;
+setInterval(()=>{
+ const now=Date.now();
+ for(const r of rooms.values())for(const [id,p] of r.players){
+  if(p.connected&&p.hb&&!p.away&&now-p.seen>AWAY_MS){p.away=true;toTV(r,{t:'leave',id,players:roster(r)})}
+ }
+},1000);
 setInterval(()=>{
  const all=[];for(const r of rooms.values()){r.tv&&all.push(r.tv);for(const p of r.players.values())p.connected&&all.push(p.ws)}
  for(const [c,r] of rooms)if(!r.tv&&![...r.players.values()].some(p=>p.connected)&&Date.now()-r.idle>6*3600e3)rooms.delete(c);
  for(const ws of all){if(!ws.alive){ws.end();continue}ws.alive=false;ws.ping()}
-},15000);
+},5000);
 
 server.listen(PORT,'0.0.0.0',()=>{
  const ips=lanIPs();

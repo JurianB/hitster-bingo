@@ -216,6 +216,7 @@ kbd{font:inherit;font-size:.7em;opacity:.6;border:1px solid #fff5;border-radius:
 <canvas id="fx"></canvas>
 
 <script src="/qr.js"></script>
+<script src="/fresh.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -868,18 +869,21 @@ async function prepMedley(){
 
 /* ---------- audio: twee decks voor een vloeiende overgang, plus stemfilter ---------- */
 let AC=null,analyser=null,master=null;
-function mkDeck(){
- const a=new Audio();a.crossOrigin='anonymous';a.preload='auto';
+// plain=true: directe weergave zonder Web Audio (zie geluidswaakhond)
+function mkDeck(plain){
+ const a=new Audio();if(!plain)a.crossOrigin='anonymous';a.preload='auto';
  const d={a,g:null,cut:null,dir:null,bass:null,mid:null};
+ a.addEventListener('error',deckErr(d));
  return d;
 }
-const decks=[mkDeck(),mkDeck()];let dk=0;
-decks.forEach(d=>d.a.addEventListener('error',()=>{
+// fout bij laden: sla dit fragment over (of herhaal het terugluisteren); ook voor de decks die de waakhond later maakt
+function deckErr(d){return()=>{
  if(rp&&decks[dk]===d){toast('⚠️ Dit fragment kon niet laden');const H=md.hist[rp.h];setTimeout(()=>{if(rp&&H&&rp.i<H.songs.length-1)replayStart(rp.h,rp.i+1);else replayStop()},600);return}
  const c=C();if(!c||!d.a.src)return;const s=c.songs.find(x=>x.u===d.a.src);if(!s)return;
  delete rcache[s.artist+'|'+s.title];LS.set('md_cache6',rcache);
  if(decks[dk]===d&&c.stage==='play'&&!paused){toast('⚠️ Dit fragment kon niet laden, door naar het volgende');setTimeout(skipFrag,800)}
-}));
+}}
+const decks=[mkDeck(),mkDeck()];let dk=0;
 function audioGraph(){
  if(AC)return;
  try{
@@ -929,12 +933,15 @@ function bestStart(en,dur,len){
 async function startDeck(song,fadeIn,len0){
  audioGraph();await acWake()
  dk=1-dk;const d=decks[dk];
+ loading++;gReset();
+ try{
  d.a.pause();d.a.src=song.u;setCut(d,song.kind==='orig');
  if(d.g)d.g.gain.value=0;else d.a.volume=0;
  await new Promise(r=>{let done=false;const ok=()=>{if(!done){done=true;r()}};d.a.addEventListener('canplay',ok,{once:true});setTimeout(ok,5000)});
  try{const dur=d.a.duration||30,len=len0||C()&&C().fl||md.cfg.frag;d.a.currentTime=bestStart(song.en,dur,len)}catch{}
  try{await d.a.play()}catch(e){needUnlock()}
- if(AC&&AC.state!=='running')needUnlock();
+ }finally{loading--;gQuiet=Date.now()+(fadeIn+1.5)*1000}
+ if(AC&&!direct&&AC.state!=='running')needUnlock();
  fade(d,1,fadeIn);sendMusic();
  return d;
 }
@@ -943,8 +950,56 @@ function stopAll(sec=.8){decks.forEach(d=>{fade(d,0,sec);setTimeout(()=>{if(!(mu
 function needUnlock(){$('#unlock').classList.add('on')}
 // de browser laat geen geluid toe zolang niemand op de tv heeft geklikt; wacht daar niet eeuwig op
 async function acWake(){if(AC&&AC.state!=='running')try{await Promise.race([AC.resume(),sleep(700)])}catch{}}
-setInterval(()=>{if(AC&&AC.state!=='running'&&musicOn()&&!paused&&!decks[dk].a.paused)needUnlock()},1000);
+setInterval(()=>{if(!direct&&AC&&AC.state!=='running'&&musicOn()&&!paused&&!decks[dk].a.paused)needUnlock()},1000);
 $('#unlock').onclick=()=>{$('#unlock').classList.remove('on');audioGraph();AC&&AC.resume();const d=decks[dk];if(musicOn()&&d.a.src)d.a.play().catch(()=>{})};
+
+/* ---------- geluidswaakhond: merkt stilte en herstelt zichzelf ----------
+ trap 1: AudioContext hervatten / element opnieuw starten; trap 2: bron herladen;
+ trap 3: als het element wel loopt maar de Web Audio-route stil is: directe weergave (zonder graph);
+ daarna (of bij te veel wachttijd) het fragment overslaan. Zonder klik blijft het overlay (needUnlock) de enige uitweg. */
+let direct=false,loading=0,gQuiet=0,gSince=0,gStep=0,gStepAt=0,gExt=0,gIncident=false,gT=-1,gNow=Date.now();
+const gBuf=new Float32Array(512);
+function gRms(){analyser.getFloatTimeDomainData(gBuf);let s=0;for(const v of gBuf)s+=v*v;return Math.sqrt(s/gBuf.length)}
+// reset per nieuw fragment of terugluisterlied
+function gReset(){gSince=0;gStep=0;gStepAt=0;gExt=0;gIncident=false}
+// de tijd dat het geluid stilvalt telt niet mee in de 25 s van het fragment (max 15 s)
+function gExtend(ms){if(gExt>=15000)return;gExt+=ms;if(rp)rp.until+=ms;else{const c=C();if(c&&c.stage==='play')c.until+=ms}}
+function gReload(d){const a=d.a,t=a.currentTime,s=a.src;if(!s)return;a.src=s;a.addEventListener('loadedmetadata',()=>{try{a.currentTime=t}catch{}},{once:true});a.play().catch(()=>{})}
+// directe modus: nieuwe losse Audio-elementen zonder crossOrigin en zonder graph, de stand wordt overgenomen
+function gDirect(){
+ const cur=decks[dk],src=cur.a.src,t=cur.a.currentTime,vol=cur.a.volume;
+ direct=true;decks.forEach((d,i)=>{d.a.pause();decks[i]=mkDeck(true)});
+ const n=decks[dk];n.a.volume=vol;n.a.src=src;n.a.addEventListener('loadedmetadata',()=>{try{n.a.currentTime=t}catch{}},{once:true});n.a.play().catch(()=>{});
+}
+// laatste redmiddel: sla het fragment (of het terugluislied) over
+function gSkip(){
+ console.warn('[geluid]','geen geluid na herstelpogingen, sla over');
+ toast('⚠️ Geen geluid bij dit fragment, door naar het volgende');gReset();
+ if(rp){const H=md.hist[rp.h];if(H&&rp.i<H.songs.length-1)replayStart(rp.h,rp.i+1);else replayStop()}
+ else skipFrag();
+}
+function guardTick(){
+ const d=decks[dk],a=d.a,now=Date.now(),dt=now-gNow,adv=Math.abs(a.currentTime-gT)>.01;
+ gT=a.currentTime;gNow=now;
+ if(!musicOn()||paused||loading||now<gQuiet||!a.src){gSince=0;return}
+ if(!direct&&AC&&AC.state!=='running'){AC.resume().catch(()=>{});needUnlock();gExtend(dt);return}   // wacht op een klik, geen stappen en geen overslaan
+ const silent=!direct&&!!d.g&&!!analyser&&d.g.gain.value>.5&&gRms()<.001;
+ const bad=a.paused||!adv||silent;
+ if(!bad){if(gIncident){toast('🔊 Geluid is terug');gIncident=false}gSince=0;gStep=0;return}
+ if(!gSince)gSince=now;
+ gExtend(dt);
+ if(now-gSince<1500||now<gStepAt)return;
+ if(!gIncident){gIncident=true;toast('🔁 Geen geluid, ik probeer het opnieuw…')}
+ const why=a.paused?'element gepauzeerd':!adv?'tijd loopt niet door':'analyser is stil';
+ if(gExt>=15000||gStep>=3){gSkip();return}
+ console.warn('[geluid]',why,'stap',gStep);
+ gStepAt=now+2000;
+ if(gStep===0){gStep=1;AC&&AC.resume().catch(()=>{});if(a.paused)a.play().catch(()=>{});return}
+ if(gStep===1){gStep=2;gReload(d);return}
+ if(gStep===2&&!direct&&d.g&&adv&&silent){gStep=3;gDirect();return}
+ gSkip();
+}
+setInterval(guardTick,450);
 
 /* ---------- verloop van een medley ---------- */
 let paused=false,busy=false;
@@ -1108,7 +1163,8 @@ function sendMusic(stop){
 setInterval(()=>{if(musicOn()&&(rp||!paused))sendMusic()},5000);
 
 /* ---------- verbinding ---------- */
-let ws=null,wsOk=false,roomCode='';
+let ws=null,wsOk=false,roomCode='',staleDone=false,staleWait=false;
+FRESH.watch(()=>md.order.some(id=>P(id)&&P(id).conn));
 const wantRoom=()=>{const q=(new URLSearchParams(location.search).get('room')||'').toUpperCase();return q==='NEW'?'':(q||LS.get('tv_room','')||'')};
 function connect(){
  ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=tv&key=${encodeURIComponent(new URLSearchParams(location.search).get('key')||'')}&room=${encodeURIComponent(wantRoom())}`);
@@ -1124,7 +1180,9 @@ function ensureP(id,name){
  if(name)p.name=name;p.conn=true;return p;
 }
 function onServer(m){
- if(m.t==='room'){roomCode=m.code;LS.set('tv_room',m.code);renderLobby();renderTop();return}
+ if(m.t==='room'){roomCode=m.code;LS.set('tv_room',m.code);renderLobby();renderTop();if(FRESH.stale&&!staleDone){staleDone=staleWait=true;wsSend({t:'reset'})}return}
+ if(m.t==='roster'&&staleWait){if(!m.players.length)staleWait=false;return}
+ if(m.t!=='roster')FRESH.touch();
  if(m.t==='replaced'){stopAll();document.body.innerHTML='<h1 style="padding:2rem">Dit tv-scherm is overgenomen door een ander venster.</h1>';return}
  if(m.t==='roster'){
   const on=new Set(m.players.filter(x=>x.connected).map(x=>x.id));
@@ -1315,7 +1373,7 @@ function drawOrgan(t){
  if(og.style.display==='none'||!og.offsetParent)return;
  const W=og.width,H=og.height;ox.clearRect(0,0,W,H);
  const c=C(),playing=c&&c.stage==='play'&&!paused;
- let lv=null;if(analyser&&playing){analyser.getByteFrequencyData(fbuf);lv=fbuf}
+ let lv=null;if(analyser&&!direct&&playing){analyser.getByteFrequencyData(fbuf);lv=fbuf}
  const N=23,mid=(N-1)/2,pw=W/(N+6),base=H*.72;
  for(let i=0;i<N;i++){
   const d=Math.abs(i-mid)/mid,hBase=(1-d*.62)*base*.92;
