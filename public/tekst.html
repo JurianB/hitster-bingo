@@ -44,7 +44,23 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 .gap.live{animation:gapb 1s ease-in-out infinite alternate}
 @keyframes gapb{to{background:#ffc65c30}}
 .gap.ok{border-color:var(--g);color:var(--g);animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
-#ytBox{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
+.gap b{font-weight:inherit;display:inline-block}
+.gap.ok b{animation:letter .55s cubic-bezier(.2,1.7,.4,1) var(--d,0ms) both}
+@keyframes letter{from{opacity:0;transform:translateY(-.6em) scale(.4)}}
+.gap .hl{animation:drop .6s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-1em) scale(1.8)}}
+.gap.ok{box-shadow:0 0 2.4rem #4fdc8f55}
+#stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);font-size:12vh;font-weight:900;color:var(--acc);letter-spacing:.02em;text-shadow:0 .4rem 2rem #000a;opacity:0;pointer-events:none;z-index:3;white-space:nowrap}
+#stage::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 70%,#ffb54755,transparent 65%);opacity:0;pointer-events:none}
+#stage.stopfx::after{animation:flash .9s ease-out}
+#stage.stopfx #stamp{animation:stamp 1.3s cubic-bezier(.2,1.6,.4,1)}
+#stage.stopfx .ll.cur .gap{animation:gapHit .8s cubic-bezier(.2,1.8,.4,1)}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.9)}}
+@keyframes gapHit{0%{transform:scale(1)}30%{transform:scale(1.25)}100%{transform:scale(1)}}
+#cnt.hot{color:var(--acc)}
+.row.gain{animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+#ytBox,#ytChk{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
 /* onderbalk */
 #foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2vw;min-width:0}
 #msg{font-size:3vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -82,6 +98,18 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 .chip .avi{width:1.5em;height:1.5em;border-radius:50%;object-fit:cover}
 .lob-btns{display:flex;flex-wrap:wrap;gap:.6rem}
 .big{font-size:2.6vh;padding:1.4vh 2vw}
+/* klaarzetten */
+#setup{position:fixed;inset:0;z-index:44;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3.4vh;background:var(--themeBg,#0d1022)}
+#setup.on{display:flex;animation:fadeIn .5s ease both}
+#setup h1{margin:0;font-size:6vh;font-weight:900;letter-spacing:-.01em}
+#setup p{margin:0;font-size:2.6vh;color:var(--mut);font-weight:700}
+#setup .eq{--h:14vh}
+#sdots{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4vh;max-width:70vw}
+#sdots i{width:4.4vh;height:4.4vh;border-radius:50%;border:.25vh solid #ffffff2a;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:2.2vh;color:#1d1208;transition:background .4s,border-color .4s}
+#sdots i.ok{background:var(--warm);border-color:transparent;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+#sdots i.now{border-color:var(--acc2);animation:breathe 1s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.18);opacity:.6}}
+@keyframes fadeIn{from{opacity:0}}
 /* einde */
 #endov{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:var(--themeBg,#0d1022)}
 #endov.on{display:flex}
@@ -121,6 +149,7 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
    <div id="lyric"></div>
    <div id="foot"><div id="msg">&nbsp;</div><div id="cnt">&nbsp;</div></div>
    <div id="bar"><i></i></div>
+   <div id="stamp">✋ STOP!</div>
   </section>
   <aside id="board"><h3>Stand</h3><div id="rows"></div></aside>
  </div>
@@ -148,10 +177,13 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
     <button id="lobMedley">🎹 Medley-quiz</button>
     <button id="lobFs">⛶ Volledig scherm</button>
    </div>
+   <div class="mut" id="lobPrep">&nbsp;</div>
    <div class="mut">Telefoons die al in de bingo of medley zaten, schakelen vanzelf mee.</div>
   </div>
  </div>
 </div>
+
+<div id="setup"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Spel klaarzetten…</h1><div id="sdots"></div><p id="smsg">Elk nummer wordt even getest, zodat het straks meteen speelt</p></div>
 
 <div id="endov"><h1>🏁 Eindstand</h1><div class="pod" id="pod"></div><div id="endBtns"><button class="pri big" id="eAgain">↺ Nog een keer</button><button class="big" id="eBingo">🎡 Naar de bingo</button></div></div>
 
@@ -171,7 +203,7 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 <div id="toasts"></div>
 <div id="unlock">🔇 De browser houdt het geluid tegen: klik hier of druk op een toets</div>
 <canvas id="fx"></canvas>
-<div id="ytBox"><div id="yt"></div></div>
+<div id="ytBox"></div><div id="ytChk"></div>
 
 <script src="/qr.js"></script>
 <script src="/fresh.js"></script>
@@ -297,7 +329,7 @@ const keyOf=s=>s.artist+'|'+s.title;
 
 /* ---------- spelstatus ---------- */
 let tk=LS.get('tk_live',null)||{};
-tk.players=tk.players||{};tk.order=tk.order||[];tk.phase=tk.phase||'lobby';tk.cfg={count:10,time:20,...(tk.cfg||{})};tk.no=tk.no||0;tk.cur=tk.cur||null;tk.nextIdx=tk.nextIdx||tk.order.length;
+tk.players=tk.players||{};tk.order=tk.order||[];tk.phase=tk.phase||'lobby';tk.cfg={count:10,time:20,...(tk.cfg||{})};tk.no=tk.no||0;tk.cur=tk.cur||null;tk.plan=tk.plan||[];tk.nextIdx=tk.nextIdx||tk.order.length;
 Object.values(tk.players).forEach(p=>p.conn=false);
 const save=()=>LS.set('tk_live',tk);
 const P=id=>tk.players[id];
@@ -357,7 +389,8 @@ async function previewOf(s){
  const r=L.find(ok)||null;return r?{u:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','400x400')}:null;
 }
 /* ---------- getimede songtekst (lrclib): regels met starttijd, soms per woord ---------- */
-const SYNC_OFFSET=0;     // seconden; zet op bv. 0.3 als de muziek structureel iets te laat stopt (te veel van het woord hoorbaar)
+const SYNC_OFFSET=.1;    // seconden extra marge; verhoog (bv. 0.3) als je nog vaak een stukje van het woord hoort
+const STOP_WORD=.3,STOP_LINE=.35;   // zoveel eerder stoppen dan het woord (tijd per woord) of de regel (alleen regeltijd)
 function parseSynced(txt){
  const out=[];
  for(const raw of String(txt||'').split('\n')){const m=raw.match(/^\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]\s*(.*)$/);if(m)out.push({t:+m[1]*60+ +m[2]+(m[3]?+('0.'+m[3]):0),text:m[4].trim()})}
@@ -384,8 +417,11 @@ async function syncedOf(id){
   const wl=parseWordFile(d.lyricsfile);
   if(wl){   // alleen gebruiken als de woordtijden kloppen met de regeltijden van hetzelfde record
    const by={};lines.forEach(l=>{const k=norm(l.text);if(k&&!(k in by))by[k]=l.t});
-   const dif=wl.map(l=>by[norm(l.text)]).map((t,i)=>t==null?null:Math.abs(t-wl[i].t)).filter(x=>x!=null).sort((a,b)=>a-b);
+   const sd=wl.map(l=>by[norm(l.text)]==null?null:l.t-by[norm(l.text)]).filter(x=>x!=null);
+   const dif=sd.map(Math.abs).sort((a,b)=>a-b),med=sd.slice().sort((a,b)=>a-b)[sd.length>>1];
    if(dif.length>=5&&dif[dif.length>>1]<.6){
+    // lopen de woordtijden later dan de regeltijden, neem dan de vroegste: liever te vroeg stoppen dan een half woord
+    if(med>0)wl.forEach(l=>{l.t-=med;l.words.forEach(w=>w.t-=med)});
     const out=[];   // pauzes (lege regels) uit de gewone tekst behouden
     lines.forEach(l=>{if(!l.text)out.push(l)});wl.forEach(l=>out.push(l));return out.sort((a,b)=>a.t-b.t);
    }
@@ -414,14 +450,17 @@ function pickSynced(L,s){
    if(j>0)seen.add(normW(coreOf(toks[j-1].raw.trim())));
    if(n.length<4||STOP.has(n)||/\d/.test(n)||block.has(n)||seen.has(n))return;
    if(/-/.test(core)&&core.split('-').some(x=>{const q=normW(x);return q.length<3||STOP.has(q)}))return;   // geen 'na-na-na' of 'oh-oh'
-   let wt,unc;
-   if(tk.t!=null){wt=tk.t;unc=.05}
-   else{const frac=bf.length/l.text.length;if(frac>0&&span>9)return;const sp=Math.min(span,l.text.length*.075+.9);wt=l.t+frac*sp*.92;unc=frac*sp*.3}
-   const stopAt=wt-SYNC_OFFSET-(tk.t!=null?.12:.18+unc*.6);
+   // met tijd per woord: vlak vóór dat woord. Alleen regeltijden: vóór de regel begint (dan klopt het altijd);
+   // de paar woorden vóór het gat staan dan al wel in beeld, maar zijn nog niet gezongen
+   const wordT=tk.t!=null;
+   if(!wordT&&bf.length>24)return;
+   const wt=wordT?tk.t:l.t;
+   const stopAt=wt-SYNC_OFFSET-(wordT?STOP_WORD:STOP_LINE);
+   if(wordT&&j>0&&toks[j-1].t!=null&&wt-toks[j-1].t<.12)return;   // te snel achter elkaar gezongen: niet netjes te knippen
    if(stopAt-startAt<8||stopAt-startAt>28)return;
    const last=j===toks.length-1||toks.slice(j+1).every(x=>!coreOf(x.raw.trim()));
    c.push({i,k,before:bf.trimEnd(),word:core,wt,stopAt,startAt,
-    score:Math.min(n.length,9)*.8+(last?2.5:0)+(j>=2?1:0)-unc*4+((cnt[norm(l.text)]||0)>1?1:0)+(tk.t!=null?1.5:0)+Math.random()*2.5});
+    score:Math.min(n.length,9)*.8+(last&&wordT?2.5:0)+(j>=2&&wordT?1:0)+((cnt[norm(l.text)]||0)>1?1:0)+(wordT?3:0)+Math.random()*2.5});
   });
  }
  c.sort((a,b)=>b.score-a.score);
@@ -429,47 +468,83 @@ function pickSynced(L,s){
  const ly=L.slice(p.k,p.i+9).map(l=>[+l.t.toFixed(2),l.text]);
  return{prev:L[p.i-1].text||'',before:p.before,word:p.word,stopAt:+p.stopAt.toFixed(2),startAt:+p.startAt.toFixed(2),wordT:+p.wt.toFixed(2),ly,li:p.i-p.k};
 }
-async function prepRound(){
- for(let tries=0;tries<12;tries++){
-  let pool=SONGS.filter(s=>!used.includes(keyOf(s)));if(pool.length<3){used=[];pool=SONGS.slice()}
-  const pref=pool.filter(s=>s.yt&&s.lrc);if(pref.length&&!ytDead)pool=pref;   // liefst nummers die precies kunnen stoppen
-  const s=pool[Math.random()*pool.length|0];used.push(keyOf(s));LS.set('tk_used',used);
-  const base={artist:s.artist,title:s.title};
-  if(s.yt&&s.lrc&&!ytDead){
-   const [L,pv]=await Promise.all([syncedOf(s.lrc),previewOf(s)]);
-   const pick=L&&pickSynced(L,s);
-   if(pick)return{...base,mode:'yt',yt:s.yt,u:pv?pv.u:'',art:pv&&pv.art?pv.art:`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`,...pick};
-  }
-  const [ly,pv]=await Promise.all([lyricsOf(s),previewOf(s)]);
-  const pick=ly&&pickLine(ly);
-  if(pick&&pv)return{...base,mode:'it',u:pv.u,art:pv.art,prev:pick.prev,before:pick.before,word:pick.word};
+// één ronde voorbereiden voor nummer s (null als er geen goede zin/muziek is)
+async function prepSong(s){
+ const base={artist:s.artist,title:s.title};
+ if(s.yt&&s.lrc&&!ytDead&&!badYt(s.yt)){
+  const [L,pv]=await Promise.all([syncedOf(s.lrc),previewOf(s)]);
+  const pick=L&&pickSynced(L,s);
+  if(pick)return{...base,mode:'yt',yt:s.yt,u:pv?pv.u:'',art:pv&&pv.art?pv.art:`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`,...pick};
+  if(ytDead||!pv)return null;
  }
+ const [ly,pv]=await Promise.all([lyricsOf(s),previewOf(s)]);
+ const pick=ly&&pickLine(ly);
+ if(pick&&pv)return{...base,mode:'it',u:pv.u,art:pv.art,prev:pick.prev,before:pick.before,word:pick.word};
  return null;
 }
-
+function nextSong(){
+ const taken=new Set([...used,...tk.plan.map(r=>r.artist+'|'+r.title)]);
+ let pool=SONGS.filter(s=>!taken.has(keyOf(s)));
+ if(pool.length<3){used=[];LS.set('tk_used',used);pool=SONGS.filter(s=>!tk.plan.some(r=>r.artist===s.artist&&r.title===s.title))}
+ const good=pool.filter(s=>s.yt&&s.lrc&&!badYt(s.yt));if(good.length&&!ytDead)pool=good;   // liefst nummers die precies kunnen stoppen
+ return pool[Math.random()*pool.length|0];
+}
+async function prepRound(){            // los (als de voorbereide lijst op is)
+ for(let tries=0;tries<12;tries++){const s=nextSong();used.push(keyOf(s));LS.set('tk_used',used);const r=await prepSong(s);if(r)return r}
+ return null;
+}
+/* ---------- het hele spel vooraf klaarzetten: elk nummer echt getest ---------- */
+const bad=LS.get('tk_bad',{});            // video's die niet (meer) afspelen: een week overslaan
+const badYt=id=>bad[id]&&Date.now()-bad[id]<7*864e5;
+function markBad(id){bad[id]=Date.now();LS.set('tk_bad',bad)}
+const planWant=()=>Math.max(0,tk.cfg.count-(tk.phase==='play'?tk.no:0))+1;   // +1 reserve
+let planP=null,planGen=0,planTried=0;
+function ensurePlan(){
+ if(planP)return planP;
+ const g=planGen;
+ planP=(async()=>{
+  let miss=0;
+  while(g===planGen&&tk.plan.length<planWant()&&miss<25){
+   const s=nextSong();if(!s)break;used.push(keyOf(s));LS.set('tk_used',used);planTried++;
+   const r=await prepSong(s);
+   let ok=!!r;
+   if(ok&&r.mode==='yt'){const v=await YTC.check(r.yt,r.startAt);ok=v!==false;if(v===false&&window.YT&&YT.Player)markBad(r.yt)}
+   if(g!==planGen)return;
+   if(!ok){miss++;await sleep(300);continue}
+   tk.plan.push(r);save();renderSetup();renderLobby();pushAll();
+  }
+ })().finally(()=>{if(g===planGen)planP=null});
+ return planP;
+}
+function resetPlan(){planGen++;planP=null;tk.plan=[];save()}
 /* ---------- YouTube-speler (onzichtbaar; geeft de echte, volledige opname zodat de tijden kloppen) ---------- */
 let ytDead=false,ytFails=0;    // youtube niet bereikbaar: dan alleen nog het iTunes-fragment
-const YTP=(()=>{
- let ready=null,pl=null,st=-1,cur='',errCb=null,playCb=null,raw=-1,anc={v:0,at:0};
- const api=()=>ready||(ready=new Promise((res,rej)=>{
-  if(window.YT&&YT.Player)return res();
-  window.onYouTubeIframeAPIReady=()=>res();
-  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ready=null;rej(new Error('yt'))};document.head.appendChild(s);
-  setTimeout(()=>{if(!(window.YT&&YT.Player)){ready=null;rej(new Error('yt timeout'))}},12000);
- }));
+let ytReady=null;
+const ytApi=()=>ytReady||(ytReady=new Promise((res,rej)=>{
+ if(window.YT&&YT.Player)return res();
+ window.onYouTubeIframeAPIReady=()=>res();
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=null;rej(new Error('yt'))};document.head.appendChild(s);
+ setTimeout(()=>{if(!(window.YT&&YT.Player)){ytReady=null;rej(new Error('yt timeout'))}},12000);
+}));
+// box: id van de container; main: de speler die je hoort (de andere is de stille tester)
+function mkYT(box,main){
+ let pl=null,st=-1,cur='',errCb=null,playCb=null,raw=-1,anc={v:0,at:0};
+ const api=ytApi;
  let plP=null;   // één speler, ook als warm() en start() tegelijk vragen
- const player=()=>plP||(plP=api().then(()=>new Promise((res,rej)=>{const to=setTimeout(()=>{plP=null;rej(new Error('yt ready'))},15000);$('#ytBox').innerHTML='<div id="yt"></div>';const p=new YT.Player('yt',{width:200,height:200,
+ const player=()=>plP||(plP=api().then(()=>new Promise((res,rej)=>{const to=setTimeout(()=>{plP=null;rej(new Error('yt ready'))},15000);$('#'+box).innerHTML=`<div id="${box}P"></div>`;const p=new YT.Player(box+'P',{width:200,height:200,
   playerVars:{controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3,modestbranding:1,origin:location.origin},
-  events:{onReady:()=>{clearTimeout(to);pl=p;res(p)},onStateChange:e=>{st=e.data;raw=-1;if(st===1&&playCb)playCb();sendMusic()},onError:e=>{if(errCb)errCb(e.data)}}})})).catch(e=>{plP=null;throw e}));
+  events:{onReady:()=>{clearTimeout(to);pl=p;res(p)},onStateChange:e=>{st=e.data;raw=-1;if(st===1&&playCb)playCb();if(main)sendMusic()},onError:e=>{if(errCb)errCb(e.data)}}})})).catch(e=>{plP=null;throw e}));
  return{
   warm(){player().catch(()=>{})},
   has:id=>!!pl&&cur===id,
   // start op positie t; true zodra hij echt speelt, false bij een fout of als hij niet op gang komt
-  async start(id,t){
+  async start(id,t,muted){
    let p;try{p=await player()}catch(e){if(++ytFails>=2)ytDead=true;return false}
    return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);errCb=playCb=null;res(v)};
-    errCb=()=>{cur='';fin(false)};playCb=()=>fin(true);const to=setTimeout(()=>fin(st===1),10000);
-    try{p.unMute();p.setVolume(100);if(cur===id){p.seekTo(t,true);p.playVideo()}else{cur=id;p.loadVideoById({videoId:id,startSeconds:t})}}catch(e){fin(false)}
+    // true = speelt; false = fout (video kapot/geblokkeerd); 'blocked' = de browser wil eerst een klik
+    errCb=()=>{cur='';fin(false)};playCb=()=>fin(true);
+    let to=setTimeout(function tmo(){if(st===3||st===-1&&!tmo.x){tmo.x=1;to=setTimeout(tmo,8000);return}fin(st===1?true:(st===5||st===-1||st===2)?'blocked':false)},12000);
+    try{if(muted)p.mute();else{p.unMute();p.setVolume(100)}if(cur===id){p.seekTo(t,true);p.playVideo()}else{cur=id;p.loadVideoById({videoId:id,startSeconds:t})}}catch(e){fin(false)}
    });
   },
   play(){try{pl&&pl.playVideo()}catch(e){}},
@@ -480,10 +555,17 @@ const YTP=(()=>{
   // de speler meldt de tijd maar een paar keer per seconde: tussendoor zelf doortellen
   time(){if(!pl)return 0;let v=0;try{v=pl.getCurrentTime()||0}catch(e){}const now=performance.now();
    if(v!==raw){raw=v;anc={v,at:now}}return st===1?anc.v+(now-anc.at)/1000:v},
+  // stille test: speelt de video echt af, op de goede plek (geen reclame of blokkade)?
+  async check(id,t){
+   const ok=await this.start(id,t,true);
+   if(ok!==true){this.pause();return ok==='blocked'?null:false}
+   await sleep(1200);const v=this.time();this.pause();
+   return v>t-1&&v<t+4;
+  },
  };
-})();
-let nextP=null;
-const warm=()=>{if(!nextP)nextP=prepRound()};
+}
+const YTP=mkYT('ytBox',true),YTC=mkYT('ytChk',false);
+const warm=()=>{ensurePlan()};
 
 /* ---------- geluid ---------- */
 const au=new Audio();au.preload='auto';
@@ -495,7 +577,7 @@ async function playFrom(url,pos){
  sendMusic();
 }
 function stopMusic(sec=1.2){fade(0,sec,()=>{au.pause();sendMusic(true)})}
-$('#unlock').onclick=()=>{$('#unlock').classList.remove('on');const c=C();if(c&&(c.stage==='listen'||c.stage==='reveal')){if(c.mode==='yt')YTP.play();else au.play().catch(()=>{})}};
+$('#unlock').onclick=()=>{$('#unlock').classList.remove('on');const c=C();if(c&&isYt(c)&&['prep','listen','reveal'].includes(c.stage))YTP.play();else if(c&&(c.stage==='listen'||c.stage==='reveal'))au.play().catch(()=>{})};
 function sendMusic(stop){
  // spelers op afstand: bij een YouTube-ronde krijgen ze het iTunes-fragment (een telefoon kan YouTube niet synchroon afspelen)
  const c=C(),yt=c&&c.mode==='yt';
@@ -519,7 +601,8 @@ function setStage(st,ms){const c=C();c.stage=st;c.t0=Date.now();c.until=ms?Date.
 async function nextRound(){
  if(tk.no>=tk.cfg.count){endGame();return}
  tk.no++;tk.cur={no:tk.no,stage:'prep',got:{},tries:{},gain:{},first:null,ans:{}};save();render();pushAll();
- const r=await (nextP||prepRound());nextP=null;
+ let r=tk.plan.shift()||null;save();ensurePlan();
+ if(!r)r=await prepRound();
  if(tk.phase!=='play'||!C()||C().no!==tk.no)return;
  if(!r){toast('⚠ Geen nummers gevonden (internet?). Ik probeer het zo opnieuw.','info');tk.no--;tk.cur=null;save();setTimeout(()=>{if(tk.phase==='play')nextRound()},5000);return}
  Object.assign(tk.cur,r);
@@ -529,16 +612,26 @@ async function startListen(){
  const c=C();if(!c)return;
  if(isYt(c)){
   c.stage='prep';save();render();
-  const ok=await YTP.start(c.yt,c.startAt);
+  let ok=await YTP.start(c.yt,c.startAt);
   if(tk.phase!=='play'||C()!==c)return;
-  if(!ok){YTP.pause();if(c.u&&c.before){c.mode='it';toast('YouTube speelt niet af: ik gebruik het korte fragment','info')}else{tk.no--;tk.cur=null;save();nextRound();return}}
+  if(ok==='blocked'){                                   // automatisch afspelen tegengehouden: wachten op één klik/toets
+   $('#unlock').classList.add('on');const t0=Date.now();
+   while(!YTP.playing()&&Date.now()-t0<120000&&tk.phase==='play'&&C()===c)await sleep(200);
+   if(tk.phase!=='play'||C()!==c)return;
+   if(YTP.playing()){$('#unlock').classList.remove('on');YTP.seek(c.startAt);ok=true}else ok=false;
+  }
+  if(!ok){
+   YTP.pause();
+   if(!ytDead){markBad(c.yt);toast('Deze video speelt niet af: ik neem het volgende nummer','info');tk.no--;tk.cur=null;save();nextRound();return}
+   if(c.u&&c.before){c.mode='it';toast('YouTube speelt niet af: ik gebruik het korte fragment','info')}else{tk.no--;tk.cur=null;save();nextRound();return}
+  }
   else{c.listenT0=Date.now();setStage('listen',(c.stopAt-c.startAt)*1000+20000);sendMusic();return}   // stoppen gebeurt op de tijd van de speler (zie tickUI)
  }
  setStage('listen',LISTEN*1000);playFrom(c.u,0);
 }
 function advance(){
  const c=C();if(!c||tk.phase!=='play'||paused)return;
- if(c.stage==='listen'){if(isYt(c)){YTP.pause();sendMusic(true);setTimeout(stopSound,120)}else{stopMusic(.9);stopSound()}c.hintAt=Date.now()+tk.cfg.time*500;setStage('gap',tk.cfg.time*1000);warm();return}
+ if(c.stage==='listen'){if(isYt(c)){YTP.pause();sendMusic(true);setTimeout(stopSound,120)}else{stopMusic(.9);stopSound()}stopFx();c.hintAt=Date.now()+tk.cfg.time*500;setStage('gap',tk.cfg.time*1000);warm();return}
  if(c.stage==='gap'){reveal();return}
  if(c.stage==='reveal'){if(isYt(c))ytFadeOut();else stopMusic(.8);nextRound();return}
 }
@@ -554,6 +647,10 @@ function reveal(){
  }
  setStage('reveal',REVEAL*1000);
  playFrom(c.u,Math.min(18,(au.currentTime||LISTEN)));          // muziek gaat verder waar hij stopte
+}
+// het moment dat de muziek stopt: korte flits, 'STOP'-stempel en het gat springt eruit
+function stopFx(){
+ const st=$('#stage');st.classList.remove('stopfx');void st.offsetWidth;st.classList.add('stopfx');setTimeout(()=>st.classList.remove('stopfx'),1400);
 }
 function ytFadeOut(){let v=100;const t=setInterval(()=>{v-=12;YTP.vol(Math.max(0,v));if(v<=0){clearInterval(t);YTP.pause();YTP.vol(100)}},60)}
 function skip(){
@@ -578,12 +675,39 @@ function startGame(){
  const n=tk.order.filter(id=>P(id).conn).length;if(!n){toast('Wacht op spelers','info');return}
  FRESH.started();sctx();
  au.play().catch(()=>{});au.pause();YTP.warm();               // geluid ontgrendelen met deze klik
- paused=false;tk.phase='play';tk.no=0;tk.cur=null;tk.order.forEach(id=>{const p=P(id);p.score=0;p.got=0});joinOpen=false;save();renderLobby();nextRound();
+ paused=false;tk.phase='play';tk.no=0;tk.cur=null;tk.order.forEach(id=>{const p=P(id);p.score=0;p.got=0});joinOpen=false;save();renderLobby();runSetup();
 }
-function endGame(){tk.phase='end';tk.cur=null;stopMusic(1);YTP.pause();save();render();renderLobby();pushAll();fanfare()}
+// eerst alle nummers klaar (en getest), dan pas beginnen; duurt het te lang, dan beginnen met wat er is
+let setupT=0;
+function runSetup(){
+ clearInterval(setupT);
+ const enough=()=>tk.plan.length>=tk.cfg.count;
+ if(enough()){tk.setup=false;save();nextRound();return}
+ tk.setup=true;save();render();renderSetup();pushAll();ensurePlan();
+ const t0=Date.now();
+ setupT=setInterval(()=>{
+  if(tk.phase!=='play'){clearInterval(setupT);tk.setup=false;save();renderSetup();return}
+  if(!planP&&!enough())ensurePlan();
+  if(enough()||(Date.now()-t0>75000&&tk.plan.length>=2)){
+   clearInterval(setupT);tk.setup=false;save();renderSetup();
+   if(!enough())toast(`▶ We beginnen alvast: ${tk.plan.length} nummers klaar, de rest volgt`,'info');
+   nextRound();
+  }
+ },400);
+}
+function renderSetup(){
+ const on=!!tk.setup&&tk.phase==='play',el=$('#setup');el.classList.toggle('on',on);
+ setT('#lobPrep',tk.phase==='lobby'?(tk.plan.length>=tk.cfg.count?`✅ Alle ${tk.cfg.count} nummers staan klaar`:`🎛 Nummers klaarzetten en testen: ${Math.min(tk.plan.length,tk.cfg.count)} van ${tk.cfg.count}`):'\u00a0');
+ if(!on)return;
+ const n=tk.cfg.count,k=Math.min(tk.plan.length,n);
+ const h=Array.from({length:n},(_,i)=>`<i class="${i<k?'ok':i===k?'now':''}">${i<k?'✓':''}</i>`).join('');
+ const d=$('#sdots');if(d._h!==h){d._h=h;d.innerHTML=h}
+ setT('#smsg',`${k} van ${n} nummers getest en klaar · elk nummer wordt even afgespeeld (stil)`);
+}
+function endGame(){tk.phase='end';tk.setup=false;tk.cur=null;stopMusic(1);YTP.pause();save();render();renderLobby();pushAll();fanfare()}
 async function newGame(){
  if(!await askConfirm('Nieuw songtekst-spel? De spelers blijven in de kamer, de scores beginnen weer bij nul.','Ja, opnieuw'))return;
- clearTimeout(stT);stopMusic(.3);YTP.pause();paused=false;tk.phase='lobby';tk.no=0;tk.cur=null;tk.order.forEach(id=>{const p=P(id);p.score=0;p.got=0});save();render();renderLobby();pushAll();
+ clearTimeout(stT);stopMusic(.3);YTP.pause();clearInterval(setupT);tk.setup=false;paused=false;tk.phase='lobby';tk.no=0;tk.cur=null;tk.order.forEach(id=>{const p=P(id);p.score=0;p.got=0});save();render();renderLobby();pushAll();
 }
 
 /* ---------- spelers ---------- */
@@ -616,6 +740,7 @@ function stateFor(id){
    title:c.title||'',artist:c.artist||'',prev:c.stage==='gap'||c.stage==='reveal'?c.prev:'',before:c.stage==='gap'||c.stage==='reveal'?c.before:'',
    len:c.word?c.word.length:0,hint:hint?c.word.charAt(0):'',word:c.stage==='reveal'?c.word:'',ok:!!c.got[id],tries:c.tries[id]??MAXT,gain:c.gain[id]||0,
    n:Object.keys(c.got).length}:null,
+  setup:tk.setup&&tk.phase==='play'?{done:Math.min(tk.plan.length,tk.cfg.count),total:tk.cfg.count}:null,
   top:showTop?r.slice(0,8).map(x=>({name:x.p.name,av:avRaw(x.p),score:x.p.score||0,me:x.id===id})):null};
 }
 let pushQ=0;
@@ -674,7 +799,8 @@ function render(){
   art.innerHTML='🎤';setT('#sLab',tk.phase==='play'?'Volgende nummer':nb);setT('#sTitle',tk.phase==='play'?'Even zoeken…':nb);setT('#sArtist',nb);
   setLyric(tk.phase==='play'?[{cls:'wait',h:'🔎 Songtekst en muziek ophalen<i>.</i><i>.</i><i>.</i>'}]:[]);setT('#msg',tk.phase==='play'?(c&&c.title?'🎬 Muziek laden…':'Even een goed nummer zoeken…'):nb);
  }else{
-  if(art.dataset.u!==c.art){art.dataset.u=c.art||'';art.innerHTML=c.art?`<img id="artImg" src="${esc(c.art)}" alt="" style="width:100%;height:100%;border-radius:inherit;object-fit:cover">`:'🎤'}
+  if(art.dataset.u!==c.art){art.dataset.u=c.art||'';art.innerHTML=c.art?`<img id="artImg" src="${esc(c.art)}" alt="" style="width:100%;height:100%;border-radius:inherit;object-fit:cover">`:'🎤';
+   if(ANIM){art.animate([{opacity:0,transform:'scale(.4) rotate(-14deg)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,1.5,.4,1)'});$('#songT').animate([{opacity:0,transform:'translateX(-3vw)'},{opacity:1,transform:'none'}],{duration:600,delay:120,easing:EASE,fill:'backwards'})}}
   setT('#sLab',paused?'⏸ Pauze':c.stage==='listen'?'🎧 Luister mee':c.stage==='gap'?'✍️ Wat komt er nu?':'✅ Zo ging het');
   setT('#sTitle',c.title);setT('#sArtist',c.artist);
   if(c.stage==='listen'){drawLyric();setT('#msg',isYt(c)?'🎤 Lees mee… vlak vóór een woord stopt de muziek':'Luister goed… zo stopt de muziek midden in een zin')}
@@ -685,13 +811,13 @@ function render(){
     :n?`${n} speler${n===1?'':'s'} wist${n===1?'':'en'} het${c.first&&P(c.first)?` · ${P(c.first).name} was de snelste`:''}`:'Niemand wist het… 😬');
   }
  }
- renderBoard();renderEnd();tickUI();
+ renderBoard();renderEnd();renderSetup();tickUI();
 }
 /* meeleesscherm: alleen regels die al begonnen zijn; de doelregel tot aan het gat */
 function gapHtml(c,live){
- if(c.stage==='reveal')return `<span class="gap ok">${esc(c.word)}</span>`;
+ if(c.stage==='reveal')return `<span class="gap ok">${[...c.word].map((ch,i)=>`<b style="--d:${i*55}ms">${esc(ch)}</b>`).join('')}</span>`;
  const hint=c.stage==='gap'&&Date.now()>=c.hintAt;
- return `<span class="gap ${live?'live':''}" style="width:${(c.word.length*.62+.6).toFixed(2)}em">${hint?esc(c.word.charAt(0).toUpperCase()):'&nbsp;'}</span>`;
+ return `<span class="gap ${live?'live':''}" style="width:${(c.word.length*.62+.6).toFixed(2)}em">${hint?`<b class="hl">${esc(c.word.charAt(0).toUpperCase())}</b>`:'&nbsp;'}</span>`;
 }
 const fs4=len=>len>70?'4.4vh':len>52?'5.2vh':len>36?'6vh':'6.8vh';
 function drawLyric(){
@@ -699,33 +825,60 @@ function drawLyric(){
  const target=()=>({cls:'cur',len:c.before.length+c.word.length,h:`${esc(c.before)}${c.before?' ':''}${gapHtml(c,c.stage==='listen')}`});
  const dots={cls:'wait',h:'♪<i>.</i><i>.</i><i>.</i>'};
  if(!isYt(c)){                                               // kort fragment: alleen de zin zelf
-  if(c.stage==='listen')return setLyric([dots]);
-  return setLyric([{cls:'p1',h:esc(c.prev||'')},target()]);
+  if(c.stage==='listen')return setLyric([{...dots,key:'dots'}]);
+  return setLyric([{cls:'p1',h:esc(c.prev||''),key:'p'},{...target(),key:'t'}]);
  }
- if(c.stage==='gap')return setLyric(c.ly.slice(Math.max(0,c.li-3),c.li).map((l,i,a)=>({cls:i===a.length-1?'p1':'',h:esc(l[1])})).concat([target()]));
+ if(c.stage==='gap'){const a=Math.max(0,c.li-3);return setLyric(c.ly.slice(a,c.li).map((l,i,arr)=>({cls:i===arr.length-1?'p1':'',h:l[1]?esc(l[1]):'♪',key:'l'+(a+i)})).concat([{...target(),key:'l'+c.li}]))}
  const t=YTP.time()+.15;                                     // regel verschijnt een fractie voordat hij gezongen wordt
  let cur=-1;c.ly.forEach((l,i)=>{if(l[0]<=t&&(c.stage==='reveal'||i<=c.li))cur=i});
  if(c.stage==='reveal')cur=Math.max(cur,c.li);
- if(cur<0)return setLyric([dots]);
+ if(cur<0)return setLyric([{...dots,key:'dots'}]);
  const out=[];
  for(let i=Math.max(0,cur-3);i<=cur;i++){
   const l=c.ly[i],isCur=i===cur;
-  if(i===c.li)out.push({...target(),cls:isCur?'cur':i===cur-1?'p1':''});
-  else if(!l[1])out.push(isCur?dots:{cls:'',h:'♪'});
-  else out.push({cls:isCur?'cur':i===cur-1?'p1':'',len:l[1].length,h:esc(l[1])});
+  if(i===c.li)out.push({...target(),cls:isCur?'cur':i===cur-1?'p1':'',key:'l'+i});
+  else if(!l[1])out.push(isCur?{...dots,key:'l'+i}:{cls:'',h:'♪',key:'l'+i});
+  else out.push({cls:isCur?'cur':i===cur-1?'p1':'',len:l[1].length,h:esc(l[1]),key:'l'+i});
  }
  setLyric(out);
 }
+// regels blijven dezelfde elementen: een nieuwe regel schuift zacht in beeld en de oude schuiven mee omhoog
+const ANIM=!!document.body.animate;
+const EASE='cubic-bezier(.2,.8,.2,1)';
+function flip(box,sel,keyOf,update){
+ const before=new Map();if(ANIM)box.querySelectorAll(sel).forEach(el=>before.set(keyOf(el),el.getBoundingClientRect().top));
+ update();
+ if(!ANIM)return;
+ box.querySelectorAll(sel).forEach(el=>{const k=keyOf(el);
+  if(before.has(k)){const dy=before.get(k)-el.getBoundingClientRect().top;if(Math.abs(dy)>1)el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:480,easing:EASE})}
+  else if(el._new){el._new=false;el.animate([{opacity:0,transform:'translateY(3vh) scale(.95)'},{opacity:1,transform:'none'}],{duration:520,easing:EASE,fill:'backwards'})}
+ });
+}
 function setLyric(rows){
- const h=rows.map(r=>`<div class="ll ${r.cls}"${r.cls==='cur'?` style="--lf:${fs4(r.len||0)}"`:''}>${r.h}</div>`).join('');
- if(h===lastLine)return;lastLine=h;$('#lyric').innerHTML=h;
+ const h=rows.map(r=>r.key+'|'+r.cls+'|'+(r.len||0)+'|'+r.h).join('\n');
+ if(h===lastLine)return;lastLine=h;
+ const box=$('#lyric');
+ flip(box,'.ll',el=>el.dataset.k,()=>{
+  const old=new Map();[...box.children].forEach(el=>old.set(el.dataset.k,el));
+  const els=rows.map((r,i)=>{const k=String(r.key||'x'+i);let el=old.get(k);old.delete(k);
+   if(!el){el=document.createElement('div');el.dataset.k=k;el._new=true}
+   el.className='ll '+r.cls;
+   if(r.cls==='cur')el.style.setProperty('--lf',fs4(r.len||0));else el.style.removeProperty('--lf');
+   if(el._h!==r.h){el._h=r.h;el.innerHTML=r.h}
+   return el});
+  old.forEach(el=>el.remove());
+  els.forEach(el=>box.appendChild(el));
+ });
 }
 function renderBoard(){
  const box=$('#rows'),c=C(),r=ranked();
  const rowH=innerHeight*.068,avail=$('#board').clientHeight-box.offsetTop-innerHeight*.026,max=Math.max(1,Math.floor((avail+innerHeight*.012)/rowH));
  const h=r.slice(0,max).map((x,i)=>{const p=x.p,got=c&&c.got&&c.got[x.id],g=c&&c.stage==='reveal'&&c.gain&&c.gain[x.id];
-  return `<div class="row ${p.conn?'':'off'} ${got?'got':''} ${g?'gain':''}" style="--pc:${PCOL[p.idx%25]}"><span class="n">${i+1}</span><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em ${g?`data-g="+${g}"`:''}>${p.score||0}</em></div>`}).join('');
- if(box._h!==h){box._h=h;box.innerHTML=h||'<div class="mut">Nog geen spelers</div>'}
+  return `<div class="row ${p.conn?'':'off'} ${got?'got':''} ${g?'gain':''}" data-id="${esc(x.id)}" style="--pc:${PCOL[p.idx%25]}"><span class="n">${i+1}</span><span class="av">${avOf(p)}</span><b>${esc(p.name)}</b><em ${g?`data-g="+${g}"`:''}>${p.score||0}</em></div>`}).join('');
+ if(box._h===h)return;box._h=h;
+ const gotNow=new Set(c&&c.got?Object.keys(c.got):[]),gotBefore=box._got||new Set();box._got=gotNow;
+ flip(box,'.row',el=>el.dataset.id,()=>{box.innerHTML=h||'<div class="mut">Nog geen spelers</div>'});
+ if(ANIM)box.querySelectorAll('.row').forEach(el=>{if(gotNow.has(el.dataset.id)&&!gotBefore.has(el.dataset.id))el.animate([{transform:'scale(1)',background:'#4fdc8f66'},{transform:'scale(1.06)',offset:.3},{transform:'scale(1)',background:'#4fdc8f22'}],{duration:800,easing:EASE})});
 }
 function renderEnd(){
  const on=tk.phase==='end';$('#endov').classList.toggle('on',on);if(!on)return;
@@ -734,6 +887,7 @@ function renderEnd(){
  const pod=$('#pod');if(pod._h!==h){pod._h=h;pod.innerHTML=h}
 }
 function tickUI(){
+ if(window.__replaced)return;
  const c=C(),bar=$('#bar i');
  const on=!!c&&tk.phase==='play'&&!paused&&(c.stage==='listen'||c.stage==='reveal')&&(isYt(c)?YTP.playing():!au.paused);
  $('#eq').classList.toggle('paused',!on);
@@ -745,7 +899,8 @@ function tickUI(){
  let left=paused?(c.left||0):Math.max(0,c.until-Date.now()),tot=c.stage==='listen'?LISTEN*1000:c.stage==='gap'?tk.cfg.time*1000:(c.revealMs||REVEAL*1000);
  if(isYt(c)&&c.stage==='listen'&&!paused){left=Math.max(0,(c.stopAt-YTP.time())*1000);tot=(c.stopAt-c.startAt)*1000}
  bar.style.transform=`scaleX(${Math.max(0,Math.min(1,left/tot))})`;
- setT('#cnt',c.stage==='gap'?String(Math.ceil(left/1000)):'\u00a0');
+ {const el=$('#cnt'),v=c.stage==='gap'?String(Math.ceil(left/1000)):'\u00a0';
+  if(el.textContent!==v){el.textContent=v;el.classList.toggle('hot',c.stage==='gap'&&left<5500&&!paused);if(ANIM&&c.stage==='gap'&&!paused)el.animate([{transform:'scale(1.45)',opacity:.4},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.6,.4,1)'})}}
  if(c.stage==='gap'&&!c._hinted&&Date.now()>=c.hintAt){c._hinted=true;render();pushAll()}
 }
 (function loop(){requestAnimationFrame(loop);try{tickUI()}catch(e){console.error(e)}})();
@@ -768,9 +923,10 @@ function renderLobby(){
  $('#lobPl').innerHTML=ids.length?ids.map(id=>{const p=P(id);return `<span class="chip ${p.conn?'':'off'}" style="--pc:${PCOL[p.idx%25]}"><span class="av">${avOf(p)}</span>${esc(p.name)}${p.remote?' 🌐':''}<button data-kick="${esc(id)}" title="Verwijderen">✕</button></span>`}).join(''):'<span class="mut">Wachten op de eerste speler…</span>';
  document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===tk.cfg[s.dataset.k])));
  const n=ids.filter(id=>P(id).conn).length,b=$('#lobStart');
+ renderSetup();
  b.disabled=tk.phase==='lobby'&&!n;b.textContent=tk.phase==='lobby'?(n?`▶ Start (${n} speler${n===1?'':'s'})`:'Wacht op spelers…'):'Sluiten';
 }
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;tk.cfg[s.dataset.k]=+b.dataset.v;if(tk.phase==='play'&&tk.no>tk.cfg.count)tk.cfg.count=tk.no;save();renderLobby();render()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;tk.cfg[s.dataset.k]=+b.dataset.v;ensurePlan();if(tk.phase==='play'&&tk.no>tk.cfg.count)tk.cfg.count=tk.no;save();renderLobby();render()});
 $('#lobPl').onclick=e=>{const b=e.target.closest('[data-kick]');if(!b)return;const id=b.dataset.kick,p=P(id);if(p)askConfirm(`${p.name} verwijderen?`,'Verwijderen').then(ok=>{if(ok){wsSend({t:'kick',id});delete tk.players[id];tk.order=tk.order.filter(x=>x!==id);save();renderLobby();render()}})};
 $('#lobStart').onclick=()=>{if(tk.phase==='lobby')startGame();else{joinOpen=false;renderLobby()}};
 function modeUrl(path){const q=new URLSearchParams(location.search);if(roomCode)q.set('room',roomCode);return path+'?'+q}
@@ -808,7 +964,8 @@ function fxTick(){fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l
 
 /* ---------- start ---------- */
 (function(){const c=C();if(tk.phase==='play'){
- if(!c||c.stage==='prep'){if(c)tk.no--;tk.cur=null;setTimeout(()=>{if(tk.phase==='play')nextRound()},1500)}
+ if(tk.setup&&!c){setTimeout(()=>{if(tk.phase==='play')runSetup()},800)}
+ else if(!c||c.stage==='prep'){if(c)tk.no--;tk.cur=null;setTimeout(()=>{if(tk.phase==='play')nextRound()},1500)}
  else{paused=true;c.left=c.stage==='gap'?tk.cfg.time*1000:c.stage==='listen'?LISTEN*1000:REVEAL*1000;toast('⏸ Gepauzeerd na herladen: druk op P om verder te gaan','info')}
 }})();
 connect();loadLan();render();renderLobby();warm();

@@ -855,6 +855,7 @@ function drawTekst(){
  else if(!tvOn){ti='De tv is niet verbonden';st='Wachten op het tv-scherm…'}
  else if(S.phase==='lobby'){ti='🎤 Songtekst-quiz';st='Wachten tot het spel start… Je hoort een stukje van een nummer, dan stopt de muziek. Typ het woord dat er nu komt!'}
  else if(S.phase==='end'){ti='🏁 Einde van de quiz';st=S.rank?`Je bent ${S.rank===1?'🥇 eerste!':S.rank===2?'🥈 tweede!':S.rank===3?'🥉 derde!':'#'+S.rank} met ${S.score} punten`:''}
+ else if(S.setup){ti='🎛 Spel klaarzetten…';st=`${S.setup.done} van ${S.setup.total} nummers getest en klaar`}
  else if(!t||t.stage==='prep'){ti=t?`Nummer ${t.no} van ${t.total}`:'Even wachten…';st='Volgende nummer wordt gezocht…'}
  else if(t.stage==='pause'){ti='⏸ Pauze';st='Even wachten op de tv'}
  else if(t.stage==='listen'){ti='🎧 Luister mee!';st=`${t.title} · ${t.artist}`}
@@ -887,6 +888,7 @@ function drawMedley(){
  else if(!tvOn){t='De tv is niet verbonden';st='Wachten op het tv-scherm…'}
  else if(S.phase==='lobby'){t='🎹 Medley-quiz';st='Wachten tot het spel start… Je hoort steeds een medley zonder zang. Raad de nummers en het verborgen thema!'}
  else if(S.phase==='end'){t='🏁 Einde van de quiz';st=S.rank?`Je bent ${S.rank===1?'🥇 eerste!':S.rank===2?'🥈 tweede!':S.rank===3?'🥉 derde!':'#'+S.rank} met ${S.score} punten`:''}
+ else if(!m&&S.setup){t='🎛 Spel klaarzetten…';st=`${S.setup.done} van ${S.setup.total} medleys getest en klaar`}
  else if(!m){t='Even wachten…'}
  else if(m.stage==='prep'){t=`Medley ${m.no} van ${m.total}`;st='Maak je klaar… 🎹'}
  else if(m.stage==='play'){cls='play';t=`🎹 Fragment ${m.frag+1} van ${m.frags}`;st='Typ de titel van elk nummer dat je herkent'}
