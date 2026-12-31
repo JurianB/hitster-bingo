@@ -57,7 +57,16 @@ Tijdens het spel zijn er twee schermvullende pagina's: het rad (met wie er aan d
 - **Geluid:** blijft het stil terwijl er iets zou moeten spelen, dan probeert de tv (en de medley) het automatisch opnieuw.
 
 ## Songtekst-quiz (nieuwe spelvorm, december 2026)
-Open `/tekst` (of kies *Songtekst-quiz* in de lobby of het menu van de bingo/medley; telefoons schakelen vanzelf mee). De tv speelt een stukje van een bekend nummer, dan stopt de muziek en verschijnt een zin uit de songtekst met het laatste woord als gat. Spelers typen het woord op hun telefoon: 10 punten, +5 voor de snelste, na de helft van de bedenktijd een hint (eerste letter, dan 6 punten), 3 pogingen. Eén letter verschil telt als goed. De songtekst wordt live opgehaald bij lrclib.net, de muziek bij iTunes (30 s fragment); omdat niet bekend is waar dat fragment in het nummer begint, stopt de muziek niet precies vóór het woord.
+Open `/tekst` (of kies *Songtekst-quiz* in de lobby of het menu van de bingo/medley; telefoons schakelen vanzelf mee). De tv speelt een stukje van een bekend nummer, dan stopt de muziek en verschijnt een zin uit de songtekst met het laatste woord als gat. Spelers typen het woord op hun telefoon: 10 punten, +5 voor de snelste, na de helft van de bedenktijd een hint (eerste letter, dan 6 punten), 3 pogingen. Eén letter verschil telt als goed. Zie hieronder voor hoe de muziek precies vóór het woord stopt.
+
+### Songtekst-quiz: meelezen en stoppen vóór het woord (januari 2027)
+- De tv speelt de **volledige opname via een (onzichtbare) YouTube-speler** en toont de tekst **zoals een meeleesscherm**: de regel die nu gezongen wordt groot, een paar vorige regels vaag erboven, nooit wat er nog komt. Er is geen YouTube-sleutel nodig.
+- De muziek stopt **vlak vóór een leuk woord** (lang woord, liefst het rijmwoord, nooit een woord dat al in beeld stond of in de titel zit). De regel staat er dan tot aan het gat; spelers vullen het woord in. Bij de onthulling wordt de regel nog eens gespeeld, nu mét het woord.
+- Per nummer staan in `public/tekst.html` een YouTube-id en een lrclib-id (`Artiest|Titel|video|tekst`), vooraf gekoppeld op gelijke duur zodat de tijden kloppen. Ongeveer de helft heeft tijden **per woord** (dan stopt de muziek ~0,1 s vóór het woord); de rest heeft tijden per regel en wordt geschat (stopt iets eerder, de overige woorden van de regel staan dan al in beeld).
+- Hoor je structureel een stukje van het woord, verhoog dan `SYNC_OFFSET` bovenin het script (bijv. `0.3`).
+- Geen id, video niet af te spelen of YouTube geblokkeerd: dan valt dat nummer terug op het iTunes-fragment (stopt niet precies).
+- Spelers **op afstand** horen in YouTube-rondes het iTunes-fragment van het nummer, niet synchroon met de tekst.
+
 
 ## Thema "Avondstudio" en vaste layout (december 2026)
 - Eén gedeeld thema (`public/theme.css`) voor bingo, medley, songtekst-quiz en telefoon: inktblauw met koraal/amber, geen bewegende achtergrond.

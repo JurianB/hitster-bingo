@@ -20,3 +20,15 @@ button.pri{background:var(--warm)!important;color:#1d1208!important;box-shadow:0
 button:focus-visible{outline:.2rem solid var(--acc2);outline-offset:.15rem}
 input,textarea{caret-color:var(--acc2)}
 ::selection{background:#ffb54766}
+
+/* afspeelindicator (tv): rustige equalizer in een afgeronde badge. Zet .paused als er niets speelt. */
+.eq{--h:min(10rem,16vh);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--h)*.075);height:var(--h);padding:0 calc(var(--h)*.24);margin-bottom:.8rem;border-radius:calc(var(--h)*.32);background:linear-gradient(160deg,#ffffff17,#ffffff06);border:.16rem solid #ffb54755;box-shadow:0 0 2.6rem #ff7a5930,inset 0 0 1.4rem #ffb54714;transition:border-color .4s,box-shadow .4s}
+.eq i{display:block;width:calc(var(--h)*.09);height:64%;border-radius:999px;background:linear-gradient(#ffe0a0,#ffb547 45%,#ff7a59);transform-origin:50% 50%;transform:scaleY(.25);animation:eqb .9s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform;transition:opacity .4s}
+.eq i:nth-child(1),.eq i:nth-child(7){height:38%;animation-duration:.78s}
+.eq i:nth-child(2),.eq i:nth-child(6){height:54%;animation-duration:1.02s;animation-delay:-.35s}
+.eq i:nth-child(3),.eq i:nth-child(5){height:72%;animation-duration:.66s;animation-delay:-.5s}
+.eq i:nth-child(4){height:84%;animation-duration:.88s;animation-delay:-.2s}
+.eq i:nth-child(5){animation-delay:-.12s}.eq i:nth-child(6){animation-delay:-.6s}.eq i:nth-child(7){animation-delay:-.42s}
+.eq.paused{border-color:#ffffff22;box-shadow:none}
+.eq.paused i{animation:none;transform:scaleY(.16);opacity:.5}
+@keyframes eqb{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
