@@ -189,8 +189,10 @@ body.myturn #spinHint{visibility:hidden}
 #tcard{border-radius:1.2rem;padding:.9rem 1rem;background:#ffffff0d;border:.14rem solid #ffffff22;display:flex;flex-direction:column;gap:.45rem}
 #tcard .tp{color:var(--mut);font-size:.95rem;line-height:1.3}
 #tcard .tl{font-size:1.35rem;font-weight:900;line-height:1.3}
-#tcard .tg{display:inline-block;min-width:2.4em;border-bottom:.14em solid var(--acc2);background:#ffc65c14;color:var(--acc2);text-align:left;padding:0 .15em;white-space:nowrap}
-#tcard .tg.ok{border-color:var(--g);color:var(--g)}
+#tcard .tg{display:inline-flex;flex-wrap:wrap;gap:.1em;vertical-align:baseline;color:var(--acc2)}
+#tcard .tg i{font-style:normal;display:inline-block;width:.75em;min-height:1.15em;text-align:center;border-bottom:.12em solid var(--acc2);background:#ffc65c14;border-radius:.15em .15em 0 0}
+#tcard .tg i.sp{width:.35em;border:0;background:none}#tcard .tg i.pc{width:auto;border:0;background:none}
+#tcard .tg.ok i{border-color:var(--g);color:var(--g)}
 #tcard .ts{font-size:.85rem;color:var(--mut)}
 #tguess{display:flex;flex-direction:column;gap:.4rem;flex:none}
 #tguess .pm-row button{flex:none}
@@ -859,11 +861,13 @@ function drawTekst(){
  else if(!t||t.stage==='prep'){ti=t?`Nummer ${t.no} van ${t.total}`:'Even wachten…';st='Volgende nummer wordt gezocht…'}
  else if(t.stage==='pause'){ti='⏸ Pauze';st='Even wachten op de tv'}
  else if(t.stage==='listen'){ti='🎧 Luister mee!';st=`${t.title} · ${t.artist}`}
- else if(t.stage==='gap'){cls=t.ok?'ok':'gap';ti=t.ok?`✓ Goed! +${t.gain}`:`✍️ Welk woord komt er nu? · ${left}s`;st=t.ok?`Wacht op de rest · ${t.n} weet${t.n===1?'':'en'} het`:`${t.len} letters${t.hint?` · begint met ${t.hint.toUpperCase()}`:''}`}
+ else if(t.stage==='gap'){cls=t.ok?'ok':'gap';ti=t.ok?`✓ Goed! +${t.gain}`:`✍️ Welk woord komt er nu? · ${left}s`;st=t.ok?`Wacht op de rest · ${t.n} weet${t.n===1?'':'en'} het`:`1 woord · ${t.len} letters${t.mask&&/[^_\s'-]/.test(t.mask)?` · nog ${t.pts} punten`:''}`}
  else if(t.stage==='reveal'){cls=t.ok?'ok':'';ti=t.ok?`✓ Goed! +${t.gain}`:'✗ Helaas';st=`Het woord was: ${t.word}`}
  b.className=cls;const bh=`<div class="t">${esc(ti)}</div>${st?`<div class="s">${esc(st)}</div>`:''}`;if(b.innerHTML!==bh)b.innerHTML=bh;
  const show=t&&(t.stage==='gap'||t.stage==='reveal');
- const gap=t?(t.stage==='reveal'?`<span class="tg ok">${esc(t.word)}</span>`:`<span class="tg" style="width:${(t.len*.62+.6).toFixed(2)}em">${t.hint?esc(t.hint.toUpperCase()):'&nbsp;'}</span>`):'';
+ // het woord als vakjes, met de letters die de tv al heeft laten zien
+ const m=t&&t.mask?[...t.mask]:[];
+ const gap=t?`<span class="tg${t.stage==='reveal'?' ok':''}">${m.map((ch,i)=>ch===' '?'<i class="sp"></i>':/[\p{L}\p{N}_]/u.test(ch)?`<i class="${ch==='_'?'':'on'}">${ch==='_'?'':esc(i===0?ch.toUpperCase():ch)}</i>`:`<i class="pc">${esc(ch)}</i>`).join('')}</span>`:'';
  const ch=show?`<div class="tp">${esc(t.prev)}</div><div class="tl">${esc(t.before)} ${gap}</div><div class="ts">${esc(t.title)} · ${esc(t.artist)}</div>`:'';
  const card=$('#tcard');card.style.display=show?'':'none';if(card.innerHTML!==ch)card.innerHTML=ch;
  const can=!!(t&&t.stage==='gap'&&!t.ok&&t.tries>0);

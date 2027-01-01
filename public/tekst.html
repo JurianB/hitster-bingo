@@ -36,6 +36,9 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 #lyric{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2.2vh;overflow:hidden;padding-bottom:1vh;-webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}
 .ll{flex:none;font-weight:900;line-height:1.22;font-size:4vh;color:var(--tx);opacity:.3;transition:opacity .35s}
 .ll.p1{opacity:.5}
+.ll .w{opacity:.42;transition:opacity .18s,color .18s;white-space:pre-wrap}
+.ll .w.on{opacity:1}
+.ll .w.now{color:var(--acc2);text-shadow:0 0 1.2rem #ffb54766}
 .ll.cur{opacity:1;font-size:var(--lf,6.4vh)}
 .ll.wait{opacity:.55;font-size:3vh;font-weight:700;color:var(--mut)}
 .ll.wait i{font-style:normal;display:inline-block;animation:dot 1.2s infinite}.ll.wait i:nth-child(2){animation-delay:.2s}.ll.wait i:nth-child(3){animation-delay:.4s}
@@ -44,6 +47,13 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 .gap.live{animation:gapb 1s ease-in-out infinite alternate}
 @keyframes gapb{to{background:#ffc65c30}}
 .gap.ok{border-color:var(--g);color:var(--g);animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+.gap.slots{display:inline-flex;gap:.09em;padding:0;min-width:0;background:none;border:0;border-radius:0;vertical-align:baseline}
+.gap.slots i{font-style:normal;display:inline-block;width:.66em;text-align:center;border-bottom:.1em solid var(--acc2);background:#ffc65c16;border-radius:.14em .14em 0 0;min-height:1.05em;line-height:1.05}
+.gap.slots i.sp{width:.35em;border:0;background:none}
+.gap.slots i.pc{width:auto;border:0;background:none;color:var(--acc2)}
+.gap.slots i.on{animation:drop .6s cubic-bezier(.2,1.7,.4,1) both}
+.gap.slots.live i{animation:gapb 1s ease-in-out infinite alternate}
+.gap.slots.ok i{border-color:var(--g);color:var(--g);background:#4fdc8f1a;animation:letter .55s cubic-bezier(.2,1.7,.4,1) var(--d,0ms) both}
 .gap b{font-weight:inherit;display:inline-block}
 .gap.ok b{animation:letter .55s cubic-bezier(.2,1.7,.4,1) var(--d,0ms) both}
 @keyframes letter{from{opacity:0;transform:translateY(-.6em) scale(.4)}}
@@ -54,7 +64,7 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
 #stage::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 70%,#ffb54755,transparent 65%);opacity:0;pointer-events:none}
 #stage.stopfx::after{animation:flash .9s ease-out}
 #stage.stopfx #stamp{animation:stamp 1.3s cubic-bezier(.2,1.6,.4,1)}
-#stage.stopfx .ll.cur .gap{animation:gapHit .8s cubic-bezier(.2,1.8,.4,1)}
+#stage.stopfx .ll.cur .gap{display:inline-flex;animation:gapHit .8s cubic-bezier(.2,1.8,.4,1)}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 @keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.9)}}
 @keyframes gapHit{0%{transform:scale(1)}30%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -165,7 +175,7 @@ kbd{font:inherit;font-size:.75em;opacity:.6;margin-left:.5em;border:.08em solid 
   </div>
   <div class="lob-r">
    <h2>Maak de zin af!</h2>
-   <p>Je hoort een stukje van een bekend nummer. Dan stopt de muziek en zie je een zin uit de songtekst, <b>net voordat het woord gezongen wordt</b>. Typ op je telefoon het ontbrekende woord: <b>10 punten</b>, <b>+5</b> als je de eerste bent. Halverwege krijg je een hint (dan nog 6 punten).</p>
+   <p>Je hoort een stukje van een bekend nummer. Dan stopt de muziek en zie je een zin uit de songtekst, <b>net voordat het woord gezongen wordt</b>. Typ op je telefoon het ontbrekende woord: <b>10 punten</b>, <b>+5</b> als je de eerste bent. Weet niemand het na een paar seconden, dan verschijnen er langzaam letters (elke letter kost een punt).</p>
    <div class="set">
     <label>Aantal nummers<div class="seg" data-k="count"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></label>
     <label>Bedenktijd<div class="seg" data-k="time"><button data-v="15">15 s</button><button data-v="20">20 s</button><button data-v="30">30 s</button></div></label>
@@ -214,117 +224,135 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const AV=['🦊','🐼','🐸','🦉','🐙','🦄','🐯','🐵','🐧','🦁','🐳','🦋','🐶','🐱','🐰','🐻','🐨','🐷','🐢','🦖','🦈','🦜','🐝','🦔','🐞'];
 const PCOL=Array.from({length:25},(_,i)=>`hsl(${Math.round(i*137.5)%360} 85% 66%)`);
-const LISTEN=14,REVEAL=9,MAXT=3,PTS={ok:10,hint:6,first:5};
+const LISTEN=14,REVEAL=9,MAXT=3,PTS={ok:10,first:5};
+/* hints: na ~10 s (of 45% van de bedenktijd) komt de eerste letter, daarna langzaam steeds meer (tot ~60%).
+   Punten: 10 zonder hulp, daarna 7, 6, 5 … (minimaal 3) per getoonde letter. */
+const isL=ch=>/[\p{L}\p{N}]/u.test(ch);
+function setupHints(c){
+ const w=[...c.word],idx=w.map((ch,i)=>isL(ch)?i:-1).filter(i=>i>=0);
+ const rest=idx.slice(1);for(let i=rest.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[rest[i],rest[j]]=[rest[j],rest[i]]}
+ c.lorder=[idx[0],...rest];c.lmax=Math.max(1,Math.min(idx.length-1,Math.ceil(idx.length*.6)));
+ const T=tk.cfg.time*1000,start=Math.min(10000,T*.45);
+ c.hintAt=Date.now()+start;c.lstep=Math.max(1500,(T-start-2500)/c.lmax);
+}
+const shownN=c=>!c||!c.lorder||c.stage!=='gap'||Date.now()<c.hintAt?(c&&c.stage==='reveal'?99:0):Math.min(c.lmax,1+Math.floor((Date.now()-c.hintAt)/c.lstep));
+// het woord als vakjes: '_' voor een verborgen letter, anders de letter (of het leesteken)
+function maskOf(c){const n=shownN(c),on=new Set((c.lorder||[]).slice(0,n));return[...c.word].map((ch,i)=>!isL(ch)?ch:(n>=99||on.has(i))?ch:'_').join('')}
+const ptsFor=n=>n<=0?PTS.ok:Math.max(3,8-n);
+function slotsHtml(c,cls){
+ const m=[...maskOf(c)],all=c.stage==='reveal';
+ return `<span class="gap slots ${cls||''}">${m.map((ch,i)=>ch===' '?'<i class="sp"></i>':!isL(c.word[i])?`<i class="pc">${esc(ch)}</i>`:`<i class="sl${ch!=='_'?' on':''}"${all?` style="--d:${i*55}ms"`:''}>${ch==='_'?'':esc(i===0?ch.toUpperCase():ch)}</i>`).join('')}</span>`;
+}
 
 /* ---------- zo bekend mogelijke nummers (de tekst wordt live opgehaald, staat niet in deze code) ----------
    Artiest|Titel|YouTube-id|lrclib-id: de video en de getimede songtekst zijn vooraf gekoppeld op gelijke duur,
    zodat de muziek precies vóór een woord kan stoppen. Zonder id's valt het nummer terug op het iTunes-fragment. */
-const SONGS=`Queen|Bohemian Rhapsody|fJ9rUzIMcZQ|7359105
+const SONGS=`Queen|Bohemian Rhapsody|brJAiFi0tPw|8240380
 Queen|Don't Stop Me Now|mGEISrJFJ54|7315320
-Queen|We Will Rock You|DXB9oMH_n6c|7326380
-ABBA|Dancing Queen|xFrGuyw1V8s|33644816
-ABBA|Mamma Mia|BogW-2X_X6k|12868887
-ABBA|Waterloo|Sj_9CiNkkn4|29260744
+Queen|We Will Rock You|hpnAF6F83qI|30296668
+ABBA|Dancing Queen|n1eSiygZR4Q|11073454
+ABBA|Mamma Mia|iaWxBOBVFVI|38579935
+ABBA|Waterloo|Yp0Ohw9alOc|8161313
 Michael Jackson|Billie Jean|OZGtRvYF-A4|7758306
 Michael Jackson|Beat It|ftCalx6_pYA|28310020
-Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)|id2-K3daNRQ|24706936
+Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)|S2S9ReU7ePU|4684516
 Bon Jovi|Livin' on a Prayer|CuUefy9bT9U|9601649
 Toto|Africa|Kb7lAMjFuA0|7817049
-a-ha|Take On Me|MIgK3zOk0zg|10030811
-Journey|Don't Stop Believin'|1k8craCGpgs|7980735
-Survivor|Eye of the Tiger|YKXTSOf5SA0|7226413
-Europe|The Final Countdown|4hj8M8XZpis|7372100
-Cyndi Lauper|Girls Just Want to Have Fun|jRr5EasAq84|6064928
-Madonna|Like a Prayer
+a-ha|Take On Me|gRTm0Ej2mq8|10030811
+Journey|Don't Stop Believin'|1k8craCGpgs|1686473
+Survivor|Eye of the Tiger|kI-TBmie1Yc|4184395
+Europe|The Final Countdown|smFxaDOKmWk|7372100
+Cyndi Lauper|Girls Just Want to Have Fun|qWBiENCPePQ|25332347
+Madonna|Like a Prayer|lPy9Jmfxe18|7293767
 Rick Astley|Never Gonna Give You Up|4OyWl83yeqM|14363257
-Wham!|Last Christmas|T0T9GyM28tg|7967778
+Wham!|Last Christmas|ELG1faxK2D0|7967778
 Gloria Gaynor|I Will Survive|6dYWe1c3OyU|33830315
-Bee Gees|Stayin' Alive|fNFzfwLM72c|34305094
-Village People|Y.M.C.A.|CS9OO0S5w2k|23387461
-Spice Girls|Wannabe|tTZDHlnTgR0|7499345
+Bee Gees|Stayin' Alive|bVVwmRbBZ-I|8268959
+Village People|Y.M.C.A.|UxTlB4S60OE|7897314
+Spice Girls|Wannabe|tTZDHlnTgR0|4734414
 Backstreet Boys|I Want It That Way|z6Wq59qrdB0|18000505
 Britney Spears|...Baby One More Time|hitIxB22QcI|41832890
 Las Ketchup|The Ketchup Song (Aserejé)|hLeUL4i9PNw|28464913
 Vengaboys|We're Going to Ibiza!|MXXRHpVed3M|9201280
-Aqua|Barbie Girl|ZyhrYis509A|32577913
-Shania Twain|Man! I Feel Like a Woman!|ZJL4UGSbeFg|19093580
-Oasis|Wonderwall|FVdjZYfDuLE|34599533
-Robbie Williams|Angels|luwAMFcc2f8|23440133
+Aqua|Barbie Girl|eLXXFVNFKww|24028091
+Shania Twain|Man! I Feel Like a Woman!|TbhRv668Js0|33245149
+Oasis|Wonderwall|PoJh4JNedns|4833378
+Robbie Williams|Angels|xqmYCQcs5lM|24583805
 Eagle-Eye Cherry|Save Tonight|Nntd2fgMUYw|18688799
-Nirvana|Smells Like Teen Spirit|XRCKP_2LGl0|3625357
-Red Hot Chili Peppers|Californication|YlUKcNNmywk|8173475
-Coldplay|Viva la Vida|dvgZkm1xWPE|42834689
-Coldplay|Yellow|tdVAqxNLXiw|19324084
-The Killers|Mr. Brightside|l7MaKmKJqoc|8164860
-Amy Winehouse|Rehab|KUmZp8pR1uc|5473835
+Nirvana|Smells Like Teen Spirit|q8sGURLcGK4|36923194
+Red Hot Chili Peppers|Californication|0VUJIB002Pc|30732615
+Coldplay|Viva la Vida|Rihdz-5_VmY|4147944
+Coldplay|Yellow|O70-xOKIxMs|7831633
+The Killers|Mr. Brightside|0PxUDlQYzBE|34350336
+Amy Winehouse|Rehab|XOjDJRiUeGE|4699980
 Adele|Rolling in the Deep|bDtjO-R0QSo|7137377
 Adele|Someone Like You|22c3_LoIfZQ|11302630
 Beyoncé|Crazy in Love|YkDNSKRNmRg|19277605
-Rihanna|Umbrella|CvBfHwUxHIk|30674973
+Rihanna|Umbrella|cSuf0yP8C9Q|3657763
 Lady Gaga|Poker Face|FuiGD0CIogg|7869687
-Katy Perry|Roar|CevxZvSJLk8|33325413
-Pharrell Williams|Happy|A9Pm8m2jtRo|41256088
+Katy Perry|Roar|oT73UO5nQXM|7872490
+Pharrell Williams|Happy|TAlYUxQzNyI|37605743
 Mark Ronson|Uptown Funk|7Ya2U8XN_Zw|8031527
-Ed Sheeran|Shape of You|lkeJC8bac9g|38587774
+Ed Sheeran|Shape of You|lkeJC8bac9g|3961550
 Ed Sheeran|Perfect|CWG-GDfejmY|2943073
 Bruno Mars|Just the Way You Are|E-UJTGXof6Q|7470259
-Avicii|Wake Me Up|IcrbM1l_BoI|28968766
-Daft Punk|Get Lucky|5NV6Rdv1a3I|7842185
-Taylor Swift|Shake It Off|H59xVMF4zxE|34352177
-Luis Fonsi|Despacito|kJQP7kiw5Fk|7700367
+Avicii|Wake Me Up|BBP_GrLCY38|7482284
+Daft Punk|Get Lucky|5NV6Rdv1a3I|5699231
+Taylor Swift|Shake It Off|w9E7tRTkf5E|1124125
+Luis Fonsi|Despacito|2bHBUs-k3ac|42716861
 Dua Lipa|Don't Start Now|LcrahEiFuUM|5683441
 The Weeknd|Blinding Lights|fHI8X4OXluQ|7183276
-Harry Styles|As It Was|CjIUVRei27g|36354930
+Harry Styles|As It Was|V1Z586zoeeE|36354930
 Miley Cyrus|Flowers|SWpAYbgHmTo|7227123
 Lewis Capaldi|Someone You Loved|xrcMgO2fgpA|38332139
-Billie Eilish|Bad Guy|DyDfgMOUjCI|33474100
-Gotye|Somebody That I Used to Know|A6ZaDCRK85g|29458820
-Tom Odell|Another Love|MwpMEbgC7DA|5146280
+Billie Eilish|Bad Guy|YD4utuFiexw|37878995
+Gotye|Somebody That I Used to Know|iPRYGFgGMS8|3518480
+Tom Odell|Another Love|9i_OWaiaF34|9634216
 Elvis Presley|Can't Help Falling in Love|vGJTaP6anOU|7991469
 The Beatles|Hey Jude|CY5K9gCU0Ec|5515035
-The Beatles|Let It Be|QDYfEBY9NM4|13138345
-John Lennon|Imagine|rAn-AWXtHv0|7070568
-Bob Marley & The Wailers|Three Little Birds|VdfcJyfc4ug|15463950
-Ben E. King|Stand by Me|hwZNL7QVJjE|14575899
-The Police|Every Breath You Take|6cucosmPj-A|29645681
-Guns N' Roses|Sweet Child o' Mine|D2gWc5Sw75w|39690277
-Eagles|Hotel California|dLl4PZtxia8|12898916
-Fleetwood Mac|Dreams|PgagPdVM7bk|36604907
+The Beatles|Let It Be|pvQc49Iug6k|8173346
+John Lennon|Imagine|rAn-AWXtHv0|5394340
+Bob Marley & The Wailers|Three Little Birds|NOyRsPDPfMM|42627035
+Ben E. King|Stand by Me|hwZNL7QVJjE|27918620
+The Police|Every Breath You Take|_VaxPfLhK9M|7199287
+Guns N' Roses|Sweet Child o' Mine|dLuTJ5uqmTc|41582086
+Eagles|Hotel California|dLl4PZtxia8|7049479
+Fleetwood Mac|Dreams|PgagPdVM7bk|11708782
 Tina Turner|The Best|8Afffdv5Tfg|13553983
 Dolly Parton|Jolene|Ixrje2rXLMA|15749751
 Bonnie Tyler|Total Eclipse of the Heart|LSYGIljR6sQ|15380700
 Lionel Richie|Hello|U7Z0qpn_OQs|8164607
-Elton John|Your Song|FT3D1Cu6g10|15681380
-Tracy Chapman|Fast Car|JpscHOoGIqQ|7199799
-Snow Patrol|Chasing Cars|GemKqzILV4w|19940137
-Kings of Leon|Sex on Fire|6MViGkMf9-0|38408468
-Leonard Cohen|Hallelujah|ttEMYvpoR-k|6698310
+Elton John|Your Song|FT3D1Cu6g10|7617128
+Tracy Chapman|Fast Car|lwUr3MAmkZM|8145370
+Snow Patrol|Chasing Cars|33OdnB0YnEU|8111651
+Kings of Leon|Sex on Fire|Z_SLRm4wito|5850968
+Leonard Cohen|Hallelujah|ttEMYvpoR-k|34384404
 Andrea Bocelli|Time to Say Goodbye|zAyvEcVsU3E|18843949
 Marco Borsato|Dromen Zijn Bedrog|6HrXqknbDME|38657639
 Marco Borsato|Rood|RUsz1_cUe_4|32131956
-Guus Meeuwis|Het Is Een Nacht (Levensecht)|J9b7_-sH6DM|8943531
+Guus Meeuwis|Het Is Een Nacht (Levensecht)|J9b7_-sH6DM|34285747
 André Hazes|Zij Gelooft In Mij|qJ0-XjKH9mk|30352697
-BLØF|Zoutelande|N0OLEgc-Glk|8338759
+BLØF|Zoutelande|o9OOGt5K-HA|1740317
 Doe Maar|Smoorverliefd|KARGx3wrBmw|32879558
 Doe Maar|Pa|W6OLczIXnvQ|40981582
 Frans Bauer|Heb je even voor mij|0mms8N4hEO8|30676370
-Snollebollekes|Links Rechts|pFEDBewcfks|32877206
-Acda en de Munnik|Het Regent Zonnestralen|lDIM1lW_yto|7954793
-Golden Earring|Radar Love|aRlSHG5hRY4|33310320
+Snollebollekes|Links Rechts|R8yCe0CDgV4|32857435
+Acda en de Munnik|Het Regent Zonnestralen|lDIM1lW_yto|12818292
+Golden Earring|Radar Love|L-ciAXGy8Ac|10542358
 Volumia!|Afscheid|hXxu_IiRcUQ|29571933
 Racoon|Oceaan|-OKB7wd7ems|4423359
 Kensington|Sorry|Y5w3Dvtw3Ps|29814113
-Suzan & Freek|Als Het Avond Is|nBmhCIW7KCA|5478913
-Davina Michelle|Duurt Te Lang|y81Djbk4z-Y|8068259
+Suzan & Freek|Als Het Avond Is|QmU1rZpHAeQ|1651797
+Davina Michelle|Duurt Te Lang|hDFAuy3EoNU|8068259
 Nick & Simon|Kijk Omhoog|1TLHFdgUU84|18180401
 Frans Duijts|Jij Denkt Alleen Aan Jezelf
-Wim Sonneveld|Het Dorp|debOdnnRlNE|7954669
-Ramses Shaffy|Laat Me|RWY7vQEnKgY|1736998
+Wim Sonneveld|Het Dorp|XI1HI0lWyJc|29609249
+Ramses Shaffy|Laat Me
 Rob de Nijs|Malle Babbe
-Ilse DeLange|Miracle|hOjFQCGKDZA|35902012
+Ilse DeLange|Miracle|hOjFQCGKDZA|8610274
 Within Temptation|Ice Queen|frXPezW_Q84|9188899
-Anouk|Nobody's Wife
-Duncan Laurence|Arcade|vBC7HTZCLTI|28244459`.split('\n').map(l=>{const[a,t,y,id]=l.split('|');return{artist:a.trim(),title:t.trim(),yt:(y||'').trim(),lrc:+id||0}});
+Anouk|Nobody's Wife|rGGOAsRyENk|4819047
+Duncan Laurence|Arcade|g7P9lUEd56M|36425638`.split('\n').map(l=>{const[a,t,y,id]=l.split('|');return{artist:a.trim(),title:t.trim(),yt:(y||'').trim(),lrc:+id||0}});
 const keyOf=s=>s.artist+'|'+s.title;
 
 /* ---------- spelstatus ---------- */
@@ -459,14 +487,14 @@ function pickSynced(L,s){
    if(wordT&&j>0&&toks[j-1].t!=null&&wt-toks[j-1].t<.12)return;   // te snel achter elkaar gezongen: niet netjes te knippen
    if(stopAt-startAt<8||stopAt-startAt>28)return;
    const last=j===toks.length-1||toks.slice(j+1).every(x=>!coreOf(x.raw.trim()));
-   c.push({i,k,before:bf.trimEnd(),word:core,wt,stopAt,startAt,
+   c.push({i,k,j,before:bf.trimEnd(),word:core,wt,stopAt,startAt,
     score:Math.min(n.length,9)*.8+(last&&wordT?2.5:0)+(j>=2&&wordT?1:0)+((cnt[norm(l.text)]||0)>1?1:0)+(wordT?3:0)+Math.random()*2.5});
   });
  }
  c.sort((a,b)=>b.score-a.score);
  const p=c[0];if(!p)return null;
- const ly=L.slice(p.k,p.i+9).map(l=>[+l.t.toFixed(2),l.text]);
- return{prev:L[p.i-1].text||'',before:p.before,word:p.word,stopAt:+p.stopAt.toFixed(2),startAt:+p.startAt.toFixed(2),wordT:+p.wt.toFixed(2),ly,li:p.i-p.k};
+ const ly=L.slice(p.k,p.i+9).map(l=>l.words?[+l.t.toFixed(2),l.text,l.words.map(w=>[+w.t.toFixed(2),w.text])]:[+l.t.toFixed(2),l.text]);
+ return{gj:p.j,prev:L[p.i-1].text||'',before:p.before,word:p.word,stopAt:+p.stopAt.toFixed(2),startAt:+p.startAt.toFixed(2),wordT:+p.wt.toFixed(2),ly,li:p.i-p.k};
 }
 // één ronde voorbereiden voor nummer s (null als er geen goede zin/muziek is)
 async function prepSong(s){
@@ -539,6 +567,7 @@ function mkYT(box,main){
   has:id=>!!pl&&cur===id,
   // start op positie t; true zodra hij echt speelt, false bij een fout of als hij niet op gang komt
   async start(id,t,muted){
+   if(main&&ytFadeT){clearInterval(ytFadeT);ytFadeT=0}
    let p;try{p=await player()}catch(e){if(++ytFails>=2)ytDead=true;return false}
    return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);errCb=playCb=null;res(v)};
     // true = speelt; false = fout (video kapot/geblokkeerd); 'blocked' = de browser wil eerst een klik
@@ -552,6 +581,7 @@ function mkYT(box,main){
   seek(t){try{pl&&pl.seekTo(t,true)}catch(e){}},
   vol(v){try{pl&&pl.setVolume(v)}catch(e){}},
   playing:()=>st===1,
+  state:()=>st,
   // de speler meldt de tijd maar een paar keer per seconde: tussendoor zelf doortellen
   time(){if(!pl)return 0;let v=0;try{v=pl.getCurrentTime()||0}catch(e){}const now=performance.now();
    if(v!==raw){raw=v;anc={v,at:now}}return st===1?anc.v+(now-anc.at)/1000:v},
@@ -631,9 +661,9 @@ async function startListen(){
 }
 function advance(){
  const c=C();if(!c||tk.phase!=='play'||paused)return;
- if(c.stage==='listen'){if(isYt(c)){YTP.pause();sendMusic(true);setTimeout(stopSound,120)}else{stopMusic(.9);stopSound()}stopFx();c.hintAt=Date.now()+tk.cfg.time*500;setStage('gap',tk.cfg.time*1000);warm();return}
+ if(c.stage==='listen'){if(isYt(c)){YTP.pause();sendMusic(true);setTimeout(stopSound,120)}else{stopMusic(.9);stopSound()}stopFx();setupHints(c);setStage('gap',tk.cfg.time*1000);warm();return}
  if(c.stage==='gap'){reveal();return}
- if(c.stage==='reveal'){if(isYt(c))ytFadeOut();else stopMusic(.8);nextRound();return}
+ if(c.stage==='reveal'){if(isYt(c)){if(c.leaving)return;c.leaving=true;clearTimeout(stT);ytFadeOut().then(()=>{if(C()===c)nextRound()})}else{stopMusic(.8);nextRound()}return}
 }
 function reveal(){
  const c=C();revealSound();
@@ -652,7 +682,9 @@ function reveal(){
 function stopFx(){
  const st=$('#stage');st.classList.remove('stopfx');void st.offsetWidth;st.classList.add('stopfx');setTimeout(()=>st.classList.remove('stopfx'),1400);
 }
-function ytFadeOut(){let v=100;const t=setInterval(()=>{v-=12;YTP.vol(Math.max(0,v));if(v<=0){clearInterval(t);YTP.pause();YTP.vol(100)}},60)}
+// zacht uitfaden; klaar = gepauzeerd. Het volgende nummer start pas daarna (anders pauzeerde dit het nieuwe nummer)
+let ytFadeT=0,stallAt=0;
+function ytFadeOut(){clearInterval(ytFadeT);return new Promise(res=>{let v=100;ytFadeT=setInterval(()=>{v-=12;YTP.vol(Math.max(0,v));if(v<=0){clearInterval(ytFadeT);ytFadeT=0;YTP.pause();YTP.vol(100);res()}},50)})}
 function skip(){
  const c=C();if(tk.phase!=='play'||!c||c.stage==='prep')return;
  if(c.stage==='gap'&&Date.now()-c.t0<1500)return;            // niet per ongeluk dubbel
@@ -661,12 +693,12 @@ function skip(){
 function togglePause(){
  const c=C();if(tk.phase!=='play'||!c)return;
  paused=!paused;
- if(paused){c.left=c.until?Math.max(0,c.until-Date.now()):0;clearTimeout(stT);if(!au.paused)au.pause();if(isYt(c))YTP.pause();toast('⏸ Pauze','info')}
+ if(paused){c.pausedAt=Date.now();c.left=c.until?Math.max(0,c.until-Date.now()):0;clearTimeout(stT);if(!au.paused)au.pause();if(isYt(c))YTP.pause();toast('⏸ Pauze','info')}
  else{
   if(isYt(c)&&!YTP.has(c.yt)&&(c.stage==='listen'||c.stage==='reveal')){   // na herladen: speler is weg
    save();if(c.stage==='listen')startListen();else advance();return;
   }
-  c.until=c.left?Date.now()+c.left:0;if(c.hintAt)c.hintAt=Math.max(c.hintAt,Date.now());if(c.left)stT=setTimeout(advance,c.left);
+  c.until=c.left?Date.now()+c.left:0;if(c.hintAt&&c.pausedAt)c.hintAt+=Date.now()-c.pausedAt;c.pausedAt=0;if(c.left)stT=setTimeout(advance,c.left);
   if(c.stage==='listen'||c.stage==='reveal'){if(isYt(c))YTP.play();else au.play().catch(()=>$('#unlock').classList.add('on'))}
  }
  save();render();pushAll();
@@ -722,7 +754,7 @@ function onPlayerMsg(id,d){
   const left=c.tries[id]??MAXT;if(left<=0){sendTo(id,{k:'fb',ok:false,msg:'Je pogingen zijn op'});return}
   (c.ans[id]=c.ans[id]||[]).push(v);
   if(!judge(v,c.word)){c.tries[id]=left-1;sendTo(id,{k:'fb',ok:false,msg:`✗ Niet goed · nog ${left-1} ${left-1===1?'poging':'pogingen'}`});save();pushOne(id);return}
-  const hinted=Date.now()>=c.hintAt;let pts=hinted?PTS.hint:PTS.ok;const first=!c.first;if(first){c.first=id;pts+=PTS.first}
+  let pts=ptsFor(shownN(c));const first=!c.first;if(first){c.first=id;pts+=PTS.first}
   c.got[id]=Date.now();c.gain[id]=pts;p.score=(p.score||0)+pts;p.got=(p.got||0)+1;
   sendTo(id,{k:'fb',ok:true,msg:`✓ Goed! +${pts}${first?' · als eerste!':''}`});
   toast(`🎯 ${p.name} weet het${first?' als eerste':''}!`);okSound();
@@ -734,11 +766,10 @@ function onPlayerMsg(id,d){
 function stateFor(id){
  const p=P(id),c=C(),r=ranked(),rank=r.findIndex(x=>x.id===id)+1;
  const showTop=tk.phase!=='play'||(c&&c.stage==='reveal');
- const hint=c&&c.word&&c.stage==='gap'&&Date.now()>=c.hintAt;
  return{k:'state',mode:'tekst',now:Date.now(),name:p.name,av:avRaw(p),phase:tk.phase,score:p.score||0,rank,np:r.length,got:p.got||0,
   t:c&&tk.phase==='play'?{no:c.no,total:tk.cfg.count,stage:paused?'pause':c.stage,until:c.until,hintAt:c.hintAt||0,
    title:c.title||'',artist:c.artist||'',prev:c.stage==='gap'||c.stage==='reveal'?c.prev:'',before:c.stage==='gap'||c.stage==='reveal'?c.before:'',
-   len:c.word?c.word.length:0,hint:hint?c.word.charAt(0):'',word:c.stage==='reveal'?c.word:'',ok:!!c.got[id],tries:c.tries[id]??MAXT,gain:c.gain[id]||0,
+   len:c.word?[...c.word].filter(isL).length:0,mask:c.word&&(c.stage==='gap'||c.stage==='reveal')?maskOf(c):'',pts:c.stage==='gap'?ptsFor(shownN(c)):0,word:c.stage==='reveal'?c.word:'',ok:!!c.got[id],tries:c.tries[id]??MAXT,gain:c.gain[id]||0,
    n:Object.keys(c.got).length}:null,
   setup:tk.setup&&tk.phase==='play'?{done:Math.min(tk.plan.length,tk.cfg.count),total:tk.cfg.count}:null,
   top:showTop?r.slice(0,8).map(x=>({name:x.p.name,av:avRaw(x.p),score:x.p.score||0,me:x.id===id})):null};
@@ -805,9 +836,9 @@ function render(){
   setT('#sTitle',c.title);setT('#sArtist',c.artist);
   if(c.stage==='listen'){drawLyric();setT('#msg',isYt(c)?'🎤 Lees mee… vlak vóór een woord stopt de muziek':'Luister goed… zo stopt de muziek midden in een zin')}
   else{
-   const n=Object.keys(c.got).length,act=tk.order.filter(id=>P(id).conn).length,hint=c.stage==='gap'&&Date.now()>=c.hintAt;
+   const n=Object.keys(c.got).length,act=tk.order.filter(id=>P(id).conn).length,sn=shownN(c),nl=[...c.word].filter(isL).length;
    drawLyric();
-   setT('#msg',c.stage==='gap'?(n?`🎯 ${n} van ${act} weet${n===1?'':'en'} het al`:hint?`💡 Hint: begint met een ${c.word.charAt(0).toUpperCase()} · ${c.word.length} letters`:`Typ het ontbrekende woord op je telefoon · ${c.word.length} letters`)
+   setT('#msg',c.stage==='gap'?(n?`🎯 ${n} van ${act} weet${n===1?'':'en'} het al`:sn?`💡 ${sn} letter${sn===1?'':'s'} erbij · nog ${ptsFor(sn)} punten · 1 woord, ${nl} letters`:`Typ het ontbrekende woord op je telefoon · 1 woord, ${nl} letters`)
     :n?`${n} speler${n===1?'':'s'} wist${n===1?'':'en'} het${c.first&&P(c.first)?` · ${P(c.first).name} was de snelste`:''}`:'Niemand wist het… 😬');
   }
  }
@@ -815,11 +846,21 @@ function render(){
 }
 /* meeleesscherm: alleen regels die al begonnen zijn; de doelregel tot aan het gat */
 function gapHtml(c,live){
- if(c.stage==='reveal')return `<span class="gap ok">${[...c.word].map((ch,i)=>`<b style="--d:${i*55}ms">${esc(ch)}</b>`).join('')}</span>`;
- const hint=c.stage==='gap'&&Date.now()>=c.hintAt;
- return `<span class="gap ${live?'live':''}" style="width:${(c.word.length*.62+.6).toFixed(2)}em">${hint?`<b class="hl">${esc(c.word.charAt(0).toUpperCase())}</b>`:'&nbsp;'}</span>`;
+ return slotsHtml(c,c.stage==='reveal'?'ok':live?'live':'');
 }
 const fs4=len=>len>70?'4.4vh':len>52?'5.2vh':len>36?'6vh':'6.8vh';
+/* karaoke: woorden van een regel met hun starttijd (echt, of geschat uit de regellengte) */
+function wordsOf(c,i){
+ const l=c.ly[i];if(!l||!l[1])return[];
+ if(l[2])return l[2].map(w=>({t:w[0],x:w[1]}));
+ const nx=c.ly.slice(i+1).find(x=>x[0]>l[0]),dur=Math.min(nx?nx[0]-l[0]:4,l[1].length*.075+.6)*.92;
+ let off=0;return l[1].split(/(?<=\s)/).map(x=>{const w={t:l[0]+off/l[1].length*dur,x};off+=x.length;return w});
+}
+function karaoke(c,i,t,upto,tail){
+ let ws=wordsOf(c,i);if(upto!=null)ws=ws.slice(0,upto);
+ let now=-1;ws.forEach((w,k)=>{if(w.t<=t)now=k});
+ return{ws:ws.map((w,k)=>({x:w.x,on:k<=now,now:k===now})),tail:tail||''};
+}
 function drawLyric(){
  const c=C();if(!c||!c.word)return setLyric([]);
  const target=()=>({cls:'cur',len:c.before.length+c.word.length,h:`${esc(c.before)}${c.before?' ':''}${gapHtml(c,c.stage==='listen')}`});
@@ -836,8 +877,10 @@ function drawLyric(){
  const out=[];
  for(let i=Math.max(0,cur-3);i<=cur;i++){
   const l=c.ly[i],isCur=i===cur;
-  if(i===c.li)out.push({...target(),cls:isCur?'cur':i===cur-1?'p1':'',key:'l'+i});
+  const kt=isCur&&c.gj!=null&&c.stage!=='gap';     // huidige regel: gezongen woord oplichten
+  if(i===c.li)out.push(kt&&c.stage==='listen'?{...karaoke(c,i,t-.15,c.gj,(c.before?' ':'')+gapHtml(c,true)),cls:'cur',len:c.before.length+c.word.length,key:'l'+i}:{...target(),cls:isCur?'cur':i===cur-1?'p1':'',key:'l'+i});
   else if(!l[1])out.push(isCur?{...dots,key:'l'+i}:{cls:'',h:'♪',key:'l'+i});
+  else if(kt)out.push({...karaoke(c,i,t-.15),cls:'cur',len:l[1].length,key:'l'+i});
   else out.push({cls:isCur?'cur':i===cur-1?'p1':'',len:l[1].length,h:esc(l[1]),key:'l'+i});
  }
  setLyric(out);
@@ -855,7 +898,8 @@ function flip(box,sel,keyOf,update){
  });
 }
 function setLyric(rows){
- const h=rows.map(r=>r.key+'|'+r.cls+'|'+(r.len||0)+'|'+r.h).join('\n');
+ rows.forEach(r=>{if(r.ws){r.sig=r.ws.map(w=>w.x).join('')+'|'+r.tail;r.st=r.ws.map(w=>w.now?2:w.on?1:0).join('')}});
+ const h=rows.map(r=>r.key+'|'+r.cls+'|'+(r.len||0)+'|'+(r.ws?r.sig+'|'+r.st:r.h)).join('\n');
  if(h===lastLine)return;lastLine=h;
  const box=$('#lyric');
  flip(box,'.ll',el=>el.dataset.k,()=>{
@@ -864,7 +908,10 @@ function setLyric(rows){
    if(!el){el=document.createElement('div');el.dataset.k=k;el._new=true}
    el.className='ll '+r.cls;
    if(r.cls==='cur')el.style.setProperty('--lf',fs4(r.len||0));else el.style.removeProperty('--lf');
-   if(el._h!==r.h){el._h=r.h;el.innerHTML=r.h}
+   if(r.ws){            // karaoke-regel: spans één keer maken, daarna alleen klassen wisselen (vloeiend)
+    if(el._h!==r.sig){el._h=r.sig;el.innerHTML=r.ws.map(w=>`<span class="w">${esc(w.x)}</span>`).join('')+r.tail}
+    const sp=el.querySelectorAll('.w');r.ws.forEach((w,k)=>{const e=sp[k];if(e){e.classList.toggle('on',w.on);e.classList.toggle('now',w.now)}});
+   }else if(el._h!==r.h){el._h=r.h;el.innerHTML=r.h}
    return el});
   old.forEach(el=>el.remove());
   els.forEach(el=>box.appendChild(el));
@@ -891,6 +938,11 @@ function tickUI(){
  const c=C(),bar=$('#bar i');
  const on=!!c&&tk.phase==='play'&&!paused&&(c.stage==='listen'||c.stage==='reveal')&&(isYt(c)?YTP.playing():!au.paused);
  $('#eq').classList.toggle('paused',!on);
+ // waakhond: hoort er muziek te spelen maar staat de speler stil, dan zelf weer starten (geen P meer nodig)
+ if(c&&isYt(c)&&tk.phase==='play'&&!paused&&(c.stage==='listen'||c.stage==='reveal'&&!c.leaving)&&!ytFadeT){
+  const st=YTP.state();
+  if(st===1||st===3)stallAt=0;else if(!stallAt)stallAt=Date.now();else if(Date.now()-stallAt>1500){stallAt=Date.now();YTP.vol(100);YTP.play()}
+ }else stallAt=0;
  if(c&&isYt(c)&&tk.phase==='play'&&!paused){
   if(c.stage==='listen'&&YTP.playing()){const t=YTP.time();if(t>=c.stopAt){advance();return}if(c.stopAt-t<.25&&!c._stopT)c._stopT=setTimeout(()=>{c._stopT=0;const cc=C();if(cc===c&&c.stage==='listen'&&YTP.time()>=c.stopAt-.02)advance()},Math.max(0,(c.stopAt-t)*1000))}
   if(c.stage==='listen'||c.stage==='reveal')drawLyric();
@@ -901,7 +953,7 @@ function tickUI(){
  bar.style.transform=`scaleX(${Math.max(0,Math.min(1,left/tot))})`;
  {const el=$('#cnt'),v=c.stage==='gap'?String(Math.ceil(left/1000)):'\u00a0';
   if(el.textContent!==v){el.textContent=v;el.classList.toggle('hot',c.stage==='gap'&&left<5500&&!paused);if(ANIM&&c.stage==='gap'&&!paused)el.animate([{transform:'scale(1.45)',opacity:.4},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.6,.4,1)'})}}
- if(c.stage==='gap'&&!c._hinted&&Date.now()>=c.hintAt){c._hinted=true;render();pushAll()}
+ if(c.stage==='gap'){const n=shownN(c);if(n!==c._shown){const up=n>(c._shown||0);c._shown=n;render();pushAll();if(up&&n>0)beep(1175,0,.18,.07,'triangle')}}
 }
 (function loop(){requestAnimationFrame(loop);try{tickUI()}catch(e){console.error(e)}})();
 // ook zonder beeldverversing (bv. tv-browser die animatieframes afknijpt) op tijd stoppen
